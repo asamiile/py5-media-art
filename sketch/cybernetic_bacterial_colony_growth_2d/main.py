@@ -34,8 +34,11 @@ def setup():
     
     for _ in range(50):
         agents.append([py5.width/2 + py5.random(-50, 50), py5.height/2 + py5.random(-50, 50), py5.random(py5.TWO_PI), 100, 0])
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
 
 def draw():
+    if py5.frame_count <= 2:
+        py5.background(10, 5, 5)  # P2D and P3D start with two gray pictures: clear both
     py5.push_style()
     py5.blend_mode(py5.BLEND)
     py5.no_stroke()
@@ -81,6 +84,7 @@ def draw():
         for _ in range(30):
             agents.append([py5.random(py5.width), py5.random(py5.height), py5.random(py5.TWO_PI), 100, 0])
 
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
     py5.save_frame(str(FRAMES_DIR / "frame-####.png"))
 
 

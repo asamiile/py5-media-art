@@ -25,7 +25,7 @@ SIZE = OUTPUT_SIZE
 
 # Cloth grid settings
 COLS, ROWS = 60, 40
-REST_DIST = 30.0
+REST_DIST = 42.0
 
 NUM_POINTS = COLS * ROWS
 pos = np.zeros((NUM_POINTS, 2), dtype=np.float32)
@@ -33,7 +33,7 @@ old_pos = np.zeros((NUM_POINTS, 2), dtype=np.float32)
 
 # Initial setup: hanging from the top
 start_x = SIZE[0]/2 - (COLS * REST_DIST)/2
-start_y = 200.0
+start_y = 120.0
 
 for r in range(ROWS):
     for c in range(COLS):
@@ -65,6 +65,7 @@ idx1 = constraints[:, 0].astype(np.int32)
 idx2 = constraints[:, 1].astype(np.int32)
 target_dists = constraints[:, 2]
 
+links = np.bincount(np.concatenate([idx1, idx2]), minlength=NUM_POINTS)[:, None]
 pinned = np.zeros(NUM_POINTS, dtype=bool)
 # Pin the top row
 for c in range(COLS):
@@ -90,13 +91,13 @@ def draw():
     
     # Verlet integration
     dt = 1.0
-    gravity = np.array([0, 0.5])
+    gravity = np.array([0, 1.2])
     
     # Wind based on noise
     wind_force = np.zeros((NUM_POINTS, 2))
     for i in range(NUM_POINTS):
         px, py_coord = pos[i]
-        wx = py5.noise(px * 0.001, py_coord * 0.001, time_val * 0.5) * 4.0 - 1.0 # Bias to right
+        wx = py5.noise(px * 0.001, py_coord * 0.001, time_val * 0.5) * 5.0 - 2.3 # Bias to right
         wy = py5.noise(px * 0.002 + 100, py_coord * 0.002, time_val * 0.5) * 2.0 - 1.5
         wind_force[i] = [wx, wy]
     
@@ -109,7 +110,7 @@ def draw():
     pos += vel + (gravity + wind_force) * (dt * dt)
     
     # Enforce constraints (multiple iterations for stiffness)
-    for _ in range(5):
+    for _ in range(30):
         diff = pos[idx2] - pos[idx1]
         dist = np.linalg.norm(diff, axis=1)
         
@@ -125,34 +126,25 @@ def draw():
         # To avoid data races in numpy, we can just split constraints into non-overlapping sets or 
         # approximate it. We'll just do normal array addition, which might miss some overlap but is fast enough for cloth.
         
-        pos[idx1] -= offset
-        pos[idx2] += offset
+        move = np.zeros_like(pos)  # a point has up to 8 links: add them all up, then average
+        np.add.at(move, idx1, -offset)
+        np.add.at(move, idx2, offset)
+        pos += move * 1.7 / links
         
         # Re-pin
         pos[pinned] = old_pos[pinned]
 
     # Draw cloth using QUADS
     py5.no_stroke()
-    py5.begin_shape(py5.QUADS)
+    grid = pos.reshape(ROWS, COLS, 2)
+    speed = np.linalg.norm(pos - old_pos, axis=1).reshape(ROWS, COLS)
+    fold = np.gradient(grid[:, :, 0], axis=1) / REST_DIST  # narrow columns are folds seen from the side
     for r in range(ROWS - 1):
         for c in range(COLS - 1):
-            i1 = r * COLS + c
-            i2 = i1 + 1
-            i3 = i2 + COLS
-            i4 = i1 + COLS
-            
-            # Simple lighting / color based on stretch or velocity
-            v = np.linalg.norm(pos[i1] - old_pos[i1])
-            hue = (280 + v * 15 + c * 2) % 360
-            brightness = min(100, 30 + v * 10)
-            
-            py5.fill(hue, 80, brightness, 90)
-            py5.vertex(pos[i1, 0], pos[i1, 1])
-            py5.vertex(pos[i2, 0], pos[i2, 1])
-            py5.vertex(pos[i3, 0], pos[i3, 1])
-            py5.vertex(pos[i4, 0], pos[i4, 1])
-            
-    py5.end_shape()
+            hue = (265 + c * 1.6 + speed[r, c] * 5) % 360
+            brightness = float(np.clip(fold[r, c] * 75 + speed[r, c] * 4, 18, 100))
+            py5.fill(hue, 75, brightness)
+            py5.quad(*grid[r, c], *grid[r, c + 1], *grid[r + 1, c + 1], *grid[r + 1, c])
 
     py5.save_frame(str(FRAMES_DIR / "frame-####.png"))
 

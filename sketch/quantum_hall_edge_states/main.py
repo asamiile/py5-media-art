@@ -70,11 +70,15 @@ def setup():
     py5.background(0)
     FRAMES_DIR.mkdir(exist_ok=True)
     sim = Simulation()
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
 
 def draw():
     # Clear with deep indigo trail (Lower alpha for longer trails)
+    if py5.frame_count <= 2:
+        py5.background(225, 95, 1.2)  # P2D and P3D start with two gray pictures: clear both
     py5.blend_mode(py5.BLEND)
     py5.fill(225, 95, 1.2, 8) 
+    py5.hint(py5.DISABLE_DEPTH_TEST)  # the picture is light on light, and depth from earlier frames would hide new lines
     py5.rect(0, 0, py5.width, py5.height)
     
     # 3D view and center
@@ -91,8 +95,8 @@ def draw():
     bulk_mask = ~sim.is_edge
     if np.any(bulk_mask):
         subset = sim.pos[bulk_mask]
-        py5.stroke(215, 85, 60, 5) # Low alpha for silken texture
-        py5.stroke_weight(0.9)
+        py5.stroke(215, 85, 75, 22) # Low alpha for silken texture
+        py5.stroke_weight(3)
         py5.points(subset)
         
     # 2. Edge States (Electric Lime)
@@ -109,6 +113,7 @@ def draw():
         py5.points(subset)
 
     # Save frame
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
     py5.save_frame(str(FRAMES_DIR / "frame-####.png"))
     
     if py5.frame_count >= TOTAL_FRAMES:

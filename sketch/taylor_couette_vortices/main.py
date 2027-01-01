@@ -45,6 +45,7 @@ def setup():
     py5.pixel_density(1)
     FRAMES_DIR.mkdir(exist_ok=True)
     py5.background(5, 5, 7)  # Deep obsidian black
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
 
 def draw():
     global p_r, p_theta, p_z
@@ -133,7 +134,7 @@ def draw():
     if turbulence > 0.0:
         # Volumetric camera shudder proportional to high-shear turbulence
         camera_dist += np.random.normal(0.0, 9.0) * (turbulence / 0.15)
-    screen_scale = 1150.0
+    screen_scale = 1900.0
     proj_x = py5.width / 2.0 + x1 * screen_scale / (z2 + camera_dist)
     proj_y = py5.height / 2.0 + y2 * screen_scale / (z2 + camera_dist)
     
@@ -172,9 +173,9 @@ def draw():
     for db in range(3):
         bin_mask = (dn_c1 >= db/3.0) & (dn_c1 < (db+1)/3.0)
         # Deep orange to glowing yellow/gold highlights
-        alpha = int(12.0 + db * 16.0)
+        alpha = int(14.0 + db * 22.0)
         py5.stroke(255, 100 + db * 45, 10, alpha)
-        py5.stroke_weight(1.0 + db * 0.5)
+        py5.stroke_weight(1.8 + db * 0.9)
         py5.points(np.stack([px_c1[bin_mask], py_c1[bin_mask]], axis=-1))
         
     # Group 2: Middle shear boundary (Electric White/Cyan)
@@ -185,9 +186,9 @@ def draw():
     for db in range(3):
         bin_mask = (dn_c2 >= db/3.0) & (dn_c2 < (db+1)/3.0)
         # Deep cyan to blinding electric white in the foreground
-        alpha = int(14.0 + db * 18.0)
+        alpha = int(14.0 + db * 22.0)
         py5.stroke(140 + db * 45, 230 + db * 12, 255, alpha)
-        py5.stroke_weight(1.0 + db * 0.5)
+        py5.stroke_weight(1.8 + db * 0.9)
         py5.points(np.stack([px_c2[bin_mask], py_c2[bin_mask]], axis=-1))
         
     # Group 3: Outer boundary (Cobalt Blue / Prussian Blue)
@@ -198,12 +199,13 @@ def draw():
     for db in range(3):
         bin_mask = (dn_c3 >= db/3.0) & (dn_c3 < (db+1)/3.0)
         # Deep space blue to vibrant neon cobalt
-        alpha = int(10.0 + db * 14.0)
+        alpha = int(16.0 + db * 24.0)
         py5.stroke(15 * db, 70 + db * 35, 255, alpha)
-        py5.stroke_weight(1.0 + db * 0.5)
+        py5.stroke_weight(1.8 + db * 0.9)
         py5.points(np.stack([px_c3[bin_mask], py_c3[bin_mask]], axis=-1))
         
     # Save frames for rendering
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
     py5.save_frame(str(FRAMES_DIR / "frame-####.png"))
     
     if py5.frame_count % 60 == 0:

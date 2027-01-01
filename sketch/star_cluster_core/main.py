@@ -86,14 +86,14 @@ def draw():
     py5.camera(cam_x, -300 * np.cos(t * 2 * np.pi * 0.1), cam_z, 0, 0, 0, 0, 1, 0)
     
     # 1. Background Stars
-    py5.stroke_weight(1)
+    py5.stroke_weight(2.5)
     for i in range(STAR_COUNT):
         twinkle = np.sin(py5.frame_count * 0.07 + i) * 50
         py5.stroke(stars_mag[i] + twinkle, 140)
         py5.point(stars_pos[i, 0], stars_pos[i, 1], stars_pos[i, 2])
 
     # 2. Cluster Cloud (static but twinkling)
-    py5.stroke_weight(1)
+    py5.stroke_weight(2.5)
     # Sub-sample for performance
     for i in range(0, N_CLUSTERS, 10):
         d_sq = np.sum(cluster_pos[i]**2)
@@ -122,15 +122,15 @@ def draw():
         d = np.sqrt(np.sum(pos[i]**2))
         h = np.interp(d, [0, 1000], [50, 200]) # Gold to Cyan
         s = np.interp(d, [0, 1000], [20, 80])
-        b = np.interp(d, [0, 1000], [100, 50])
-        a = np.interp(d, [0, 1000], [100, 30])
+        b = np.interp(d, [0, 1000], [100, 85])
+        a = np.interp(d, [0, 1000], [100, 60])
         
         py5.stroke(h, s, b, a)
         if d < 150:
-            py5.stroke_weight(2)
+            py5.stroke_weight(10)
             py5.stroke(0, 0, 100, 100) # White hot core
         else:
-            py5.stroke_weight(1)
+            py5.stroke_weight(7)
             
         py5.vertex(pos[i, 0], pos[i, 1], pos[i, 2])
     py5.end_shape()

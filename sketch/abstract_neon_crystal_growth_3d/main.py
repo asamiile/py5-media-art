@@ -45,17 +45,18 @@ def setup():
     
     global crystals
     crystals = [Crystal() for _ in range(NUM_CRYSTALS)]
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
 
 def draw_crystal(c, t):
-    growth = py5.os_noise(c.growth_offset, t * 0.5)
+    growth = py5.os_noise(c.growth_offset, t * 0.5) * 0.5 + 0.5
     current_length = c.length * (0.2 + growth * 0.8)
     
     py5.push_matrix()
     py5.rotate_x(c.rot_x + py5.sin(t*0.5 + c.growth_offset)*0.1)
     py5.rotate_y(c.rot_y + py5.cos(t*0.5 + c.growth_offset)*0.1)
     
-    py5.fill(c.hue, 80, 80, 40)
-    py5.stroke(c.hue, 100, 100, 80)
+    py5.fill(c.hue, 92, 70, 5)
+    py5.stroke(c.hue, 95, 100, 16)
     py5.stroke_weight(2)
     
     # Draw pyramid
@@ -83,9 +84,13 @@ def draw_crystal(c, t):
     py5.pop_matrix()
 
 def draw():
+    if py5.frame_count <= 2:
+        py5.background(0)  # P2D and P3D start with two gray pictures: clear both
     py5.blend_mode(py5.BLEND)
     py5.no_stroke()
     py5.fill(0, 40)
+    py5.hint(py5.DISABLE_DEPTH_TEST)  # the picture is light on light, and depth from earlier frames would hide new lines
+    py5.camera()  # the camera of the last frame would leave part of the picture uncovered
     py5.rect(0, 0, py5.width, py5.height)
     
     py5.blend_mode(py5.ADD)
@@ -108,6 +113,7 @@ def draw():
     if py5.frame_count % 60 == 0:
         py5.load_np_pixels()
 
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
     py5.save_frame(str(FRAMES_DIR / "frame-####.png"))
 
     if py5.frame_count % 60 == 0:

@@ -32,10 +32,13 @@ def setup():
     py5.color_mode(py5.HSB, 360, 100, 100, 100)
     FRAMES_DIR.mkdir(exist_ok=True)
     py5.background(10)
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
     
 def draw():
     # We don't clear the background entirely. We let the lines accumulate.
     # But we do a very faint fade to create a glowing effect.
+    if py5.frame_count <= 2:
+        py5.background(10)  # P2D and P3D start with two gray pictures: clear both
     py5.blend_mode(py5.BLEND)
     py5.no_stroke()
     py5.fill(10, 2)
@@ -47,6 +50,7 @@ def draw():
     steps_per_frame = 5
     
     py5.translate(py5.width / 2, py5.height / 2)
+    py5.scale(py5.height / 1000)
     
     for step in range(steps_per_frame):
         # Global time for the simulation
@@ -79,12 +83,12 @@ def draw():
         hue1 = (t * 20) % 360
         hue2 = (t * 20 + 180) % 360
         
-        py5.stroke_weight(1)
+        py5.stroke_weight(1.6)
         
-        py5.stroke(hue1, 80, 100, 15)
+        py5.stroke(hue1, 80, 100, 45)
         py5.line(x1, y1, x2, y2)
         
-        py5.stroke(hue2, 80, 100, 15)
+        py5.stroke(hue2, 80, 100, 45)
         py5.line(x2, y2, x3, y3)
         
         # Draw the planets (just glowing dots at the current position)
@@ -94,6 +98,7 @@ def draw():
         py5.circle(x2, y2, 4)
         py5.circle(x3, y3, 4)
 
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
     py5.save_frame(str(FRAMES_DIR / "frame-####.png"))
 
     if py5.frame_count % 60 == 0:

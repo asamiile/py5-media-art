@@ -31,7 +31,7 @@ class Particle:
         self.radius = random.uniform(50, SIZE[1] * 0.8)
         self.z = random.uniform(-SIZE[1]/2, SIZE[1]/2)
         self.speed = random.uniform(0.01, 0.05)
-        self.size = random.uniform(2, 6)
+        self.size = random.uniform(8, 24)
         self.color_offset = random.uniform(0, 360)
         
     def update(self, frame):
@@ -76,7 +76,8 @@ def draw():
     py5.translate(0, 0, -SIZE[1])
     py5.fill(0, 0, 5, 40) # Very dark, somewhat transparent
     py5.no_stroke()
-    py5.rect(0, 0, SIZE[0]*3, SIZE[1]*3)
+    py5.hint(py5.DISABLE_DEPTH_TEST)  # the picture is light on light, and depth from earlier frames would hide new lines
+    py5.rect(-SIZE[0], -SIZE[1], SIZE[0]*3, SIZE[1]*3)
     py5.pop_matrix()
     
     py5.blend_mode(py5.ADD)

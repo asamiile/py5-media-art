@@ -28,9 +28,12 @@ def setup():
     py5.pixel_density(1)
     py5.color_mode(py5.HSB, 360, 100, 100, 255)
     FRAMES_DIR.mkdir(exist_ok=True)
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
 
 def draw():
     # Fading background for trails
+    if py5.frame_count <= 2:
+        py5.background(10, 10, 5)  # P2D and P3D start with two gray pictures: clear both
     py5.blend_mode(py5.BLEND)
     py5.no_stroke()
     py5.fill(10, 10, 5, 20)
@@ -75,6 +78,7 @@ def draw():
             
         py5.end_shape()
 
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
     py5.save_frame(str(FRAMES_DIR / "frame-####.png"))
 
 

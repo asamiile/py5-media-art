@@ -37,6 +37,7 @@ class Agent:
         self.dead = False
 
 agents = []
+SPORES = random.randrange(10**6)
 
 def setup():
     py5.size(*SIZE, py5.P3D)
@@ -45,25 +46,32 @@ def setup():
     py5.background(0)
     
     # Spawn initial agents in center
-    for _ in range(50):
-        agents.append(Agent(0, 0, 0))
+    # several spores spread over the space: from a single one all threads stay one white clump
+    for k in range(260):
+        rng = random.Random(k % 20 + SPORES)
+        agents.append(Agent(*(rng.uniform(-420, 420) for _ in range(3))))
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
 
 def draw():
     global agents
     # Draw dark background with some transparency to create trails
+    if py5.frame_count <= 2:
+        py5.background(0, 0, 0)  # P2D and P3D start with two gray pictures: clear both
     py5.color_mode(py5.RGB, 255)
     py5.blend_mode(py5.BLEND)
     py5.no_stroke()
-    py5.fill(0, 0, 0, 15)
+    py5.fill(0, 0, 0, 10)
     
     # Use push/pop matrix to draw full screen rect without camera translation
     py5.push_matrix()
     py5.camera() # reset camera to default
+    py5.hint(py5.DISABLE_DEPTH_TEST)  # the picture is light on light, and depth from earlier frames would hide new lines
+    py5.rect_mode(py5.CORNER)  # CENTER from the last frame would darken a quarter only
     py5.rect(0, 0, py5.width, py5.height)
     py5.pop_matrix()
     
     # Set up camera to slowly orbit
-    cam_radius = 800
+    cam_radius = py5.height * 0.42
     cam_angle = py5.frame_count * 0.005
     cam_x = np.cos(cam_angle) * cam_radius
     cam_z = np.sin(cam_angle) * cam_radius
@@ -71,7 +79,7 @@ def draw():
     
     py5.blend_mode(py5.ADD)
     py5.no_fill()
-    py5.stroke_weight(2)
+    py5.stroke_weight(3)
     
     time_offset = py5.frame_count * 0.01
     
@@ -91,9 +99,9 @@ def draw():
             continue
             
         # Curl noise movement
-        nx = py5.os_noise(a.pos[0] * 0.002, a.pos[1] * 0.002, time_offset) * 2 - 1
-        ny = py5.os_noise(a.pos[1] * 0.002, a.pos[2] * 0.002, time_offset + 10) * 2 - 1
-        nz = py5.os_noise(a.pos[2] * 0.002, a.pos[0] * 0.002, time_offset + 20) * 2 - 1
+        nx = py5.os_noise(a.pos[0] * 0.006, a.pos[1] * 0.006, time_offset)
+        ny = py5.os_noise(a.pos[1] * 0.006, a.pos[2] * 0.006, time_offset + 10)
+        nz = py5.os_noise(a.pos[2] * 0.006, a.pos[0] * 0.006, time_offset + 20)
         
         force = np.array([nx, ny, nz])
         a.vel += force * 0.2
@@ -114,7 +122,7 @@ def draw():
         py5.color_mode(py5.HSB, 360, 100, 100, 255)
         # Deep cyan to jade/emerald colors (120 to 180 hue)
         my_hue = 150 + nx * 30
-        py5.stroke(my_hue, 80, 100, 100)
+        py5.stroke(my_hue, 85, 100, 12)
         
         py5.begin_shape()
         for p in a.history:
@@ -125,7 +133,7 @@ def draw():
         py5.push_matrix()
         py5.translate(a.pos[0], a.pos[1], a.pos[2])
         py5.no_stroke()
-        py5.fill(my_hue, 50, 100, 200)
+        py5.fill(my_hue, 60, 100, 50)
         # py5.sphere is too slow for 2000 agents. Use rect facing camera.
         py5.rect_mode(py5.CENTER)
         py5.rect(0, 0, 4, 4)
@@ -137,6 +145,7 @@ def draw():
     if py5.frame_count % 120 == 0:
         agents = [a for a in agents if not a.dead]
         
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
     py5.save_frame(str(FRAMES_DIR / "frame-####.png"))
 
     # Fail-safe: abort if nothing is drawn

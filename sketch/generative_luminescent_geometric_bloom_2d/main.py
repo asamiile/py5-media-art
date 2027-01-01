@@ -34,11 +34,13 @@ def draw():
     # Motion blur by drawing low opacity black rectangle
     py5.no_stroke()
     py5.fill(0, 0, 0, 15)
+    py5.hint(py5.DISABLE_DEPTH_TEST)  # the picture is light on light, and depth from earlier frames would hide new lines
     py5.rect(0, 0, py5.width, py5.height)
     
     py5.push_matrix()
     py5.translate(py5.width / 2, py5.height / 2, 0)
     
+    py5.scale(py5.height / 900)
     t = py5.frame_count * 0.01
     
     py5.blend_mode(py5.ADD)

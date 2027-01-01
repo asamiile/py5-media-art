@@ -97,11 +97,11 @@ def draw():
     # We'll render in three batches: R, G, B
     
     # Red
-    py5.stroke_weight(1.8)
+    py5.stroke_weight(3.6)
     p_r = curr_bg_pos + total_deflection * 1.08
     py5.begin_shape(py5.POINTS)
     for i in range(0, TOTAL_PARTICLES, 2):
-        py5.stroke(bg_galaxy_col[i, 0], 0, 0, 150)
+        py5.stroke(bg_galaxy_col[i, 0], 0, 0, 230)
         py5.vertex(p_r[i, 0], p_r[i, 1])
     py5.end_shape()
     
@@ -109,7 +109,7 @@ def draw():
     p_g = curr_bg_pos + total_deflection * 1.0
     py5.begin_shape(py5.POINTS)
     for i in range(0, TOTAL_PARTICLES, 2):
-        py5.stroke(0, bg_galaxy_col[i, 1], 0, 150)
+        py5.stroke(0, bg_galaxy_col[i, 1], 0, 230)
         py5.vertex(p_g[i, 0], p_g[i, 1])
     py5.end_shape()
     
@@ -117,7 +117,7 @@ def draw():
     p_b = curr_bg_pos + total_deflection * 0.92
     py5.begin_shape(py5.POINTS)
     for i in range(0, TOTAL_PARTICLES, 2):
-        py5.stroke(0, 0, bg_galaxy_col[i, 2], 150)
+        py5.stroke(0, 0, bg_galaxy_col[i, 2], 230)
         py5.vertex(p_b[i, 0], p_b[i, 1])
     py5.end_shape()
     

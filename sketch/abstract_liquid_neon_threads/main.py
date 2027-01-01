@@ -40,11 +40,14 @@ def setup():
     FRAMES_DIR.mkdir(exist_ok=True)
     py5.color_mode(py5.HSB, 360, 100, 100, 100)
     py5.background(0)
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
 
 def draw():
     global pos_x, pos_y, vel_x, vel_y, old_x, old_y
     
     # Motion blur using semi-transparent background
+    if py5.frame_count <= 2:
+        py5.background(0, 0, 0)  # P2D and P3D start with two gray pictures: clear both
     py5.blend_mode(py5.BLEND)
     py5.no_stroke()
     py5.fill(0, 0, 0, 8)  # Leave long trails
@@ -83,8 +86,9 @@ def draw():
         dy = wy - pos_y
         dist_sq = dx**2 + dy**2 + 5000  # Softening parameter to prevent infinity
         force = wmass / dist_sq
-        vel_x += dx * force
-        vel_y += dy * force
+        # swirl around the well as well as toward it, or every thread ends up at the edges
+        vel_x += dx * abs(force) * 0.35 - dy * force
+        vel_y += dy * abs(force) * 0.35 + dx * force
         
     # Friction
     vel_x *= 0.95
@@ -119,11 +123,12 @@ def draw():
         s = 80
         b = np.clip(speeds[i] * 5 + 50, 0, 100)
         
-        py5.stroke(h, s, b, 50)
+        py5.stroke(h, s, b, 22)
         py5.vertex(old_x[i], old_y[i])
         py5.vertex(pos_x[i], pos_y[i])
     py5.end_shape()
 
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
     py5.save_frame(str(FRAMES_DIR / "frame-####.png"))
 
     if py5.frame_count % 60 == 0:

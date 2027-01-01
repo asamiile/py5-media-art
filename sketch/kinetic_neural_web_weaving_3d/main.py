@@ -47,39 +47,29 @@ def setup():
             
         c = 210 if py5.random(1) < 0.6 else (320 if py5.random(1) < 0.8 else 0)
         particles.append([lon, lat, sl, sa, c])
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
 
 def draw():
     # Only clear partially for a bit of structure, or don't clear at all for accumulation
     # No background clear, we just draw trails
     
     # Static camera so the lines accumulate correctly into a sphere
-    py5.camera(0, 0, 900, 0, 0, 0, 0, 1, 0)
-    
-    # We rotate the whole sphere slowly, but wait, rotating the matrix means the lines won't connect in 2D space?
-    # If we rotate the matrix, we are just drawing lines in the new rotated space, which is fine since the camera sees the 3D lines.
-    # BUT if we don't clear the background, rotating the matrix will draw NEW lines over the OLD lines from a different angle, creating a smear!
-    # To keep the lines crisp, we should NOT rotate the matrix if we don't clear the background, OR we clear the background with a low alpha to create a fade.
-    # Let's clear with a very low alpha black.
-    
-    # Workaround for P3D fading: draw a full screen quad
-    py5.push_matrix()
-    py5.reset_matrix()
+    py5.camera()  # the default view, for the dark layer that fades the old lines
     py5.hint(py5.DISABLE_DEPTH_TEST)
     py5.blend_mode(py5.BLEND)
     py5.fill(0, 0, 0, 5)
     py5.no_stroke()
     py5.rect(0, 0, py5.width, py5.height)
-    py5.hint(py5.ENABLE_DEPTH_TEST)
     py5.blend_mode(py5.ADD)
-    py5.pop_matrix()
+    py5.camera(0, 0, 900, 0, 0, 0, 0, 1, 0)
     
     # Now rotate the actual model
-    py5.translate(py5.width/2, py5.height/2, 0)
+
     py5.rotate_y(py5.frame_count * 0.005)
     py5.rotate_x(py5.frame_count * 0.002)
     
     radius = 350
-    py5.stroke_weight(2)
+    py5.stroke_weight(5)
     
     for p in particles:
         lon, lat, sl, sa, c = p
@@ -119,6 +109,7 @@ def draw():
         py5.stroke(c, 80, 100, opacity)
         py5.line(x1, y1, z1, x2, y2, z2)
 
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
     py5.save_frame(str(FRAMES_DIR / "frame-####.png"))
 
     # Fail-safe

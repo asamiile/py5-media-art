@@ -54,7 +54,7 @@ def draw():
     phi2 = k * d2 - omega * t + 0.5 * np.pi 
     
     # Amplitudes (Gaussian packets expanding)
-    w = 100 + 2 * t
+    w = 380 + 1.5 * t
     amp1 = np.exp(-(d1**2) / (w**2))
     amp2 = np.exp(-(d2**2) / (w**2))
     
@@ -87,13 +87,13 @@ def draw():
         if not np.any(mask): continue
         
         if b_idx < 4:
-            py5.stroke(30, 80, 200, 4)
+            py5.stroke(30, 80, 220, 150)
         elif b_idx < 7:
-            py5.stroke(50, 200, 180, 8)
+            py5.stroke(50, 200, 190, 200)
         else:
-            py5.stroke(200, 40, 60, 12)
+            py5.stroke(200, 40, 90, 230)
             
-        py5.stroke_weight(1.5 + b_idx * 0.2)
+        py5.stroke_weight(4.2 + b_idx * 0.4)
         py5.points(PARTICLE_POS[mask])
         
     py5.pop_matrix()

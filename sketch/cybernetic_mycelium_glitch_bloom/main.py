@@ -43,7 +43,7 @@ def setup():
     # Random initial velocities outward from center
     theta = np.random.rand(NUM_PARTICLES) * 2 * np.pi
     phi = np.random.rand(NUM_PARTICLES) * np.pi
-    r = np.random.rand(NUM_PARTICLES) * 5
+    r = np.random.rand(NUM_PARTICLES) * 7
     velocities = np.zeros((NUM_PARTICLES, 3))
     velocities[:, 0] = r * np.sin(phi) * np.cos(theta)
     velocities[:, 1] = r * np.sin(phi) * np.sin(theta)
@@ -58,7 +58,8 @@ def draw():
     # Semi-transparent background for trails
     py5.push_style()
     py5.no_stroke()
-    py5.fill(5, 5, 10, 5)
+    py5.fill(240, 60, 4, 7)
+    py5.hint(py5.DISABLE_DEPTH_TEST)  # the picture is light on light, and depth from earlier frames would hide new lines
     py5.rect(0, 0, py5.width, py5.height)
     py5.pop_style()
     
@@ -77,9 +78,9 @@ def draw():
     noise_field_y = np.array([py5.os_noise(p[1]*0.01, p[2]*0.01, t) for p in points])
     noise_field_z = np.array([py5.os_noise(p[2]*0.01, p[0]*0.01, t) for p in points])
     
-    velocities[:, 0] += (noise_field_x - 0.5) * 0.5
-    velocities[:, 1] += (noise_field_y - 0.5) * 0.5
-    velocities[:, 2] += (noise_field_z - 0.5) * 0.5
+    velocities[:, 0] += (noise_field_x) * 0.5
+    velocities[:, 1] += (noise_field_y) * 0.5
+    velocities[:, 2] += (noise_field_z) * 0.5
     
     # Glitch effect
     is_glitch = py5.frame_count % 120 > 115
@@ -93,20 +94,20 @@ def draw():
     
     # Draw points
     py5.blend_mode(py5.ADD)
-    py5.stroke_weight(2)
+    py5.stroke_weight(7)
     
     for i in range(NUM_PARTICLES):
         if active_mask[i]:
             h = colors[i]
             s = 80
-            b = 90
-            alpha = min(50, lifetimes[i])
+            b = 100
+            alpha = min(90, lifetimes[i])
             if is_glitch and h == 320: # magenta flashes brighter on glitch
                 b = 100
                 alpha = 100
-                py5.stroke_weight(4)
+                py5.stroke_weight(8)
             else:
-                py5.stroke_weight(2)
+                py5.stroke_weight(7)
             
             py5.stroke(h, s, b, alpha)
             py5.point(points[i, 0], points[i, 1], points[i, 2])

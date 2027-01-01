@@ -161,6 +161,17 @@ def folder_of(name: str) -> str:
     return ""
 
 
+def unregistered(entries: list[Entry]) -> list[Entry]:
+    """Works that have code but no entry of their own in the registry, described by their README."""
+    known = {folder_of(e.name) for e in entries}
+    found = []
+    for main in sorted(SKETCH_ROOT.glob("*/main.py")):
+        if main.parent.name not in known:
+            readme = main.parent / "README.md"
+            found.append(Entry(main.parent.name, readme.read_text(encoding="utf-8") if readme.exists() else ""))
+    return found
+
+
 def describe(entry: Entry, files: dict[str, int]) -> dict:
     """Everything a page shows about a work, and where its preview comes from."""
     try:
@@ -178,7 +189,7 @@ def describe(entry: Entry, files: dict[str, int]) -> dict:
     return {
         "folder": folder,
         "genre": _genre(entry) or "Other",
-        "date": entry.field("Date"),
+        "date": date if (date := entry.field("Date"))[:1].isdigit() else "",
         "description": find_concept(entry.name),
         "published": published,
         "youtube": youtube_uploads().get(entry.name, {}).get("id", ""),
@@ -198,7 +209,8 @@ def build(out: Path, names: list[str] | None = None, workers: int = 6, render: b
     index = out / "index.json"
     old = json.loads(index.read_text())["items"] if index.exists() else {}
     on_drive = drive_files()
-    works = {e.name: e for e in reversed(all_works()) if names is None or e.name in names}
+    registered = all_works()
+    works = {e.name: e for e in reversed(registered + unregistered(registered)) if names is None or e.name in names}
     items = {name: describe(entry, on_drive.get(name, {})) for name, entry in works.items()}
     # The registry also remembers works that were removed; only published ones of those stay in the catalog.
     items = {name: item for name, item in items.items() if item["folder"] or item["published"]}

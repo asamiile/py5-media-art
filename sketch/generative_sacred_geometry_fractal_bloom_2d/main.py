@@ -28,6 +28,7 @@ def setup():
     py5.pixel_density(1)
     FRAMES_DIR.mkdir(exist_ok=True)
     py5.color_mode(py5.HSB, 360, 100, 100, 255)
+    py5.background(10, 5, 15)  # otherwise the first second fades out from py5's default gray
 
 def draw():
     # Motion blur effect

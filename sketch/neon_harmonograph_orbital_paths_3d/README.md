@@ -1,7 +1,5 @@
 # neon_harmonograph_orbital_paths_3d
 
-![Preview](neon_harmonograph_orbital_paths_3d_p1.png)
-
 ## Metadata
 - **Date**: 2026-06-13
 - **Theme**: A massive, glowing multi-axis harmonograph that continuously draws and erases complex, infinitely lo

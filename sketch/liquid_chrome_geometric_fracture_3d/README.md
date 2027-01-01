@@ -1,7 +1,5 @@
 # liquid_chrome_geometric_fracture_3d
 
-![Preview](liquid_chrome_geometric_fracture_3d_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-29
 - **Theme**: - **Date**: 2026-05-29 - **Theme**: A floating mass of liquid chrome geometry that slowly pulls apar

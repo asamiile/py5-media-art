@@ -1,7 +1,5 @@
 # algorithmic_fluid
 
-![Preview](preview_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-05
 - **Theme**: Digital liquid, spectral flow, viscous light, beautiful night sky.

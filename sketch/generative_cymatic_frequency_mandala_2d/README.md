@@ -1,7 +1,5 @@
 # generative_cymatic_frequency_mandala_2d
 
-![Preview](generative_cymatic_frequency_mandala_2d_p1.png)
-
 ## Metadata
 - **Date**: 2026-06-28
 - **Theme**: A hypnotic, generative mandala inspired by cymatics—the visual representation of sound

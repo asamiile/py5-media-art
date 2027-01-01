@@ -1,7 +1,5 @@
 # prismatic_recursive_glass
 
-![Preview](prismatic_recursive_glass_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-10
 - **Theme**: Optical physics, high-tech urbanism, chromatic dispersion on a massive recursive glass structure.

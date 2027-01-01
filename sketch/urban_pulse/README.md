@@ -1,7 +1,5 @@
 # urban_pulse
 
-![Preview](preview_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-03
 - **Theme**: urbanism, connectivity, kinetic energy, modern city, data flow.

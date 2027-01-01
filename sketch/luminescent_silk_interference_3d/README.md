@@ -1,7 +1,5 @@
 # luminescent_silk_interference_3d
 
-![Preview](luminescent_silk_interference_3d_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-31
 - **Theme**: Floating ribbons of bioluminescent silk that intersect and create interference patterns, drifting in

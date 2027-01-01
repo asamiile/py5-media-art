@@ -1,7 +1,5 @@
 # quantum_foam_architecture
 
-![Preview](preview_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-06
 - **Theme**: Planck scale geometry, quantum foam, architectural abstraction, beautiful night sky.

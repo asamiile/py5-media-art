@@ -1,7 +1,5 @@
 # generative_kinetic_harmonograph_pendulum_2d
 
-![Preview](generative_kinetic_harmonograph_pendulum_2d_p1.png)
-
 ## Metadata
 - **Date**: 2026-06-25
 - **Theme**: - **Theme**: A simulation of a complex mechanical harmonograph with multiple coupled pendulums drawi

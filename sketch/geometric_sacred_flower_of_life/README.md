@@ -1,7 +1,5 @@
 # geometric_sacred_flower_of_life
 
-![Preview](geometric_sacred_flower_of_life_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-24
 - **Theme**: A kinetic 3D visualization of the sacred geometry "Flower of Life" blooming dynamically

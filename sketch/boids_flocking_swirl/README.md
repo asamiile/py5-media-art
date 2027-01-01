@@ -1,7 +1,5 @@
 # boids_flocking_swirl
 
-![Preview](boids_flocking_swirl_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-23
 - **Theme**: Emergent flocking behavior created by thousands of boids swirling in a chaotic harmony

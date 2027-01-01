@@ -1,7 +1,5 @@
 # quantum_singularity_shard_vortex_3d
 
-![Preview](quantum_singularity_shard_vortex_3d_p1.png)
-
 ## Metadata
 - **Date**: 2026-06-07
 - **Theme**: A 3D simulation of a massive, slowly churning vortex of glowing, microscopic shards that react to a 

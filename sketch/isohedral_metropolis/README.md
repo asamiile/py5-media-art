@@ -1,7 +1,5 @@
 # isohedral_metropolis
 
-![Preview](preview_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-04
 - **Theme**: Non-Euclidean urbanism, interlocking systems, metabolic pulse, synthetic nature.

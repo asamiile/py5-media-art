@@ -1,7 +1,5 @@
 # cybernetic_grid_displacement_3d
 
-![Preview](cybernetic_grid_displacement_3d_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-28
 - **Theme**: - **Date**: 2026-05-28 - **Theme**: A rigid 3D grid of lines that displaces dramatically based on a 

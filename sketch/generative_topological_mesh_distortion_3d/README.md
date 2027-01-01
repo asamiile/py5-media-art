@@ -1,7 +1,5 @@
 # generative_topological_mesh_distortion_3d
 
-![Preview](generative_topological_mesh_distortion_3d_p1.png)
-
 ## Metadata
 - **Date**: 2026-06-21
 - **Theme**: An animated 15s sequence of a high-contrast, glowing 3D mesh that distorts continuously, creating mo

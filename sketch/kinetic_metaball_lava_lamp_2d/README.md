@@ -1,7 +1,5 @@
 # kinetic_metaball_lava_lamp_2d
 
-![Preview](kinetic_metaball_lava_lamp_2d_p1.png)
-
 ## Metadata
 - **Date**: 2026-06-28
 - **Theme**: A glowing neon lava lamp made of organic, merging 2D metaballs that slowly drift, combine, and separ

@@ -1,7 +1,5 @@
 # cybernetic_hologram_circuit_city
 
-![Preview](cybernetic_hologram_circuit_city_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-29
 - **Theme**: - **Date**: 2026-05-29 - **Theme**: A futuristic city skyline built out of pure holographic circuit 

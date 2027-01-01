@@ -1,7 +1,5 @@
 # kinetic_harmonograph_pendulum_spirograph_3d
 
-![Preview](kinetic_harmonograph_pendulum_spirograph_3d_p1.png)
-
 ## Metadata
 - **Date**: 2026-06-14
 - **Theme**: An animated 15s sequence showing a single sharp line rapidly spinning to leave glowing trails that f

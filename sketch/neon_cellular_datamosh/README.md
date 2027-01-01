@@ -1,7 +1,5 @@
 # neon_cellular_datamosh
 
-![Preview](neon_cellular_datamosh_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-23
 - **Theme**: The relentless, infectious spread of corrupted data through a structured system, represented by neon cellular automata bleeding into chaotic horizontal datamosh lines.

@@ -1,7 +1,5 @@
 # spinodal_decomposition_nebula
 
-![Preview](spinodal_decomposition_nebula_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-13
 - **Theme**: The spontaneous separation of two primordial fluids as the universe cools, creating a vast, intricate web of matter and void.

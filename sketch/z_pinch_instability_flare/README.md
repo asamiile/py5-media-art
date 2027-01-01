@@ -1,7 +1,5 @@
 # z_pinch_instability_flare
 
-![Preview](z_pinch_instability_flare_p1.png)
-
 ## Metadata
 - **Date**: Unknown
 - **Theme**: Plasma physics, Z-pinch instability, sausage and kink instabilities, magnetic confinement, beautiful night sky.

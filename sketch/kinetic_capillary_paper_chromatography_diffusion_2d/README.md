@@ -2,8 +2,6 @@
 
 Autonomous Generative py5 Media Art Animation (720 frames @ 60 FPS, 12.0s seamless loop, 4K Master).
 
-![kinetic_capillary_paper_chromatography_diffusion_2d](kinetic_capillary_paper_chromatography_diffusion_2d_p1.png)
-
 ## Concept
 
 Paper chromatography is a foundational chemical analytical process and aesthetic phenomenon where complex compound inks and botanical dyes placed upon porous cellulose paper fractionate into pure component pigments under capillary solvent advection. Because individual molecular species possess distinct molecular weights, polarities, and partition coefficients between the stationary cellulose matrix and the mobile solvent front ($R_f$ retention factor), an apparently monochromatic ink droplet unravels into an exquisite concentric spectrum of color.

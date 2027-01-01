@@ -1,6 +1,6 @@
 """
 Checks a rendered work for faults the user has reported: a blank frame, a sudden flash, a
-white (or gray, or black) moment when playback starts, a README
+white (or gray, or black) moment when playback starts, a picture of twice the intended size, a README
 that lacks what the YouTube description needs. It does not judge beauty.
 
 The question is whether the picture appears as its author meant it. A work that means to begin with an
@@ -21,6 +21,7 @@ import cv2
 import numpy as np
 
 from lib.registry import PROJECT_ROOT
+from lib.sizes import OUTPUT_SIZE
 
 MIN_CONTRAST = 2.0
 MAX_EMPTY = 0.97
@@ -93,7 +94,8 @@ def check_image(path: Path) -> list[str]:
     image = cv2.imread(str(path), cv2.IMREAD_REDUCED_COLOR_4)
     if image is None:
         return [f"{path.name} cannot be read"]
-    return [Fault(f"{path.name} is (almost) blank", "mostly_empty")] if _is_blank(_gray(image)) else (
+    errors = check_size(image.shape[1] * 4, image.shape[0] * 4, path.name)  # read at a quarter of its size
+    return errors + [Fault(f"{path.name} is (almost) blank", "mostly_empty")] if _is_blank(_gray(image)) else errors + (
         [Fault(f"{path.name} is burnt out: almost all of it is pure white", "mostly_white")] if _is_burnt(image) else [])
 
 
@@ -156,6 +158,7 @@ def check_start(source: str, name: str) -> list[str]:
 def check_video(path: Path) -> list[str]:
     video = cv2.VideoCapture(str(path))
     fps = video.get(cv2.CAP_PROP_FPS) or 60
+    size_errors = check_size(int(video.get(cv2.CAP_PROP_FRAME_WIDTH)), int(video.get(cv2.CAP_PROP_FRAME_HEIGHT)), path.name)
     step = max(1, round(fps / SAMPLES_PER_SECOND))
     luminance, blank, index = [], 0, 0
     while video.grab():
@@ -169,7 +172,7 @@ def check_video(path: Path) -> list[str]:
     video.release()
     if not luminance:
         return [f"{path.name} cannot be read"]
-    errors = check_start(str(path), path.name)
+    errors = size_errors + check_start(str(path), path.name)
     if blank / len(luminance) > 0.25:
         errors.append(Fault(f"{path.name} is (almost) blank for {blank / len(luminance):.0%} of its length", "mostly_empty"))
     lag = max(1, SAMPLES_PER_SECOND // 2)
@@ -179,6 +182,13 @@ def check_video(path: Path) -> list[str]:
         errors.append(f"{path.name} flashes at {jumps.argmax() / SAMPLES_PER_SECOND:.1f}s "
                       f"(brightness changes by {jumps.max():.0f}/255 in half a second)")
     return errors
+
+
+def check_size(width: int, height: int, name: str) -> list[str]:
+    """Twice the intended size means the Retina factor was applied, which also breaks the picture of P3D works."""
+    if max(width, height) > max(OUTPUT_SIZE):
+        return [f"{name} is {width}x{height}, larger than {max(OUTPUT_SIZE)}: call py5.pixel_density(1) after py5.size()"]
+    return []
 
 
 def check_output(name: str) -> list[str]:

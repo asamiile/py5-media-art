@@ -1,7 +1,5 @@
 # generative_lissajous_knot_orbitals_3d
 
-![Preview](generative_lissajous_knot_orbitals_3d.png)
-
 ## Metadata
 - **Date**: 2026-06-18
 - **Theme**: A 3D animation of complex, intertwined Lissajous knots tracing orbital paths that glow with intense 

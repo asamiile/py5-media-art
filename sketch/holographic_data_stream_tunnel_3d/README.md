@@ -1,7 +1,5 @@
 # holographic_data_stream_tunnel_3d
 
-![Preview](holographic_data_stream_tunnel_3d_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-29
 - **Theme**: - **Date**: 2026-05-29 - **Theme**: A high-speed flight through a hexagonal tunnel made of cascading

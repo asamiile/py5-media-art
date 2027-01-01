@@ -1,7 +1,5 @@
 # generative_vector_field_flow_2d
 
-![Preview](generative_vector_field_flow_2d_p1.png)
-
 ## Metadata
 - **Date**: 2026-06-28
 - **Theme**: A massive, chaotic flow field simulation where 100,000 glowing particles are swept through a complex

@@ -1,7 +1,5 @@
 # quantum_chromodynamics_lattice_3d
 
-![Preview](quantum_chromodynamics_lattice_3d_p1.png)
-
 ## Metadata
 - **Date**: 2026-06-13
 - **Theme**: **Date**: 2026-06-17 **Format**: Animation (15s @ 60fps) **Theme**: A visualization of boiling quant

@@ -1,7 +1,5 @@
 # cyber_optical_illusion_mandala_2d
 
-![Preview](cyber_optical_illusion_mandala_2d_p1.png)
-
 ## Metadata
 - **Date**: 2026-06-17
 - **Theme**: A 2D animation of a highly complex geometric mandala that rotates and pulses, creating a strong opti

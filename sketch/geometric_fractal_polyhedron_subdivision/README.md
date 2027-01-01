@@ -1,7 +1,5 @@
 # geometric_fractal_polyhedron_subdivision
 
-![Preview](geometric_fractal_polyhedron_subdivision_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-24
 - **Theme**: A breathing 3D fractal jewel generated through recursive polyhedron subdivision

@@ -1,7 +1,5 @@
 # crystal_lattice
 
-![Preview](preview.png)
-
 ## Metadata
 - **Date**: 2026-04-26
 - **Theme**: crystallography, physics, X-ray diffraction, hidden order, symmetry.

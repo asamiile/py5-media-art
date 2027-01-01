@@ -1,7 +1,5 @@
 # lissajous_knot_tracer
 
-![Preview](lissajous_knot_tracer_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-27
 - **Theme**: - **Date**: 2026-05-27 - **Theme**: A complex, infinitely weaving 3D ribbon tracing mathematical Lis

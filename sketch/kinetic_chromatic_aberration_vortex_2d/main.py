@@ -31,6 +31,7 @@ def setup():
     global particles
     py5.size(*SIZE)
     py5.pixel_density(1)
+    py5.background(10, 10, 15)  # otherwise the first second fades out from py5's default gray
     FRAMES_DIR.mkdir(exist_ok=True)
     
     # particles array: [angle, radius, base_size, speed_offset]

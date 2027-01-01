@@ -1,7 +1,5 @@
 # fractal_currents
 
-![Preview](preview_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-04
 - **Theme**: Mathematical fluidity, fractal advection, complex dynamics, beautiful night sky.

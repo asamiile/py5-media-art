@@ -1,7 +1,5 @@
 # riemann_surface_unfolding
 
-![Preview](preview_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-08
 - **Theme**: Riemann surfaces, complex analysis, mathematical topology, high-dimensional manifolds, beautiful night sky.

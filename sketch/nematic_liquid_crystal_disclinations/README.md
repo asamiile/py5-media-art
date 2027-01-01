@@ -1,11 +1,5 @@
 # nematic_liquid_crystal_disclinations
 
-### Previews
-- **Original 1080p:**
-  ![Original 1080p](nematic_liquid_crystal_disclinations_p1.png)
-- **Upgraded 4K:**
-  ![Upgraded 4K](nematic_liquid_crystal_disclinations_p2.png)
-
 ## Metadata
 - **Date**: 2026-05-11
 - **Theme**: Liquid crystals, topological defects, disclination lines, soft matter physics, beautiful night sky.

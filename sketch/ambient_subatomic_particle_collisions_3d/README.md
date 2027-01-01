@@ -1,7 +1,5 @@
 # ambient_subatomic_particle_collisions_3d
 
-![Preview](ambient_subatomic_particle_collisions_3d_p1.png)
-
 ## Metadata
 - **Date**: 2026-06-23
 - **Theme**: An animated sequence of abstract subatomic particle collisions

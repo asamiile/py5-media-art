@@ -1,7 +1,5 @@
 # recaman_orbital_harmonics
 
-![Preview](recaman_orbital_harmonics_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-30
 - **Theme**: - **Date**: 2026-05-30 - **Theme**: An abstract mathematical cosmic engine whose nested, expanding o

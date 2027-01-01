@@ -1,7 +1,5 @@
 # cybernetic_flora_corruption
 
-![Preview](cybernetic_flora_corruption_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-22
 - **Theme**: Organic growth trying to establish order, but constantly being disrupted by vibrant digital corruption.

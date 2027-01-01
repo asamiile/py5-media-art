@@ -1,7 +1,5 @@
 # dragon_curve
 
-![Preview](preview.png)
-
 ## Metadata
 - **Date**: 2026-04-26
 - **Theme**: mathematics, fractals, space-filling curves, self-similarity.

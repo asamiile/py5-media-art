@@ -1,7 +1,5 @@
 # supersymmetric_manifold
 
-![Preview](preview_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-04
 - **Theme**: High-dimensional geometry, spectral resonance, beautiful night sky.

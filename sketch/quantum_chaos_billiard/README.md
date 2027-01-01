@@ -1,11 +1,5 @@
 # quantum_chaos_billiard
 
-### Previews
-- **Original 1080p:**
-  ![Original 1080p](quantum_chaos_billiard_p1.png)
-- **Upgraded 4K:**
-  ![Upgraded 4K](quantum_chaos_billiard_p2.png)
-
 ## Metadata
 - **Date**: 2026-05-12
 - **Theme**: Quantum mechanics, chaos theory, stadium billiard, wavefunctions, quantum scarring, wave-particle duality.

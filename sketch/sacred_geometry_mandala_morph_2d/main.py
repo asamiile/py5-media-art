@@ -28,6 +28,7 @@ def setup():
     py5.size(*SIZE)
     py5.pixel_density(1)
     py5.color_mode(py5.HSB, 360, 100, 100, 100)
+    py5.background(15, 20, 10)  # otherwise the first second fades out from py5's default gray
     py5.blend_mode(py5.ADD)
     FRAMES_DIR.mkdir(exist_ok=True)
 

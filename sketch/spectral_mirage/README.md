@@ -1,7 +1,5 @@
 # spectral_mirage
 
-![Preview](preview_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-03
 - **Theme**: optics, atmosphere, prismatic light, ice crystals.

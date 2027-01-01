@@ -1,7 +1,5 @@
 # quantum_interference_glitch
 
-![Preview](quantum_interference_glitch_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-23
 - **Theme**: The delicate, shimmering interference patterns of quantum waves that violently shear and split into bright RGB noise when observed.

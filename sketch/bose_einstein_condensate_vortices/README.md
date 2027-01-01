@@ -1,7 +1,5 @@
 # bose_einstein_condensate_vortices
 
-![Preview](bose_einstein_condensate_vortices_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-10
 - **Theme**: Quantum fluid mechanics, Bose-Einstein Condensate, quantized vortices, macroscopic quantum phenomena, phase singularities.

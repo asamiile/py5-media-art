@@ -1,7 +1,5 @@
 # mobius_geodesic_flow
 
-![Preview](mobius_geodesic_flow_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-17
 - **Theme**: Non-orientable topology, continuous flow, mathematical beauty

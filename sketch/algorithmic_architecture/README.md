@@ -1,7 +1,5 @@
 # algorithmic_architecture
 
-![Preview](preview_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-05
 - **Theme**: Recursive urbanism, digital metabolism, synthetic metropolis, beautiful night sky.

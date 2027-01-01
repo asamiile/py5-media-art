@@ -1,7 +1,5 @@
 # kinetic_skyrmion_llg_dynamics_2d
 
-![Preview](kinetic_skyrmion_llg_dynamics_2d_p1.png)
-
 ## Metadata
 - **Date**: 2026-08-30
 - **Theme**: Chiral magnetic spin textures, topological vortices, deep sea bioluminescent drift.

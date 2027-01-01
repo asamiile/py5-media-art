@@ -1,7 +1,5 @@
 # hyperbolic_risograph_geodesics
 
-![Preview](hyperbolic_risograph_geodesics_p1.png)
-
 ## Metadata
 - **Date**: 2026-11-14
 - **Genre**: Mathematical / Abstract Topology
@@ -20,4 +18,3 @@ Across the entire 3840×2160 warm cotton paper canvas (`#ede8de`), a continuous 
 - **Simulation**: Iterative complex Möbius reflection $T(z) = z - \lfloor \text{Re}(z) + 1/2 \rfloor$, $S(z) = -1/z$ in GLSL + 36 animated Poincaré geodesic arch ribbons in NumPy
 - **Visuals**: Subtractive risograph spot-ink multiplication with deliberate plate misregistration and paper fiber noise across 100% of the canvas
 - **Animation**: 16s (960 frames @ 60fps)
-

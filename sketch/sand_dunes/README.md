@@ -1,7 +1,5 @@
 # sand_dunes
 
-![Preview](preview.png)
-
 ## Metadata
 - **Date**: 2026-04-26
 - **Theme**: desert landscape, geology, atmosphere, light.

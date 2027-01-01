@@ -1,7 +1,5 @@
 # dark_matter_halo
 
-![Preview](preview_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-06
 - **Theme**: Dark matter, cosmic web, gravitational lensing, beautiful night sky.

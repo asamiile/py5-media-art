@@ -1,7 +1,5 @@
 # generative_liquid_metal_displacement_3d
 
-![Preview](generative_liquid_metal_displacement_3d.png)
-
 ## Metadata
 - **Date**: 2026-06-21
 - **Theme**: An animated 15s sequence of a 3D generative simulation of a reflective, viscous surface of liquid me

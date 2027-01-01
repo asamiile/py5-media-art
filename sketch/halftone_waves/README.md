@@ -1,7 +1,5 @@
 # halftone_waves
 
-![Preview](preview_v1.png)
-
 ## Metadata
 - **Date**: 2026-04-26
 - **Theme**: printing, halftone, wave interference, graphic design.

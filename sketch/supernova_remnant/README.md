@@ -1,7 +1,5 @@
 # supernova_remnant
 
-![Preview](preview_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-05
 - **Theme**: Supernova remnant, expanding shockwaves, interstellar dust, beautiful night sky.

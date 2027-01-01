@@ -1,18 +1,5 @@
 # fluid_kinetic_typography_3d
 
-![Preview](fluid_kinetic_typography_3d.png)
-
 ## Metadata
 - **Date**: 2026-05-29
-- **Theme**: Unknown
-- **Technique**: Unknown
-- **Logic Lab Reference**: 
-
-## Concept
-No concept description provided.
-
-## Technical Details
-- **Renderer**: Unknown
-- **Simulation**: Unknown
-- **Visuals**: Unknown
-- **Animation**: Unknown
+- **Theme**: Thousands of small cubes fly apart like a fluid, flash magenta, then snap back into one calm white block.

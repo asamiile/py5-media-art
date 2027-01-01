@@ -1,18 +1,8 @@
 # kinetic_aperture_light_matrix_3d
 
-![Preview](kinetic_aperture_light_matrix_3d.png)
-
 ## Metadata
 - **Date**: 2026-06-06
-- **Theme**: Generative Art
-- **Technique**: Unknown
-- **Logic Lab Reference**: 
-
-## Concept
-No concept description provided.
+- **Theme**: A wall of hundreds of mechanical shutters opens and closes in waves, letting blue light through in drifting patches.
 
 ## Technical Details
-- **Renderer**: Unknown
-- **Simulation**: Unknown
-- **Visuals**: Unknown
 - **Animation**: - `kinetic_aperture_light_matrix_3d.png` (Preview) - `kinetic_aperture_light_matrix_3d.mp4` (Animation)

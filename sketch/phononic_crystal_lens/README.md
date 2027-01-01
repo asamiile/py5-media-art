@@ -1,7 +1,5 @@
 # phononic_crystal_lens
 
-![Preview](phononic_crystal_lens_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-22
 - **Theme**: A 2D Finite-Difference Time-Domain (FDTD) simulation of a scalar wave passing through a phononic cry

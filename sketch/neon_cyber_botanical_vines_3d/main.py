@@ -38,6 +38,10 @@ class Vine:
         
     def update(self):
         self.y += self.speed
+        # Grow again from the top once the whole vine has left the bottom, so the screen never runs empty
+        if self.points and self.points[0][1] > SIZE[1] * 0.75:
+            self.points.clear()
+            self.y = -SIZE[1] * 0.75
         self.theta += self.growth_angle
         
         nx = py5.os_noise(self.y * 0.005, self.idx * 10) * 200

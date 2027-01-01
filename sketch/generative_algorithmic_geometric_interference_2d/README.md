@@ -1,7 +1,5 @@
 # generative_algorithmic_geometric_interference_2d
 
-![Preview](generative_algorithmic_geometric_interference_2d_p1.png)
-
 ## Metadata
 - **Date**: 2026-06-25
 - **Theme**: - **Date**: 2026-06-24 - **Theme**: Complex geometric interference patterns created by overlapping, 

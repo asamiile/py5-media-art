@@ -1,7 +1,5 @@
 # quantum_foam
 
-![Preview](preview.png)
-
 ## Metadata
 - **Date**: 2026-05-02
 - **Theme**: cosmos, physics, quantum mechanics, energy.

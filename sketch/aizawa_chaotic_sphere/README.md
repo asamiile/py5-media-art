@@ -1,7 +1,5 @@
 # aizawa_chaotic_sphere
 
-![Preview](aizawa_chaotic_sphere_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-31
 - **Theme**: A chaotic storm of 1

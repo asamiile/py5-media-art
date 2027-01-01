@@ -1,7 +1,5 @@
 # kaleidoscopic_geometry_mandala
 
-![Preview](kaleidoscopic_geometry_mandala_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-27
 - **Theme**: - **Date**: 2026-05-27 - **Theme**: A mesmerizing, infinite kaleidoscope of overlapping, semi-transp

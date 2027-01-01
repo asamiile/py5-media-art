@@ -1,7 +1,5 @@
 # moire_lattice_resonance
 
-![Preview](moire_lattice_resonance_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-10
 - **Theme**: twisted bilayer graphene, Moiré patterns, electron resonance, quantum physics, beautiful night sky.

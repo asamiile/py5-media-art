@@ -1,7 +1,5 @@
 # seismic_tomography
 
-![Preview](preview_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-04
 - **Theme**: Hidden pressure beneath a surface, measurement, fault memory, geophysical abstraction.

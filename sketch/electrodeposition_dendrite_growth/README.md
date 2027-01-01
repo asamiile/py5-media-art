@@ -1,7 +1,5 @@
 # electrodeposition_dendrite_growth
 
-![Preview](electrodeposition_dendrite_growth_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-17
 - **Theme**: **Theme**: The slow, beautiful electro-chemical growth of silver crystals branching out in a dark fl

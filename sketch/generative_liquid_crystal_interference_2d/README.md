@@ -1,7 +1,5 @@
 # generative_liquid_crystal_interference_2d
 
-![Preview](generative_liquid_crystal_interference_2d_p1.png)
-
 ## Metadata
 - **Date**: 2026-06-21
 - **Theme**: An animated 15s sequence of a generative 2D simulation of liquid crystal interference patterns

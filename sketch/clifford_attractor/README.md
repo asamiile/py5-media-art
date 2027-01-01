@@ -1,7 +1,5 @@
 # clifford_attractor
 
-![Preview](preview_v1.png)
-
 ## Metadata
 - **Date**: 2026-04-25
 - **Theme**: chaos theory, mathematics.

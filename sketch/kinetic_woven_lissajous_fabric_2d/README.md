@@ -1,7 +1,5 @@
 # kinetic_woven_lissajous_fabric_2d
 
-![Preview](kinetic_woven_lissajous_fabric_2d_p1.png)
-
 ## Metadata
 - **Date**: 2026-06-27
 - **Theme**: An animated sequence of kinetic woven lissajous fabric in 2D

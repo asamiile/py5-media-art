@@ -5,6 +5,7 @@ Publish works on YouTube (see lib/youtube.py). Setup: "Publish on YouTube" in RE
   uv run --group publish python scripts/publish.py youtube WORK [...] --dry-run  # show what would be sent
   uv run --group publish python scripts/publish.py youtube WORK [...]        # upload, only you can see it
   uv run --group publish python scripts/publish.py release WORK [...] --comments-off  # make it public
+  uv run --group publish python scripts/publish.py sync                      # record what is public on the channel
 
 Uploads start private because the API cannot turn comments off: that is done in YouTube Studio
 before the release (.agents/skills/publish-youtube/SKILL.md).
@@ -20,7 +21,8 @@ from pathlib import Path
 sys.path.append(str(Path(__file__).resolve().parents[1]))
 
 from lib import youtube as yt
-from lib.taste import build_profile, is_published, record_upload, youtube_uploads
+from lib.output_check import check_video, split_intended
+from lib.taste import build_profile, is_published, record_channel, record_upload, youtube_uploads
 
 
 def publish(client, name: str, privacy: str, concept: str, again: bool, dry_run: bool) -> None:
@@ -36,6 +38,9 @@ def publish(client, name: str, privacy: str, concept: str, again: bool, dry_run:
     with tempfile.TemporaryDirectory(prefix="py5-publish-") as workdir:
         print(f"{name}: getting the video from {where}")
         path = yt.get_video(name, where, filename, Path(workdir))
+        problems, _ = split_intended(name, check_video(path))
+        if problems:
+            raise yt.PublishError(f"{name}: not uploaded, the video has a fault: {'; '.join(problems)}")
         print(f"{name}: uploading {path.stat().st_size / 1e6:.0f} MB")
         video_id = yt.upload(client, path, metadata)
     record_upload(name, video_id, privacy)  # before the playlist, so a failure there cannot cause a second upload
@@ -59,6 +64,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("login")
+    sub.add_parser("sync")
     up = sub.add_parser("youtube")
     up.add_argument("works", nargs="+")
     up.add_argument("--private", action="store_true", help="the default; kept so that it can be stated")
@@ -79,6 +85,11 @@ def main() -> int:
         client = None if getattr(args, "dry_run", False) else yt.connect(login=args.command == "login")
         if args.command == "login":
             print("Logged in to the right channel")
+            return 0
+        if args.command == "sync":
+            videos = yt.public_videos(client)
+            print(f"{len(videos)} public videos, {record_channel(videos)} works newly recorded as published")
+            build_profile()
             return 0
     except yt.PublishError as exc:
         print(exc)

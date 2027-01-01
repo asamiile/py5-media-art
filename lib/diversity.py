@@ -194,6 +194,9 @@ STOPWORDS = {
 }
 
 
+EXPERIMENT_EVERY = 5
+
+
 @dataclass
 class WorkEntry:
     name: str
@@ -311,6 +314,22 @@ def choose_rotating(options: list[tuple[str, str]], recent: list[str]) -> tuple[
     return random.choice([o for o in options if o[0] not in recent] or options)
 
 
+def is_experiment() -> bool:
+    """One work in five is an experiment: free of the taste profile, the comparison and the rotation."""
+    from lib.registry import all_works
+
+    return len({entry.name for entry in all_works()}) % EXPERIMENT_EVERY == EXPERIMENT_EVERY - 1
+
+
+def slot_lines() -> list[str]:
+    if is_experiment():
+        return ["## Slot: EXPERIMENT",
+                "Do not read `.agents/TASTE.md` and do not compare with published works. Sections 2 and 3 and the subject "
+                "tokens are optional. Try what the other works would not. The promises (no text, no signature, naming) still hold."]
+    return ["## Slot: REGULAR",
+            "Sections 2 and 3 are where to start, not a test: leave one when the idea needs it, and say why in the brief."]
+
+
 def generate_plan_prescription(recent_count: int = 20) -> str:
     """
     Analyze recent works in ``sketch/WORKS.md`` and generate a concrete anti-bias
@@ -382,6 +401,8 @@ def generate_plan_prescription(recent_count: int = 20) -> str:
     lines = [
         "# Portfolio Diversity & Anti-Bias Prescription",
         "",
+        *slot_lines(),
+        "",
         "## 1. Diagnostic Summary of Recent Works (Last 20 Entries)",
         f"- `kinetic_*` prefix rate: **{kinetic_prefix_count}/{len(recent)}** -> `kinetic_` prefix is **BANNED** for the next work.",
         f"- `*_2d` / `*_3d` suffix rate: **{suffix_2d_count}/{len(recent)}** -> `_2d` / `_3d` suffix is **BANNED** for the next work.",
@@ -390,12 +411,12 @@ def generate_plan_prescription(recent_count: int = 20) -> str:
         f"- Fixed 720-frame (12s) lock-in rate (last 12): **{frame_720_count}/12** -> Use a varied duration between **15s and 30s** (recommended: **{rec_duration}s / {rec_frames} frames**).",
         f"- Shader (`PostFX` / `load_shader`) usage (last 12): **{shader_count}/12** | `P3D` usage (last 12): **{p3d_count}/12**.",
         "",
-        "## 2. Genre Rotation (Mandatory)",
-        f"- Last 3 genres (EXCLUDED): {', '.join(f'`{g}`' for g in last_3_genres)}",
+        "## 2. Genre Rotation (a starting point)",
+        f"- Last 3 genres (rest them for now): {', '.join(f'`{g}`' for g in last_3_genres)}",
         f"- **Recommended Target Genre**: **{recommended_genre[0]}** — {recommended_genre[1]}",
         "- Other allowed genres: " + ", ".join(f"`{g[0]}`" for g in allowed_genres_sorted[1:]),
         "",
-        "## 3. Mandatory Compositional & Visual Direction",
+        "## 3. Compositional & Visual Direction (a starting point)",
         f"- **Target Composition Archetype**: **{comp_choice[0]}** — {comp_choice[1]}",
         f"- **Target Motion Archetype**: **{motion_choice[0]}** — {motion_choice[1]}",
         f"- **Target Tonal / Palette Family**: **{tonal_choice[0]}** — {tonal_choice[1]}",
@@ -405,7 +426,7 @@ def generate_plan_prescription(recent_count: int = 20) -> str:
         "## 4. Naming & Subject Restrictions",
         "- **Work Name Format**: Choose a concise, evocative **2 to 4 word** `snake_case` name (e.g., `vermilion_basalt_faults`, `sashiko_indigo_drift`, `mist_catenary_veil`).",
         "- **Forbidden Name Affixes**: Do NOT start with `kinetic_` and do NOT end with `_2d` or `_3d`.",
-        "- **Recently Used Subject Tokens (DO NOT REPEAT)**:",
+        "- **Recently Used Subject Tokens (better something else)**:",
         "  " + ", ".join(sorted(banned_tokens)[:65]),
     ]
     return "\n".join(lines)
@@ -413,8 +434,11 @@ def generate_plan_prescription(recent_count: int = 20) -> str:
 
 def check_sketch_diversity(work_name: str) -> AuditReport:
     """
-    Validate ``sketch/<work_name>/main.py`` against portfolio anti-bias rules.
-    Returns an ``AuditReport`` with ``passed=False`` if any hard bias rule is violated.
+    Validate ``sketch/<work_name>/main.py``.
+
+    Errors are promises: rules the user set (no text, no dashboard layout, the naming rule) and code that
+    does not parse. Everything that is a matter of taste (subject, length, background) is a warning: a hint
+    for the artist, never a reason to reject a work.
     """
     report = AuditReport(work_name=work_name, passed=True)
     sketch_dir = SKETCH_ROOT / work_name
@@ -444,7 +468,7 @@ def check_sketch_diversity(work_name: str) -> AuditReport:
         past_tokens = extract_subject_tokens(past.name)
         overlap = candidate_tokens & past_tokens
         if overlap:
-            report.errors.append(
+            report.warnings.append(
                 f"Subject clustering: '{work_name}' repeats domain token(s) {sorted(overlap)} from recent work '{past.name}'."
             )
             break
@@ -480,20 +504,20 @@ def check_sketch_diversity(work_name: str) -> AuditReport:
     if re.search(r"^\s*DURATION_SEC\s*=\s*(?:10|11|12|13|14)(?:\.0)?\b", src, flags=re.MULTILINE) or re.search(
         r"^\s*TOTAL_FRAMES\s*=\s*720\b", src, flags=re.MULTILINE
     ):
-        report.errors.append(
-            "Temporal lock-in: DURATION_SEC=12 / TOTAL_FRAMES=720 is banned because recent works were locked to 720 frames. Use a duration between 15 and 30 seconds (900-1800 frames)."
+        report.warnings.append(
+            "Temporal lock-in: DURATION_SEC=12 / TOTAL_FRAMES=720 was used by most earlier works. Is this length right for this one? Otherwise try 15 to 30 seconds (900-1800 frames)."
         )
 
     # 4. Check for the #060912 / #f6f2e8 background binary & dark-basin-on-light-background loophole
     if re.search(r"\(\s*6\s*,\s*9\s*,\s*1[289]\s*\)", src) or "#060912" in src.lower():
-        report.errors.append(
-            "Palette lock-in: exact obsidian background (6, 9, 18) / #060912 is overused across recent works. Choose a fresh tonal ground."
+        report.warnings.append(
+            "Palette lock-in: exact obsidian background (6, 9, 18) / #060912 was used by many recent works. Is it right for this one?"
         )
     if re.search(r"\(\s*24[456]\s*,\s*24[12]\s*,\s*23[024]\s*\)", src) and re.search(
         r"\b(?:ABYSS_BG|VAULT_BG|PILLOW_BG)\b", src
     ):
-        report.errors.append(
-            "Background inversion loophole: placing a dark abyssal/vault cutout basin on top of a light vellum background violates true light-background composition."
+        report.warnings.append(
+            "Background inversion loophole: placing a dark abyssal/vault cutout basin on top of a light vellum background was a habit of earlier works. Is it right for this one?"
         )
 
     # 5. AST check for syntax validity

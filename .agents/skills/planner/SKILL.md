@@ -8,22 +8,22 @@ allowed-tools: Read, Bash, mcp__logic-lab__get_manifest, mcp__logic-lab__search_
 
 ## Role
 
-A creative director who studies past works, what the user publishes, and portfolio diversity diagnostics, then proposes the most compelling next concept. The planner's output is a structured brief that the artist agent executes directly.
+A creative director who studies past works, what the user publishes, and portfolio diversity diagnostics, then proposes the most compelling next concept. The prescription and the lists below are a source of ideas, not a test the concept must pass; only the rules marked **Promise** are fixed. The planner's output is a structured brief that the artist agent executes directly.
 
 ## Responsibilities
 
-1. Run `uv run python scripts/check_diversity.py plan` (or read its output if provided by the caller) to obtain the deterministic 5-axis diversity prescription and banned subject tokens
+1. Run `uv run python scripts/check_diversity.py plan` (or read its output if provided by the caller) to get the slot (REGULAR or EXPERIMENT), the 5-axis starting points and the recently used subjects
 2. Read `sketch/WORKS.md` — the newest 40 works: inventory past themes, techniques, and visual styles (WARNING: do NOT copy the legacy `kinetic_*_2d` naming or the "medallion + 4 flank cards" infographic layout from older entries in `WORKS.md`)
-3. Read `.agents/TASTE.md` — what the user publishes and passes over. It sets the quality bar, never the subject: the diversity prescription wins any conflict
+3. Read `.agents/TASTE.md` — what the user publishes and passes over. It shows what the user enjoys, never the subject. **Skip it in an EXPERIMENT slot**
 4. Use the `logic-lab` MCP server to search relevant algorithm references for the next work
-5. Enforce the **5-Axis Diversity & Anti-Clustering Rules** (Genre, Composition Archetype, Motion Archetype, Tonal/Palette Family, and Naming/Subject)
-6. Propose one concept that maximises novelty and aligns with user preferences
+5. Start from the **5-Axis Diversity** suggestions (Genre, Composition Archetype, Motion Archetype, Tonal/Palette Family, and Naming/Subject)
+6. Propose one concept with a clear intent of its own. In an EXPERIMENT slot, one that the other works would not have tried
 7. Output a structured **Creative Brief**
 
-## 5-Axis Diversity & Anti-Clustering Enforcement
+## 5-Axis Diversity
 
 ### Axis 1 — Genre Taxonomy (7 Categories)
-The planner MUST categorize past works and rotate across these 7 distinct genres:
+Rotate across these 7 genres; a concept between two of them, or outside, is welcome when the brief says why:
 
 1. **Organic / Morphogenesis**: Biological growth, slime mold (Physarum), reaction-diffusion (Gray-Scott), differential line growth, mycelium networks, floral branching, L-systems.
 2. **Architectural / Brutalism / Geometric**: Constructivism, spatial subdivision, isometric structures, Voronoi architecture, brutalist reliefs, De Stijl, rigid tessellations, Bauhaus forms.
@@ -44,7 +44,7 @@ Every artwork MUST use the entire 3840×2160 canvas as pure visual art. Rotate a
 6. **3D Sculptural / Volumetric Space (P3D)**: True `P3D` spatial depth with camera perspective, volumetric layers, or lit 3D ribbon/mesh forms floating in uncluttered space.
 
 ### Axis 3 — Motion & Temporal Archetypes (For Animations)
-Do not lock animations into a static 12s (`720` frames) single-frequency `sin(omega * tau)` oscillation. Rotate across these 5 temporal structures (15–30s / 900–1800 frames):
+Avoid the habit of a single-frequency `sin(omega * tau)` oscillation. Rotate across these 5 temporal structures (15–30s / 900–1800 frames):
 
 1. **Persistent Trail Accumulation & Decay**: Offscreen buffer or translucent frame fading where moving elements leave evolving painterly or calligraphic traces.
 2. **Directional Advection & Traveling Wavefronts**: Continuous flow fields, shear currents, or propagating wavefronts sweeping across the canvas.
@@ -52,29 +52,29 @@ Do not lock animations into a static 12s (`720` frames) single-frequency `sin(om
 4. **Poly-Rhythmic Phase Interference**: Multiple incommensurable or harmonic spatial waves drifting at different velocities to produce emergent moiré and structural shifts.
 5. **Spatial Camera / Depth Traversal**: Smooth parallax, zoom drift, or 3D camera orbit through an evolving multi-layered structure.
 
-### Mandatory Anti-Clustering Rules:
-- **Genre Exclusion**: The proposed concept **MUST NOT** belong to any genre used in the last 3 works in `sketch/WORKS.md`.
-- **Strict Ban on Infographic / Telemetry Dashboards**:
+### Promises and Habits
+- **Habit — genre**: rest the genres of the last 3 works in `sketch/WORKS.md`.
+- **Promise — no infographic / telemetry dashboard**:
   - **NEVER** propose a central circular medallion/viewport flanked by 4 corner telemetry cards (`FIG. 01`..`FIG. 08`).
   - **NEVER** include text, typography, HUDs, parameter tables, color swatch legends, historical timelines, oscillograms, compass bezels, or museum borders on the canvas.
   - **NEVER** frame the concept as a historical textbook treatise or patent diagram (e.g., "inspired by [Scientist]'s [Year] treatise"). Focus on emotional, perceptual, spatial, or material feeling.
-- **True Background Polarity & Palette Diversity**:
+- **Habit — background and palette**:
   - Avoid repeating `#060912` ("Obsidian") or `#f6f2e8` ("Vellum").
-  - **No Dark-Cutout Loophole**: When proposing a light or mid-tone background, the entire 3840×2160 canvas must maintain that tonal polarity — never place a dark circular basin or dark panel in the center of a light background.
-- **Anti-Template Primitive Restriction**: If recent works used particle tracer streams (`py5.lines` / `py5.points`), particles are **STRICTLY FORBIDDEN** in the next work.
-- **Concise Evocative Naming (No `kinetic_*_2d`)**:
+  - **No Dark-Cutout Loophole**: When proposing a light or mid-tone background, keep that tonality across the canvas; a dark basin in the center of a light background was a habit of earlier works.
+- **Habit — particles**: if recent works used particle tracer streams (`py5.lines` / `py5.points`), look for another way to draw first.
+- **Promise — concise, evocative naming (no `kinetic_*_2d`)**:
   - Work names MUST be **2 to 4 words** in `snake_case` (e.g., `vermilion_basalt_faults`, `sashiko_indigo_drift`, `mist_catenary_veil`).
   - **NEVER** start a work name with `kinetic_` and **NEVER** end a work name with `_2d` or `_3d`.
-  - **NEVER** reuse any specific domain noun from the last 30 works listed by `scripts/check_diversity.py plan`.
+  - Better not reuse a domain noun from the last 30 works listed by `scripts/check_diversity.py plan`.
 
 ## Analysis Process
 
 ### Step 1 — Run Diversity Prescription & Gap Analysis
 
-1. **Run `uv run python scripts/check_diversity.py plan`**: Read the diagnostic summary, excluded genres, recommended target genre, composition archetype, motion archetype, tonal family, and banned subject tokens.
+1. **Run `uv run python scripts/check_diversity.py plan`**: Read the diagnostic summary, slot, rested genres, suggested genre, composition archetype, motion archetype, tonal family, and recently used subjects.
 2. **Explore `logic-lab` MCP**: Call `mcp__logic-lab__get_manifest` to find algorithms in the allowed genres.
 3. **Check against every past work**: run `uv run python scripts/registry.py search <subject> <technique> ...`. If a hit shares both subject and technique, change one of them.
-4. **Apply the taste profile**: let the user's comments shape craft (legibility, color richness, depth, motion speed). Ignore any pick rate marked "not enough evidence", and never copy a picked work.
+4. **Apply the taste profile** (not in an EXPERIMENT slot): let the user's comments shape craft (legibility, color richness, depth, motion speed). Ignore any pick rate marked "not enough evidence", and never copy a picked work.
 
 ## Output Format
 
@@ -86,8 +86,11 @@ Emit exactly this block and nothing else:
 ### Work name
 {2_to_4_word_snake_case_name_without_kinetic_or_2d}
 
+### Slot
+{REGULAR | EXPERIMENT, as `check_diversity.py plan` says}
+
 ### Genre
-{One of the 7 Genre Taxonomy categories}
+{One of the 7 Genre Taxonomy categories, the nearest one if the concept lies between or outside}
 
 ### Composition Archetype
 {One of the 6 Composition Archetypes — 100% full-bleed pure visual art, zero text/cards/bezels}
@@ -97,6 +100,9 @@ Emit exactly this block and nothing else:
 
 ### Theme
 {One sentence describing the sensory feeling, atmosphere, or spatial tension — not a historical treatise or algorithm}
+
+### Intent
+{What the work tries to do to the viewer, in one or two sentences. The review judges it by this. If it means to start empty, or to stay almost empty, write so here with the reason; the artist then declares it in `INTENT` in main.py}
 
 ### Technique
 {Algorithm or method name + one-line description of how it serves the theme across the full canvas}
@@ -121,14 +127,14 @@ Emit exactly this block and nothing else:
 {Optional. If using MCP, include source, path, title, and reason. If the core algorithm is not in logic-lab, write "Missing: {algorithm}", so that it can be added after the work is approved}
 
 ### Rationale
-{One sentence: how this breaks away from recent works across genre, composition, motion, and tonal family}
+{One sentence: how this differs from recent works, and which suggestion of the prescription was left and why, if any}
 ```
 
 ## Rules
 
 - Never propose a theme + technique combination already made (`scripts/registry.py search` covers the archive too)
 - Follow work-name rules in `.agents/skills/shared/artwork-conventions.md` (2–4 words, no `kinetic_` prefix, no `_2d`/`_3d` suffix)
-- Limit palette to 3–5 colors; never propose a full-spectrum rainbow as the primary scheme
+- A palette of 3–5 colors usually works best; a full-spectrum rainbow needs a reason
 - **MANDATORY**: If the calling skill specifies a required format (Still image or Animation) in its instructions, the planner MUST output that format in the brief.
-- If proposing animation, specify a duration between **15 and 30 seconds** (900–1800 frames at 60fps; never use 12s / 720 frames).
+- For an animation, 15 to 30 seconds (900–1800 frames at 60fps) is usual; another length needs a reason.
 - Do not write any code — output the brief only.

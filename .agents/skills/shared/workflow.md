@@ -11,7 +11,24 @@
 | **Depth** | Standard (default) | Planner → Artist → Critic, max 2 revisions |
 | | `lite` | Inline brief and one concise self-critique, max 1 revision, no subagents |
 
-A shelved work counts as one iteration, so `N` is the number of attempts, not of approved works. Report both at the end.
+A discarded (still broken) work counts as one iteration, so `N` is the number of attempts. Report both numbers at the end.
+
+---
+
+## Three Layers of Checking
+
+Free work and automatic checks get along only if each check knows what it may decide.
+
+| Layer | Question | Who decides |
+| --- | --- | --- |
+| **Fault** | Does the picture appear as its author meant it? | `check_output.py`: pass or fail |
+| **Promise** | Does it keep the rules the user set? No text, no signature, no dashboard layout, naming, viewer safety | `check_diversity.py`, `safety.py`, Critic: pass or fail |
+| **Expression** | Is it good? | The user. The Critic compares and comments, and only sets the order in which the user looks |
+
+- **Intent comes before the check.** A work that means to start empty or to stay almost empty says so in the brief (Intent) and in `main.py`: `INTENT = {"empty_start": "why"}` `"mostly_empty"`, `"mostly_white"`, or `"keeps_depth"` for a 3D picture that means earlier frames to hide new lines. The finding is then listed as `[INTENDED]`. Never add it afterwards to get a broken work through.
+- **No work is dropped for its expression.** Not for a low comparison, a repeated subject, an unusual length, color or pace.
+- **New checks** are added only for a fault that really happened, never for how a work should look.
+- **One work in five is an experiment** (`check_diversity.py plan` names the slot): no taste profile, no comparison, rotation optional.
 
 ---
 
@@ -39,14 +56,15 @@ Check what the user has published since (at most once a day; if YouTube cannot b
 uv run python scripts/taste.py sync --max-age 1
 uv run python scripts/check_diversity.py plan
 ```
-Use the output to select:
-- **Genre** (rotating across the 7 genre buckets; never repeating the last 3 works)
+It names the slot, **REGULAR** or **EXPERIMENT**, and suggests where to start. Leave a suggestion when the idea needs it, and say why in the brief:
+- **Genre** (rotating across the 7 genre buckets)
 - **Composition Archetype** (rotating across the 6 spatial layouts)
-- **Motion Archetype** (rotating across the 5 temporal curves; for animations, vary duration between `900` and `1800` frames at 60fps — never lock to `720` frames)
+- **Motion Archetype** (rotating across the 5 temporal curves; for animations usually `900` to `1800` frames at 60fps)
 - **Tonal / Palette Family** (rotating across the 6 full-canvas tonal families)
-- **Banned Subject Tokens** (zero token overlap with the last 10 works)
+- **Recently used subjects** (better something else)
 
 ### 2. Concept Planning
+- **Experiment slot**: do not read `.agents/TASTE.md`. Start from a question the other works never asked.
 - **Standard Depth**: Follow `.agents/skills/planner/SKILL.md`. Read `sketch/WORKS.md` (recent works) and `.agents/TASTE.md`, check the idea against all past works with `uv run python scripts/registry.py search <subject> <technique>`, optionally query the `logic-lab` MCP server for specific algorithms, and output a full Creative Brief matching the **Output** option.
 - **Lite Depth**: Read `sketch/WORKS.md` and `.agents/TASTE.md`, run the same `registry.py search`, and write a concise inline Creative Brief (work name in 2–4 `snake_case` words, genre/composition/motion archetype, one-sentence visual theme, technique, 3–5 color palette, and differentiation from recent works).
 
@@ -55,12 +73,16 @@ Use the output to select:
 - **100% Pure Visual Canvas**: Zero `py5.text()`, zero `FIG. 01..08` telemetry flank cards, zero central medallions or museum borders, and zero signatures/hanko (落款・印章).
 - Use `lib.preview` (`preview_filename`, `maybe_save_exit_on_frame`) for still works or `lib.animation` (`step_animation_frame`) for animations.
 
-### 4. Programmatic Anti-Bias Check (Pre-Render)
-Verify that the code and work name pass all anti-clustering rules before spending render time:
+### 4. Checks Before Rendering
+Verify the promises before spending render time. `[HINT]` lines are questions to the artist, not faults:
 ```bash
 uv run python scripts/check_diversity.py check {work_name}
 ```
-Fix any `[FAIL]` items immediately.
+Then draw the first 5 seconds and check them for an empty picture, a white or black moment at the start, and errors:
+```bash
+uv run python scripts/check_output.py --trial {work_name}
+```
+Fix any `[FAIL]` and run both again. **Do not start Step 5 before both print `[PASS]`**: the full render takes many minutes. After 3 failed attempts, discard the work as in Step 6.
 
 ### 5. Render & Preview Generation
 Run the sketch and ensure the process terminates cleanly:
@@ -70,16 +92,16 @@ uv run python sketch/{work_name}/main.py
 - **Still works**: Verify `sketch/{work_name}/{work_name}.png` (and any `_p2.png`, etc.) exists and is non-blank.
 - **Animation works**: Verify `sketch/{work_name}/{work_name}.mp4` and `sketch/{work_name}/{work_name}.png` exist and `frames/` is cleaned up.
 
-Then check the output for blank frames and sudden flashes, and fix any `[FAIL]` (the README line is checked again in Step 7):
+Then check the output for blank frames, a white start and sudden flashes, and fix any `[FAIL]` (the README line is checked again in Step 7):
 ```bash
 uv run python scripts/check_output.py {work_name}
 ```
 
-### 6. Critique & Revision
-- **Standard Depth**: Follow `.agents/skills/critic/SKILL.md`. Run `uv run python scripts/check_diversity.py check {work_name}`, inspect the generated preview image (`{work_name}.png`) and code, score all 5 axes, and return `APPROVE` or `REVISE` (up to 2 revisions).
-- **Lite Depth**: Perform one concise self-critique using the 5 axes in `.agents/skills/critic/SKILL.md` (up to 1 revision if needed), including the exemplar comparison.
-- **Record the verdict** of the final round with `uv run python scripts/taste.py log` (command in `critic/SKILL.md`).
-- **Shelve weak works**: if the work is still `REVISE` after the last allowed revision, log it as `shelve`, delete the `sketch/{work_name}/` directory created in this iteration, skip Steps 7 to 9, and go on to Step 10. Never register, commit or upload a work that was not approved.
+### 6. Critique & Viewing Order
+- **Standard Depth**: Follow `.agents/skills/critic/SKILL.md`. It answers `FIX` only for a fault or a broken promise; otherwise it returns comments, and one suggestion that would bring the work closer to its own intent. The artist decides whether to take it (up to 2 rounds).
+- **Lite Depth**: one concise self-critique with the same questions (up to 1 round).
+- **Record the view** with `uv run python scripts/taste.py log` (command in `critic/SKILL.md`). It sets the place in `uv run python scripts/taste.py queue`, the list the user looks through from the top.
+- **Discard only what is broken**: if a fault or a broken promise is still there after the last round, log it as `broken`, delete the `sketch/{work_name}/` directory created in this iteration, skip Steps 7 to 9, and go on to Step 10. Every other work goes on to Step 7, however it compared.
 
 ### 7. Documentation & Registry Update
 - Create `sketch/{work_name}/README.md` using `.agents/skills/shared/readme-template.md`.

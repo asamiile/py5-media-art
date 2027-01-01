@@ -27,9 +27,9 @@ class Cell:
         self.x = x
         self.y = y
         self.generation = generation
-        self.radius = max(2, 20 - generation * 2.5)
+        self.radius = max(40, 130 - generation * 12)
         self.age = 0
-        self.max_age = 120 - generation * 8
+        self.max_age = 80 - generation * 4
         self.parent_angle = parent_angle
         self.has_divided = False
         self.children = []
@@ -46,6 +46,20 @@ class Cell:
             b = min(255, b + 20)
 
         return py5.color(r, g, b)
+
+def spread_cells():
+    """Push overlapping cells apart, so that the colony grows outward."""
+    if len(cells) < 2:
+        return
+    pos = np.array([[c.x, c.y] for c in cells])
+    size = np.array([c.radius for c in cells])
+    gap = pos[:, None] - pos[None]
+    dist = np.sqrt((gap ** 2).sum(2)) + 1e-6
+    overlap = np.clip((size[:, None] + size[None]) * 0.52 - dist, 0, None)
+    np.fill_diagonal(overlap, 0)
+    pos += np.clip((gap / dist[..., None] * overlap[..., None]).sum(1) * 0.18, -6, 6)
+    for c, (x, y) in zip(cells, pos):
+        c.x, c.y = x, y
 
 def setup():
     py5.size(*SIZE)
@@ -67,22 +81,19 @@ def draw():
 
     py5.background(245, 245, 240)
     py5.no_stroke()
+    spread_cells()
 
     for cell in cells[:]:
         cell.age += 1
 
-        if cell.age > cell.max_age:
-            cells.remove(cell)
-            continue
-
-        progress = cell.age / cell.max_age
+        progress = min(1.0, cell.age / cell.max_age)
 
         if not cell.has_divided and progress > 0.6 and cell.generation < 8:
             cell.has_divided = True
 
             angle1 = cell.parent_angle + np.random.uniform(-0.3, 0.3)
             angle2 = cell.parent_angle + np.pi + np.random.uniform(-0.3, 0.3)
-            distance = cell.radius * 1.8
+            distance = cell.radius * 0.5
 
             child1_x = cell.x + np.cos(angle1) * distance
             child1_y = cell.y + np.sin(angle1) * distance

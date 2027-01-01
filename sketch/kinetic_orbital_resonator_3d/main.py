@@ -44,15 +44,18 @@ def setup():
     FRAMES_DIR.mkdir(exist_ok=True)
     py5.color_mode(py5.HSB, 360, 100, 100, 100)
     py5.background(0)
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
 
 def draw():
     # Motion blur using semi-transparent background
+    if py5.frame_count <= 2:
+        py5.background(0, 0, 0)  # P2D and P3D start with two gray pictures: clear both
     py5.push_matrix()
-    py5.reset_matrix()
     py5.no_lights()
     py5.blend_mode(py5.BLEND)
-    py5.fill(0, 0, 0, 30)
+    py5.fill(0, 0, 0, 45)
     py5.no_stroke()
+    py5.hint(py5.DISABLE_DEPTH_TEST)  # the picture is light on light, and depth from earlier frames would hide new lines
     py5.rect(0, 0, py5.width, py5.height)
     py5.pop_matrix()
 
@@ -95,7 +98,7 @@ def draw():
     # Draw solid rings
     py5.stroke_weight(4)
     for i in range(NUM_RINGS):
-        py5.stroke(45 + i * 2, 80, 100, 90) # Golden gradient
+        py5.stroke(24 + i * 1.2, 88, 95, 60) # Golden gradient
         py5.no_fill()
         py5.begin_shape()
         for j in range(NUM_POINTS):
@@ -111,16 +114,17 @@ def draw():
         
         for j in range(NUM_POINTS):
             # Only draw some lines to avoid blowing out to white
-            if j % 3 != 0:
+            if j % 4 != 0:
                 continue
                 
-            py5.stroke(50 + i * 2, 40, 100, 40) # Lighter amber/gold
+            py5.stroke(30 + i * 1.2, 80, 90, 16) # Lighter amber/gold
             py5.vertex(*ring_pts[i][:, j])
             
             next_j = (j + twist) % NUM_POINTS
             py5.vertex(*ring_pts[i+1][:, next_j])
     py5.end_shape()
 
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
     py5.save_frame(str(FRAMES_DIR / "frame-####.png"))
 
     if py5.frame_count % 60 == 0:

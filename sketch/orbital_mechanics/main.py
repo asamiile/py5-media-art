@@ -16,11 +16,8 @@ def get_acceleration(pos, planets):
     G = 1.5
     for p_pos, p_mass in planets:
         rel = p_pos - pos
-        dist2 = np.sum(rel**2)
-        dist = np.sqrt(dist2)
-        if dist < 5: continue
-        force = G * p_mass / (dist2 * dist)
-        acc += rel * force
+        dist2 = np.sum(rel**2, axis=1, keepdims=True)
+        acc += np.where(dist2 < 25, 0, rel * G * p_mass / np.maximum(dist2, 25) ** 1.5)
     return acc
 
 def rk4_step(pos, vel, planets, dt):
@@ -89,12 +86,11 @@ def draw():
     py5.blend_mode(py5.ADD)
     
     # Track paths for rendering
-    paths = [[] for _ in range(num_satellites)]
-    
+    track = []
     for _ in range(steps):
-        for i in range(num_satellites):
-            paths[i].append(s_pos[i].copy())
-            s_pos[i], s_vel[i] = rk4_step(s_pos[i], s_vel[i], planets, dt)
+        track.append(s_pos.copy())
+        s_pos, s_vel = rk4_step(s_pos, s_vel, planets, dt)
+    paths = np.stack(track, axis=1)
             
     # Render paths
     for i in range(num_satellites):
@@ -107,7 +103,7 @@ def draw():
         elif start_dist < 600: col = [200, 200, 255] # Violet
         else: col = [150, 180, 255] # Sky
             
-        alpha_base = py5.random(3, 10)
+        alpha_base = py5.random(22, 60)
         py5.no_fill()
         
         # Draw path segments with varying thickness
@@ -118,7 +114,7 @@ def draw():
             
             # Velocity-based thickness (heuristic for depth/speed)
             vel = np.linalg.norm(p2 - p1)
-            weight = np.clip(1.5 / (vel + 0.5), 0.2, 1.2)
+            weight = np.clip(6 / (vel + 1.5), 0.9, 2.2)
             
             py5.stroke_weight(weight)
             py5.stroke(col[0], col[1], col[2], alpha_base)
@@ -154,6 +150,7 @@ def draw():
 
     # Save preview
     py5.save_frame(str(OUTPUT_DIR / "preview.png"))
+    py5.exit_sketch()
     print(f"Saved preview to {OUTPUT_DIR / 'preview.png'}")
 
 if __name__ == "__main__":

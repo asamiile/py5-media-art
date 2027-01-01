@@ -40,8 +40,11 @@ def setup():
     py5.blend_mode(py5.ADD)
     py5.background(0)
     FRAMES_DIR.mkdir(exist_ok=True)
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
     
 def draw():
+    if py5.frame_count <= 2:
+        py5.background(0, 0, 0)  # P2D and P3D start with two gray pictures: clear both
     py5.blend_mode(py5.BLEND)
     # Fade background slightly to create trails for the glitches
     py5.fill(0, 0, 0, 15)
@@ -105,6 +108,7 @@ def draw():
                 w = 8
                 h = 10
                 py5.rect(x + glitch_x_offset, y, w, h)
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
     py5.save_frame(str(FRAMES_DIR / "frame-####.png"))
 
     if py5.frame_count % 60 == 0:

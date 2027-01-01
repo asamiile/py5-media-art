@@ -24,32 +24,45 @@ PREVIEW_SIZE, OUTPUT_SIZE, _ = get_sizes()
 SIZE = OUTPUT_SIZE
 
 # Solver Grid
-GRID_W = SIZE[0] // 2
-GRID_H = SIZE[1] // 2
+GRID_W = SIZE[0] // 6
+GRID_H = SIZE[1] // 6
 
 # Tyson-Fife Oregonator variables
-u = np.random.rand(GRID_H, GRID_W).astype(np.float32) * 0.2
-v = np.random.rand(GRID_H, GRID_W).astype(np.float32) * 0.2
+u = np.zeros((GRID_H, GRID_W), dtype=np.float32)
+v = np.zeros((GRID_H, GRID_W), dtype=np.float32)
 
 # Parameters
 epsilon = 0.03
 q = 0.002
 f = 1.4
-Du = 0.15
-Dv = 0.08
+Du = 9.0
+Dv = 1.0
 dt = 0.005
 
 # Inject some initial seed spots for spirals
 for _ in range(12):
     cx = random.randint(GRID_W // 4, 3 * GRID_W // 4)
     cy = random.randint(GRID_H // 4, 3 * GRID_H // 4)
-    r = random.randint(10, 25)
-    # Create phase differences for spirals
-    Y, X = np.meshgrid(np.arange(GRID_H), np.arange(GRID_W), indexing='ij')
-    dist = np.sqrt((X - cx)**2 + (Y - cy)**2)
-    mask = dist < r
-    u[mask] = 0.8
-    v[mask] = 0.4 + 0.3 * np.arctan2(Y[mask] - cy, X[mask] - cx)
+    # A piece of wave with a resting side: its free ends curl into two spirals.
+    turn = random.uniform(0, 2 * np.pi)
+    Y, X = np.meshgrid(np.arange(GRID_H) - cy, np.arange(GRID_W) - cx, indexing='ij')
+    along = X * np.cos(turn) + Y * np.sin(turn)
+    across = Y * np.cos(turn) - X * np.sin(turn)
+    piece = np.abs(across) < random.randint(25, 60)
+    u[piece & (along >= 0) & (along < 8)] = 0.9
+    v[piece & (along < 0) & (along > -30)] = 0.3
+
+
+PACEMAKERS = [(random.randrange(GRID_W), random.randrange(GRID_H), random.randint(70, 130)) for _ in range(5)]
+
+
+def start_waves(frame):
+    """A few spots fire again and again, each with its own rhythm, and send out rings."""
+    for x, y, period in PACEMAKERS:
+        if frame % period == 5:
+            Y, X = np.ogrid[:GRID_H, :GRID_W]
+            u[(X - x) ** 2 + (Y - y) ** 2 < 64] = 0.9
+
 
 def setup():
     py5.size(*SIZE)
@@ -67,7 +80,7 @@ def laplacian(grid):
 def update_oregonator():
     global u, v
     # Sub-stepping for stability
-    for _ in range(4):
+    for _ in range(5):
         lap_u = laplacian(u)
         lap_v = laplacian(v)
         
@@ -85,6 +98,7 @@ def update_oregonator():
         v = np.clip(v, 0.0, 1.0)
 
 def draw():
+    start_waves(py5.frame_count)
     update_oregonator()
     
     # Render state u and v to screen
@@ -109,7 +123,7 @@ def draw():
     img = py5.create_image(GRID_W, GRID_H, py5.ARGB)
     img.load_np_pixels()
     img.np_pixels[:] = img_data
-    img.update_pixels()
+    img.update_np_pixels()
     
     py5.image(img, 0, 0, py5.width, py5.height)
     

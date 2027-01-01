@@ -115,3 +115,22 @@ def draw():
 - MP4 files are generated outputs; do not commit them. After commit, they are moved to Google Drive (`.agents/skills/shared/drive-upload.md`).
 - Do not fix random seed; results should vary each run.
 - On Retina, after `py5.load_np_pixels()`, get actual size from `py5.np_pixels.shape[:2]`.
+
+### Mistakes that leave the picture empty or white
+
+Found in about 60 finished works. None of them prints an error; `scripts/check_output.py --trial` finds the result.
+
+- **`blend_mode(ADD)` still on at the end of `draw()`** in P2D/P3D without `background()`: the next frame adds the whole picture to itself until all is white. End `draw()` with `py5.blend_mode(py5.BLEND)`, and draw a fading full-screen `rect` in `BLEND`, never in `ADD`.
+- **`background()` only in `setup()`** in P2D/P3D: the second frame starts from a gray picture, which flashes. Call it in `draw()` while `py5.frame_count <= 2`.
+- **Depth test in P3D without `background()`**: a full-screen `rect` hides what is behind it, and depth kept from earlier frames hides new lines, so that only slivers remain. For light drawn with `ADD`, call `py5.hint(py5.DISABLE_DEPTH_TEST)` in `draw()` and leave it off.
+- **`py5.scale(k)` in P3D thickens points and lines too**: at `scale(35)` a 2.5 px dot becomes about 90 px and everything melts into one blob. Use `stroke_weight(px / k)`.
+- **`reset_matrix()` before the fading `rect` in P3D** moves it out of view, so nothing ever fades. Draw the `rect` before any `translate`, without `reset_matrix()`.
+- **`py5.camera(...)` is still set when the next frame starts**: the fading `rect` then covers only a slanted part and old pictures stay. Call `py5.camera()` without arguments before it.
+- **Settings stay on for the next frame**: `rect_mode(CENTER)` left on makes the fading `rect(0, 0, width, height)` cover a quarter only. Set `rect_mode(CORNER)` before it.
+- **Random hues in `ADD`** add up to white or gray, and so does high alpha where many lines cross: take the hue from speed, place or group, and lower alpha to 5-30% for thousands of overlapping lines.
+- **`img.np_pixels` needs `img.update_np_pixels()`**; `img.update_pixels()` shows nothing.
+- **`py5.height` or `py5.width` at the top of the file** is 100, before `size()` runs: use `SIZE`.
+- **`py5.os_noise()` goes from -1 to 1, `py5.noise()` from 0 to 1**: a wrong `- 0.5` pushes everything out of the picture.
+- **Points and lines of 1-2 px with low alpha** disappear. At 4K use at least 4 px, or alpha above a third.
+- **Pixel distances made for 1080p** (`radius = 300`) are tiny at 4K: derive them from `SIZE`.
+- **`pos[index] += move` with repeated indices** keeps only the last value: use `np.add.at`.

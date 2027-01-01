@@ -45,6 +45,7 @@ def setup():
             diff = np.sum(np.abs(vertices[i] - vertices[j]))
             if np.isclose(diff, 2.0):
                 edges.append((i, j))
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
 
 def mat_rotate_xy(theta):
     return np.array([
@@ -72,8 +73,12 @@ def mat_rotate_xw(theta):
 
 def draw():
     # Motion blur using semi-transparent background
+    if py5.frame_count <= 2:
+        py5.background(0, 0, 5)  # P2D and P3D start with two gray pictures: clear both
     py5.blend_mode(py5.BLEND)
-    py5.fill(0, 0, 5, 20)
+    py5.no_stroke()
+    py5.fill(0, 0, 5, 9)
+    py5.hint(py5.DISABLE_DEPTH_TEST)  # the picture is light on light, and depth from earlier frames would hide new lines
     py5.rect(0, 0, py5.width, py5.height)
     
     py5.blend_mode(py5.ADD)
@@ -106,14 +111,14 @@ def draw():
         p3d = proj_matrix.dot(v)
         projected_3d.append(p3d)
     
-    projected_3d = np.array(projected_3d) * 400
+    projected_3d = np.array(projected_3d) * py5.height * 0.62
     
     # Slowly rotate the 3D projection
     py5.rotate_y(t * 0.4)
     py5.rotate_x(t * 0.2)
     
     # Draw edges
-    py5.stroke_weight(3)
+    py5.stroke_weight(6)
     py5.no_fill()
     for edge in edges:
         p1 = projected_3d[edge[0]]
@@ -121,7 +126,7 @@ def draw():
         
         dist = np.linalg.norm(p1 - p2)
         hue = (180 + t * 40 + dist * 0.5) % 360
-        py5.stroke(hue, 90, 100, 60)
+        py5.stroke(hue, 90, 100, 30)
         
         py5.begin_shape(py5.LINES)
         py5.vertex(*p1)
@@ -129,7 +134,7 @@ def draw():
         py5.end_shape()
 
     # Draw vertices
-    py5.stroke_weight(12)
+    py5.stroke_weight(22)
     for p in projected_3d:
         hue = (200 + t * 40 + p[2] * 0.2) % 360
         py5.stroke(hue, 90, 100, 80)
@@ -137,6 +142,7 @@ def draw():
 
     py5.pop_matrix()
 
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
     py5.save_frame(str(FRAMES_DIR / "frame-####.png"))
 
 

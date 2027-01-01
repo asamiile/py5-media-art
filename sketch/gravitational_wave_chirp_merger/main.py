@@ -28,8 +28,8 @@ class GWSystem:
         self.w, self.h = w, h
         # Grid of tracers in 3D
         num_side = int(np.sqrt(PARTICLE_COUNT))
-        x = np.linspace(-800, 800, num_side)
-        z = np.linspace(-800, 800, num_side)
+        x = np.linspace(-1300, 1300, num_side)
+        z = np.linspace(-1300, 1300, num_side)
         X, Z = np.meshgrid(x, z)
         self.base_pos = np.stack([X.flatten(), np.zeros(X.size), Z.flatten()], axis=1).astype(np.float32)
         self.particles = self.base_pos.copy()
@@ -64,7 +64,7 @@ class GWSystem:
         dist2 = np.linalg.norm(self.base_pos - bh2, axis=1)
         
         # Quadrupole ripple proxy: A/r * cos(k*r - omega*t + angle)
-        wave_k = 0.1
+        wave_k = 0.055
         wave_speed = 10.0
         
         # Phase delay based on distance
@@ -73,14 +73,14 @@ class GWSystem:
         
         # Ripples
         amp = 100.0 / (dist1 + 100) + 100.0 / (dist2 + 100)
-        h1 = (100.0 / (dist1 + 10)) * np.cos(phi1)
-        h2 = (100.0 / (dist2 + 10)) * np.cos(phi2)
+        h1 = (5200.0 / (dist1 + 110)) * np.cos(phi1)
+        h2 = (5200.0 / (dist2 + 110)) * np.cos(phi2)
         
         self.particles[:, 1] = h1 + h2
         
         # Add some "spiraling" displacement
-        self.particles[:, 0] = self.base_pos[:, 0] + (h1 + h2) * 0.2
-        self.particles[:, 2] = self.base_pos[:, 2] + (h1 + h2) * 0.2
+        self.particles[:, 0] = self.base_pos[:, 0] + (h1 + h2) * 0.1
+        self.particles[:, 2] = self.base_pos[:, 2] + (h1 + h2) * 0.1
         
         # BH cores
         self.bh_pos = np.stack([bh1, bh2], axis=0)
@@ -115,20 +115,20 @@ class GWSystem:
         pts, scale = self.project(self.particles, ry, rx)
         
         # Draw background tracers (Subtle Indigo)
-        py5.stroke(60, 50, 150, 100)
-        py5.stroke_weight(1.2)
+        py5.stroke(90, 75, 225, 190)
+        py5.stroke_weight(2.6)
         py5.points(pts[::2])
         
         # Draw highlighted ripples
         disp = np.abs(self.particles[:, 1])
-        m = disp > 3.0
+        m = disp > 16.0
         if np.any(m):
             pts_high = pts[m]
             disp_high = disp[m]
             
             # Cyan ripples - Core
             py5.stroke(0, 255, 255, 180)
-            py5.stroke_weight(2.5)
+            py5.stroke_weight(3.5)
             py5.points(pts_high[::2])
             
             # Cyan ripples - Bloom
@@ -137,7 +137,7 @@ class GWSystem:
             py5.points(pts_high[::4])
             
             # White crests
-            m2 = disp_high > 8.0 # Lower threshold for more drama
+            m2 = disp_high > 30.0 # Lower threshold for more drama
             if np.any(m2):
                 py5.stroke(255, 255, 255, 255)
                 py5.stroke_weight(1.5)

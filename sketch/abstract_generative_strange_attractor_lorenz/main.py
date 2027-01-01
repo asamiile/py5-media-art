@@ -32,7 +32,7 @@ BETA = 8.0 / 3.0
 
 # Initialize particles in a tiny cluster to show chaotic divergence
 # Start near a known unstable fixed point
-start_points = np.random.normal(loc=[0.1, 0.1, 0.1], scale=0.01, size=(NUM_PARTICLES, 3)).astype(np.float32)
+start_points = np.random.normal(loc=[0.0, 0.0, 25.0], scale=9.0, size=(NUM_PARTICLES, 3)).astype(np.float32)
 
 pos = start_points.copy()
 # Store previous positions to draw lines
@@ -45,6 +45,7 @@ def setup():
     # Don't clear background entirely in draw to create a huge motion trail effect
     py5.background(5, 5, 10)
     FRAMES_DIR.mkdir(exist_ok=True)
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
     
 def draw():
     global pos, prev_pos
@@ -52,7 +53,8 @@ def draw():
     # Motion blur / fading
     py5.blend_mode(py5.BLEND)
     py5.no_stroke()
-    py5.fill(5, 5, 10, 4)
+    py5.fill(240, 60, 4, 14)
+    py5.hint(py5.DISABLE_DEPTH_TEST)  # or it hides everything behind it
     py5.rect(0, 0, py5.width, py5.height)
     
     py5.blend_mode(py5.ADD)
@@ -60,7 +62,7 @@ def draw():
     t = py5.frame_count * 0.01
     
     # Camera / Viewport
-    py5.translate(py5.width / 2, py5.height / 2 + 100, -300)
+    py5.translate(py5.width / 2, py5.height / 2, -300)
     
     # The Lorenz attractor has a dominant Z-axis, usually plotted X vs Z or similar.
     # We will slowly orbit it.
@@ -69,7 +71,7 @@ def draw():
     py5.rotate_z(py5.cos(t * 0.3) * 0.2)
     
     # Scale up the attractor (the coordinates are usually within -20 to 20 or so)
-    SCALE = 18.0
+    SCALE = py5.height / 62
     py5.scale(SCALE)
     # Center the attractor (Z is usually positive, averaging around 25)
     py5.translate(0, 0, -25)
@@ -90,7 +92,7 @@ def draw():
     pos[:, 1] += dy * DT
     pos[:, 2] += dz * DT
     
-    py5.stroke_weight(0.1 / SCALE) # Very thin lines
+    py5.stroke_weight(3.5 / SCALE)  # scale() makes dots thicker too
     
     # Render particles as lines
     # We iterate, but we can do it somewhat efficiently.
@@ -102,12 +104,13 @@ def draw():
         vel = velocities[i]
         brightness = np.clip(vel * 2, 30, 100)
         
-        py5.stroke(hue, 90, brightness, 30)
+        py5.stroke(hue, 88, brightness, 45)
         
         # Draw a line from prev to current
         py5.line(prev_pos[i, 0], prev_pos[i, 1], prev_pos[i, 2],
                  pos[i, 0], pos[i, 1], pos[i, 2])
 
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
     py5.save_frame(str(FRAMES_DIR / "frame-####.png"))
 
     if py5.frame_count % 60 == 0:

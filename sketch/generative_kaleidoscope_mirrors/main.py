@@ -30,11 +30,12 @@ def setup():
     py5.pixel_density(1)
     py5.color_mode(py5.HSB, 360, 100, 100, 100)
     FRAMES_DIR.mkdir(exist_ok=True)
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
     
 def draw_base_segment(t):
     # Draw complex, abstract, asymmetrical geometry inside the base slice
     py5.no_fill()
-    py5.stroke_weight(2)
+    py5.stroke_weight(3)
     
     for i in range(15):
         # Parametric curves driven by time and index
@@ -56,7 +57,7 @@ def draw_base_segment(t):
         
         # Dynamic color
         hue = (i * 20 + t * 50) % 360
-        py5.stroke(hue, 90, 100, 80)
+        py5.stroke(hue, 95, 90, 8)
         
         # Draw elegant bezier curves
         py5.bezier(c1x, c1y, 0, c2x, c2y, py5.sin(t+i)*50, c3x, c3y, py5.cos(t+i)*50, c4x, c4y, 0)
@@ -66,15 +67,18 @@ def draw_base_segment(t):
             py5.push_matrix()
             py5.translate(c4x, c4y, 0)
             py5.no_stroke()
-            py5.fill((hue + 180) % 360, 80, 100, 90)
+            py5.fill((hue + 180) % 360, 80, 100, 30)
             py5.circle(0, 0, 10)
             py5.pop_matrix()
 
 def draw():
     # Motion blur background
+    if py5.frame_count <= 2:
+        py5.background(5, 5, 8)  # P2D and P3D start with two gray pictures: clear both
     py5.blend_mode(py5.BLEND)
     py5.no_stroke()
     py5.fill(5, 5, 8, 25)
+    py5.hint(py5.DISABLE_DEPTH_TEST)  # the picture is light on light, and depth from earlier frames would hide new lines
     py5.rect(0, 0, py5.width, py5.height)
     
     py5.blend_mode(py5.ADD)
@@ -84,6 +88,7 @@ def draw():
     py5.translate(py5.width / 2, py5.height / 2)
     
     # Global rotation
+    py5.scale(py5.height / 1500)
     py5.rotate_z(-t * 0.1)
     
     # Kaleidoscope reflection logic
@@ -99,6 +104,7 @@ def draw():
         draw_base_segment(t)
         py5.pop_matrix()
 
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
     py5.save_frame(str(FRAMES_DIR / "frame-####.png"))
 
     if py5.frame_count % 60 == 0:

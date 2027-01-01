@@ -41,11 +41,16 @@ def setup():
 
 def draw():
     global pos, vel
+    if py5.frame_count <= 2:
+        py5.background(0)  # P2D and P3D start with two gray pictures: clear both
+    py5.blend_mode(py5.BLEND)  # darken: under ADD this would brighten until all is white
     
     py5.no_stroke()
     py5.fill(0, 10)
+    py5.camera()  # the camera of the last frame would leave part of the picture uncovered
     py5.rect(0, 0, py5.width, py5.height)
     
+    py5.blend_mode(py5.ADD)
     t = py5.frame_count * 0.01
     
     # Vectorized update
@@ -78,14 +83,15 @@ def draw():
     py5.translate(py5.width/2, py5.height/2, 0)
     py5.rotate_y(t * 0.2)
     
-    py5.stroke_weight(2)
+    py5.stroke_weight(3)
     py5.begin_shape(py5.LINES)
     for i in range(NUM_PARTICLES):
         hue = (hues[i] + speeds[i] * 5) % 360
-        py5.stroke(hue, 80, 80 + speeds[i]*2, 40)
+        py5.stroke(hue, 80, 80 + speeds[i]*2, 30)
         py5.vertex(pos[i,0], pos[i,1], pos[i,2])
         py5.vertex(pos[i,0]-vel[i,0]*2, pos[i,1]-vel[i,1]*2, pos[i,2]-vel[i,2]*2)
     py5.end_shape()
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
 
     if py5.frame_count % 60 == 0:
         print(f"[Render Progress] Frame {py5.frame_count}/{TOTAL_FRAMES} ({(py5.frame_count/TOTAL_FRAMES)*100:.1f}%)")

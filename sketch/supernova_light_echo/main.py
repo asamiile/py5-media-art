@@ -23,7 +23,7 @@ PREVIEW_SIZE, OUTPUT_SIZE, SIZE = get_sizes()
 # Constants
 PARTICLE_COUNT = 150000
 STAR_COUNT = 4000
-SHELL_WIDTH = 30.0
+SHELL_WIDTH = 75.0
 MAX_RADIUS = 1200
 
 def setup():
@@ -64,7 +64,7 @@ def draw():
     shell_r = (time_val / DURATION_SEC) * MAX_RADIUS * 1.2
     
     # Camera
-    cam_dist = 800 + py5.sin(time_val * 0.1) * 200
+    cam_dist = 1700 + py5.sin(time_val * 0.1) * 200
     py5.camera(cam_dist * py5.cos(time_val * 0.1), 
                cam_dist * py5.sin(time_val * 0.1), 
                cam_dist * py5.sin(time_val * 0.1), 
@@ -73,11 +73,11 @@ def draw():
     # 1. Starfield
     py5.stroke(200, 200, 255, 100)
     py5.stroke_weight(1)
-    for s in stars:
-        py5.point(*s)
+    py5.points(stars)
         
     # 2. Light Echo (Dust)
     # Calculate distance for all particles
+    wisps = np.clip((density - 0.48) * 5, 0, 1)  # dust in clouds, not an even haze
     dist = np.linalg.norm(pos, axis=1)
     
     # Alpha based on proximity to the expanding shell
@@ -86,7 +86,7 @@ def draw():
     alpha_base = np.exp(-(diff**2) / (SHELL_WIDTH**2))
     
     # Final alpha: density * alpha_base
-    final_alpha = density * alpha_base * 255
+    final_alpha = wisps * alpha_base * 255
     
     # Filter particles to render only visible ones for speed
     mask = final_alpha > 5
@@ -100,12 +100,12 @@ def draw():
     for a_val in [50, 150, 250]:
         a_mask = (a_visible >= a_val - 50) & (a_visible < a_val + 50)
         if np.any(a_mask):
-            py5.stroke(0, 200, 255, a_val // 2)
-            py5.stroke_weight(2)
+            py5.stroke(0, 150, 255, min(255, a_val))
+            py5.stroke_weight(9)
             py5.points(p_visible[a_mask])
             
-            py5.stroke(200, 255, 255, a_val // 4)
-            py5.stroke_weight(1)
+            py5.stroke(255, 190, 150, min(255, a_val * 2))
+            py5.stroke_weight(4)
             py5.points(p_visible[a_mask])
             
     py5.blend_mode(py5.BLEND)

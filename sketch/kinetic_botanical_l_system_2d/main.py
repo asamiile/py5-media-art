@@ -33,7 +33,7 @@ RULES = {
 }
 GENERATIONS = 5
 BASE_ANGLE = 23.5
-BASE_STEP = 5.2
+BASE_STEP = 16.0
 
 # Global L-System sentence
 sentence = ""
@@ -105,7 +105,7 @@ def draw():
         
         # Calculate dynamic step length and segment width
         step = BASE_STEP * (1.0 - depth_ratio * 0.35)
-        weight = max(0.8, 6.0 * (1.0 - depth_ratio) + 0.5)
+        weight = max(3.0, 17.0 * (1.0 - depth_ratio) + 1.5)
         
         # Compute dynamic wind offset at this branch depth
         # Alternates direction based on depth and uses time to sway
@@ -115,7 +115,7 @@ def draw():
             # Draw stem: shifting from dark forest emerald to neon mint
             stem_hue = py5.lerp(120, 165, depth_ratio)
             stem_sat = py5.lerp(85, 45, depth_ratio)
-            stem_bri = py5.lerp(35, 80, depth_ratio)
+            stem_bri = py5.lerp(60, 90, depth_ratio)
             
             py5.stroke(stem_hue, stem_sat, stem_bri, 65)
             py5.stroke_weight(weight)
@@ -150,7 +150,7 @@ def draw():
             
         elif symbol == "X":
             # Terminal symbol: draw bioluminescent flowers at tips
-            if depth_ratio > 0.65:
+            if depth_ratio > 0.5:
                 py5.push_matrix()
                 py5.no_stroke()
                 

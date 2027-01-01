@@ -24,10 +24,10 @@ PREVIEW_SIZE, OUTPUT_SIZE, SIZE = get_sizes()
 
 NUM_PARTICLES = 50000
 # Initial positions slightly randomized around a point
-pos = np.random.randn(NUM_PARTICLES, 3) * 0.1
+pos = np.random.randn(NUM_PARTICLES, 3) * 12.0
 pos[:, 0] += 0.1
 pos[:, 1] += 0.1
-pos[:, 2] += 0.1
+pos[:, 2] += 25.0
 
 # Lorenz attractor parameters
 sigma = 10.0
@@ -40,6 +40,7 @@ def setup():
     py5.pixel_density(1)
     py5.color_mode(py5.HSB, 360, 100, 100, 100)
     FRAMES_DIR.mkdir(exist_ok=True)
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
     
 def draw():
     global pos
@@ -47,7 +48,8 @@ def draw():
     # Motion blur / glowing trails effect
     py5.blend_mode(py5.BLEND)
     py5.no_stroke()
-    py5.fill(10, 15)
+    py5.fill(0, 0, 3, 28)
+    py5.hint(py5.DISABLE_DEPTH_TEST)  # or it hides everything behind it
     py5.rect(0, 0, py5.width, py5.height)
     
     py5.blend_mode(py5.ADD)
@@ -78,9 +80,9 @@ def draw():
     py5.rotate_x(py5.sin(t * 0.2) * 0.3)
     
     # Scale up the Lorenz coordinates (usually range -20 to 20) to screen space
-    scale_factor = 15.0
+    scale_factor = py5.height / 62
     
-    py5.stroke_weight(1.5)
+    py5.stroke_weight(4)
     
     # Render particles as points
     # We will use points instead of individual shapes for performance with 50,000 particles
@@ -94,12 +96,13 @@ def draw():
         # Color based on speed and Z-depth
         speed = abs(dx[i]) + abs(dy[i]) + abs(dz[i])
         hue = (py5.remap(speed, 0, 0.5, 180, 360) + t * 20) % 360
-        brightness = py5.remap(pz, -400, 400, 30, 100)
+        brightness = py5.remap(pz, -900, 900, 40, 100)
         
-        py5.stroke(hue, 80, brightness, 20)
+        py5.stroke(hue, 90, brightness, 34)
         py5.vertex(px, py, pz)
     py5.end_shape()
 
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
     py5.save_frame(str(FRAMES_DIR / "frame-####.png"))
 
     if py5.frame_count % 60 == 0:

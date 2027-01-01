@@ -78,7 +78,8 @@ def draw():
         b = (3 * r_hat * m_dot_r - s.moment) / dist_sq
         field += b
 
-    p_vel = p_vel * DAMPING + field * ADVECTION_STEP
+    field /= np.linalg.norm(field, axis=1, keepdims=True) + 1e-12
+    p_vel = p_vel * 0.8 + field * ADVECTION_STEP
     particles += p_vel
     p_age += 1
     
@@ -111,7 +112,7 @@ def draw():
     for g in range(3):
         mask = (np.arange(NUM_PARTICLES) % 3 == g)
         speed = np.linalg.norm(p_vel[mask], axis=1)
-        alpha = np.clip(speed * 30, 2, 35)
+        alpha = np.clip(speed * 30, 30, 70)
         
         if g == 0: # Emerald
             py5.stroke(150, 70, 100, np.mean(alpha))
@@ -120,9 +121,9 @@ def draw():
         else: # Cobalt
             py5.stroke(210, 80, 100, np.mean(alpha))
             
-        py5.stroke_weight(1.0)
+        py5.stroke_weight(1.6)
         # Using py5.points() with a numpy array of coordinates
-        py5.points(particles[mask])
+        py5.lines(np.hstack([particles[mask], particles[mask] - p_vel[mask] * 6]))
         
     py5.color_mode(py5.RGB, 255, 255, 255, 255)
     py5.blend_mode(py5.BLEND)

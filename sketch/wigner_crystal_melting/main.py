@@ -101,11 +101,11 @@ def draw():
         
         py5.fill(r, g, b, a)
         # Draw central star
-        py5.circle(pos[i, 0], pos[i, 1], 2)
+        py5.circle(pos[i, 0], pos[i, 1], 9)
         
         # Draw halo
         py5.fill(r, g, b, a * 0.2)
-        py5.circle(pos[i, 0], pos[i, 1], 6)
+        py5.circle(pos[i, 0], pos[i, 1], 30)
 
     # 3. Save Frame and Video Export
     py5.save_frame(str(FRAMES_DIR / "frame-####.png"))

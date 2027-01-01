@@ -25,10 +25,10 @@ PREVIEW_SIZE, OUTPUT_SIZE, _ = get_sizes()
 SIZE = OUTPUT_SIZE
 
 # Space Colonization Algorithm parameters
-NUM_ATTRACTORS = 15000
-ATTRACT_DIST = py5.height * 0.15 # Max distance to be influenced
-KILL_DIST = py5.height * 0.005  # Distance to eat an attractor
-BRANCH_LEN = py5.height * 0.006
+NUM_ATTRACTORS = 6000
+ATTRACT_DIST = SIZE[1] * 0.15 # Max distance to be influenced
+KILL_DIST = SIZE[1] * 0.009  # Distance to eat an attractor
+BRANCH_LEN = SIZE[1] * 0.006
 
 attractors = []
 nodes = [] # (x, y, parent_idx, thickness)
@@ -195,7 +195,7 @@ def draw():
     for i in range(len(nodes)):
         parent_idx = nodes[i][2]
         if parent_idx != -1:
-            py5.stroke_weight(thickness[i] * 0.5)
+            py5.stroke_weight(max(2.0, thickness[i] * 1.5))
             # Add a slight color gradient based on height
             h = py5.remap(nodes[i][1], py5.height, 0, 140, 180)
             py5.stroke(h, 90, 80)

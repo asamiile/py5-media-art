@@ -82,7 +82,8 @@ def setup():
     loom = NebularLoom(py5.width, py5.height)
     
     # Dense starfield
-    py5.stroke_weight(1)
+
+def draw_stars():
     for _ in range(3000):
         # Variation in star color and brightness
         sz = py5.random(1, 2.5)
@@ -92,12 +93,15 @@ def setup():
         else:
             py5.stroke(200, 220, 255, py5.random(100, 200)) # Cool stars
         py5.point(py5.random(py5.width), py5.random(py5.height))
-    
-    py5.blend_mode(py5.ADD)
+
 
 def draw():
     global loom
+    if py5.frame_count <= 2:
+        py5.background(2, 4, 12)  # P2D and P3D start with two gray pictures: clear both
+        draw_stars()
     loom.update(py5.frame_count)
+    py5.blend_mode(py5.ADD)
     
     # Iridescent Nebula Palette
     # Indigo, Cobalt, Rose Gold, Silver
@@ -114,7 +118,7 @@ def draw():
     vel = loom.vel
     speeds = np.sqrt(np.sum(vel**2, axis=1))
     
-    py5.stroke_weight(1.2)
+    py5.stroke_weight(2)
     
     # Partition particles for coloring
     chunk = NUM_PARTICLES // 4
@@ -135,6 +139,7 @@ def draw():
         for j in range(len(batch_pos)):
             py5.stroke(c[0], c[1], c[2], alphas[j])
             py5.point(batch_pos[j, 0], batch_pos[j, 1])
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
 
     maybe_save_exit_on_frame(PREVIEW_FRAME, SKETCH_DIR, filename=PREVIEW_FILENAME)
 

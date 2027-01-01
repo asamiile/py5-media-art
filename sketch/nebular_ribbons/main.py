@@ -48,9 +48,9 @@ class NebularRibbon:
         h = self.nodes[0].copy()
         
         ns = self.noise_seed
-        nx = py5.os_noise(t + ns[0], self.idx * 0.5) - 0.5
-        ny = py5.os_noise(t + ns[1], self.idx * 0.7) - 0.5
-        nz = py5.os_noise(t + ns[2], self.idx * 0.9) - 0.5
+        nx = py5.os_noise(t + ns[0], self.idx * 0.5)
+        ny = py5.os_noise(t + ns[1], self.idx * 0.7)
+        nz = py5.os_noise(t + ns[2], self.idx * 0.9)
         
         h[0] += nx * 35
         h[1] += ny * 35
@@ -81,14 +81,16 @@ def setup():
         
     for i in range(NUM_RIBBONS):
         ribbons.append(NebularRibbon(py5.width, py5.height, i))
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
 
 def draw():
     # Subtle decay for trails (not too much to keep it clean)
     py5.hint(py5.DISABLE_DEPTH_TEST)
     py5.fill(2, 4, 10, 8) # Low alpha for long trails
     py5.no_stroke()
+    py5.blend_mode(py5.BLEND)  # darken: under ADD this would brighten until all is white
     py5.rect(0, 0, py5.width, py5.height)
-    py5.hint(py5.ENABLE_DEPTH_TEST)
+    py5.blend_mode(py5.ADD)
 
     py5.blend_mode(py5.ADD)
     
@@ -121,6 +123,7 @@ def draw():
             py5.vertex(n1[0], n1[1] + w, n1[2])
         py5.end_shape()
 
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
     maybe_save_exit_on_frame(PREVIEW_FRAME, SKETCH_DIR, filename=PREVIEW_FILENAME)
 
 py5.run_sketch()

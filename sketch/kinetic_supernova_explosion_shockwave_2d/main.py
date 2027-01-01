@@ -43,7 +43,7 @@ def setup():
     
     # Initialize velocities with an outward burst
     angles = np.random.uniform(0, 2 * np.pi, NUM_PARTICLES)
-    speeds = np.random.normal(15.0, 5.0, NUM_PARTICLES) # Fast burst
+    speeds = np.random.normal(70.0, 24.0, NUM_PARTICLES) # Fast burst
     velocities = np.zeros((NUM_PARTICLES, 2), dtype=np.float32)
     velocities[:, 0] = np.cos(angles) * speeds
     velocities[:, 1] = np.sin(angles) * speeds
@@ -70,12 +70,12 @@ def draw():
     time_val = py5.frame_count * 0.01
     
     # Small random perturbation
-    perturbation = np.random.normal(0, 0.5, (NUM_PARTICLES, 2))
+    perturbation = np.random.normal(0, 0.9, (NUM_PARTICLES, 2))
     velocities += perturbation
     
     # Move
     positions += velocities
-    lifetimes -= 0.005
+    lifetimes -= 1.0 / TOTAL_FRAMES  # some of the cloud stays until the end
     
     # Mask active
     active = lifetimes > 0
@@ -94,7 +94,7 @@ def draw():
     med_mask = (speeds <= 5.0) & (speeds > 1.0)
     slow_mask = speeds <= 1.0
     
-    py5.stroke_weight(2.0)
+    py5.stroke_weight(5.0)
     
     # Fast
     if np.any(fast_mask):
@@ -103,12 +103,12 @@ def draw():
         
     # Medium
     if np.any(med_mask):
-        py5.stroke(300, 80, 100, 30)
+        py5.stroke(300, 80, 100, 50)
         py5.points(pos_active[med_mask])
         
     # Slow
     if np.any(slow_mask):
-        py5.stroke(180, 90, 80, 15)
+        py5.stroke(180, 90, 90, 45)
         py5.points(pos_active[slow_mask])
 
     py5.save_frame(str(FRAMES_DIR / "frame-####.png"))

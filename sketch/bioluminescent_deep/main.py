@@ -10,6 +10,7 @@ def setup():
     py5.size(*SIZE, py5.P2D)
     py5.background(5, 5, 20)
     py5.no_loop()
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
 
 def draw_creature(x, y, size, col):
     # Organic pulsating body
@@ -108,6 +109,7 @@ def draw():
 
 
     # Save preview
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
     py5.save_frame(str(OUTPUT_DIR / "preview.png"))
     print(f"Saved preview to {OUTPUT_DIR / 'preview.png'}")
 

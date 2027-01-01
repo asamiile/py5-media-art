@@ -27,7 +27,7 @@ STAR_COUNT = 10_000
 
 # State
 hubs_pos = np.random.uniform(-400, 400, (N_HUBS, 2))
-hubs_mass = np.random.uniform(200, 500, N_HUBS)
+hubs_mass = np.random.uniform(9000, 24000, N_HUBS)
 
 stars_pos = np.zeros((STAR_COUNT, 2), dtype=np.float32)
 stars_mag = np.zeros(STAR_COUNT, dtype=np.float32)
@@ -87,7 +87,7 @@ def draw():
     
     # Source intensity (a simple Gaussian or nebula shape)
     dist_src = np.sqrt((eta[:, 0] - src_x)**2 + (eta[:, 1] - src_y)**2)
-    intensity = np.exp(-dist_src**2 / (2 * 80**2))
+    intensity = np.exp(-dist_src**2 / (2 * 110**2))
     
     # We can also add a secondary source or noise
     intensity += 0.3 * np.exp(-((eta[:, 0] + src_x)**2 + (eta[:, 1] + src_y)**2) / (2 * 120**2))
@@ -118,10 +118,17 @@ def draw():
     # Actually, for 100k points, we should try to be fast.
     
     # Draw points with sub-sampling if needed
-    for i in range(0, len(points), 2):
-        py5.stroke(hues[i], sats[i], bris[i], alphas[i])
-        py5.point(points[i, 0], points[i, 1])
+    level = np.clip((ints * 12).astype(int), 0, 11)
+    for k in range(12):  # one call for each brightness level
+        spots = points[level == k]
+        if len(spots) == 0:
+            continue
+        glow = (k + 1) / 12
+        py5.stroke((275 - 245 * glow) % 360, 85 - 50 * glow, 35 + 65 * glow, 35 + 55 * glow)
+        py5.stroke_weight(2.5 + 2.5 * glow)
+        py5.points(spots)
         
+    py5.color_mode(py5.RGB, 255, 255, 255, 255)
     py5.pop_matrix()
     
     # Save frames

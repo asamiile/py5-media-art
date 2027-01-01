@@ -33,12 +33,16 @@ def setup():
     py5.pixel_density(1)
     py5.color_mode(py5.HSB, 360, 100, 100, 100)
     FRAMES_DIR.mkdir(exist_ok=True)
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
     
 def draw():
     # Motion blur effect using semi-transparent background
+    if py5.frame_count <= 2:
+        py5.background(5, 5, 10)  # P2D and P3D start with two gray pictures: clear both
     py5.blend_mode(py5.BLEND)
     py5.no_stroke()
     py5.fill(5, 5, 10, 15)
+    py5.hint(py5.DISABLE_DEPTH_TEST)  # the picture is light on light, and depth from earlier frames would hide new lines
     py5.rect(0, 0, py5.width, py5.height)
     
     py5.blend_mode(py5.ADD)
@@ -46,6 +50,7 @@ def draw():
     t = py5.frame_count * 0.01
     
     py5.translate(py5.width / 2, py5.height / 2, -200)
+    py5.scale(1.5)
     py5.rotate_x(t * 0.5)
     py5.rotate_y(t * 0.3)
     
@@ -90,16 +95,17 @@ def draw():
     
     # Map colors
     speed = np.sqrt(vel[:, 0]**2 + vel[:, 1]**2 + vel[:, 2]**2)
-    colors = (colors + speed * 0.5) % 360
+    colors = (185 + speed * 5 + py5.frame_count * 0.2) % 360  # color by speed: random hues add up to gray
     
     # Draw particles
-    py5.stroke_weight(2.5)
+    py5.stroke_weight(5)
     py5.begin_shape(py5.POINTS)
     for i in range(NUM_PARTICLES):
         py5.stroke(colors[i], 80, 100, 60)
         py5.vertex(pos[i, 0], pos[i, 1], pos[i, 2])
     py5.end_shape()
 
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
     py5.save_frame(str(FRAMES_DIR / "frame-####.png"))
 
     if py5.frame_count % 60 == 0:

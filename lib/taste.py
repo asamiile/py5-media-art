@@ -41,12 +41,17 @@ def days_since_check(site: str) -> int | None:
 
 
 def match_titles(titles: list[str]) -> list[str]:
-    """Map published titles ("kinetic hopf fibration 4d") to work names."""
+    """The works that published titles ("kinetic hopf fibration 4d") name."""
+    return sorted({name for name in title_works(titles) if name})
+
+
+def title_works(titles: list[str]) -> list[str]:
+    """The work each title names, or ""."""
     def key(text: str) -> str:
         return re.sub(r"[^a-z0-9]", "", re.sub(r"(\.mp4|_p\d+)$", "", text.strip().lower()))
 
     works = {key(p.name): p.name for p in SKETCH_ROOT.iterdir() if p.is_dir()}
-    return sorted({works[key(t)] for t in titles if key(t) in works})
+    return [works.get(key(t), "") for t in titles]
 
 
 def add_published(site: str, names: list[str]) -> int:
@@ -60,7 +65,7 @@ def add_published(site: str, names: list[str]) -> int:
 
 
 def youtube_uploads() -> dict[str, dict[str, str]]:
-    """``{work: {"id": ..., "privacy": ...}}`` for videos uploaded by ``scripts/publish.py``."""
+    """``{work: {"id": ..., "privacy": ...}}``, from uploads and from ``scripts/publish.py sync``."""
     return _load().get("youtube_uploads", {})
 
 
@@ -71,6 +76,18 @@ def record_upload(name: str, video_id: str, privacy: str) -> None:
     if privacy == "public":
         data["works"]["youtube"] = sorted({*data["works"].get("youtube", []), name})
     PUBLISHED_JSON.write_text(json.dumps(data, indent=1) + "\n", encoding="utf-8")
+
+
+def record_channel(videos: list[tuple[str, str]]) -> int:
+    """Remember the channel's public videos, ``(title, ID)``; returns how many works were new."""
+    found = {}
+    for name, (_, video_id) in zip(title_works([title for title, _ in videos]), videos):
+        if name:
+            found.setdefault(name, {"id": video_id, "privacy": "public"})
+    data = _load()
+    data["youtube_uploads"] = dict(sorted({**data.get("youtube_uploads", {}), **found}.items()))
+    PUBLISHED_JSON.write_text(json.dumps(data, indent=1) + "\n", encoding="utf-8")
+    return add_published("youtube", list(found))
 
 
 def is_published(site: str, name: str) -> bool:
@@ -121,33 +138,50 @@ def exemplars(genre: str = "", picked: int = 3, passed: int = 2, exclude: str = 
     return result
 
 
-def log_prediction(name: str, wins: int, of: int, total: int, verdict: str, reason: str) -> None:
-    """Record the Critic's judgement, to be checked later against the user's pick."""
-    row = {"date": date.today().isoformat(), "work": name, "wins": wins, "of": of,
-           "total": total, "verdict": verdict, "reason": reason}
+def log_prediction(name: str, wins: int, of: int, verdict: str, reason: str) -> None:
+    """Record the Critic's view (``of`` = 0 for an experiment), to be checked later against the user's pick."""
+    row = {"date": date.today().isoformat(), "work": name, "wins": wins, "of": of, "verdict": verdict, "reason": reason}
     with CRITIC_LOG.open("a", encoding="utf-8") as f:
         f.write(json.dumps(row, ensure_ascii=False) + "\n")
 
 
+def _last_views() -> dict[str, dict]:
+    """The last log line of each work."""
+    lines = CRITIC_LOG.read_text(encoding="utf-8").splitlines() if CRITIC_LOG.exists() else []
+    return {row["work"]: row for row in map(json.loads, filter(str.strip, lines))}
+
+
+def viewing_order() -> list[dict]:
+    """
+    Works the user has not chosen from yet, the most promising first. It is an order, not a selection.
+    Experiments were not compared with anything, so they are spread through the list: one after every two others.
+    """
+    status = verdicts()
+    waiting = [row for row in _last_views().values()
+               if row["verdict"] in ("keep", "approve") and status.get(row["work"]) == "pending"]
+    ranked = sorted((r for r in waiting if r["of"]), key=lambda r: -r["wins"] / r["of"])
+    experiments = [r for r in waiting if not r["of"]]
+    order = []
+    while ranked or experiments:
+        order += ranked[:2] + experiments[:1]
+        ranked, experiments = ranked[2:], experiments[1:]
+    return order
+
+
 def _calibration(status: dict[str, str]) -> list[str]:
-    rows = {}
-    if CRITIC_LOG.exists():
-        for line in CRITIC_LOG.read_text(encoding="utf-8").splitlines():
-            if line.strip():
-                row = json.loads(line)
-                rows[row["work"]] = row  # the last verdict of a work counts
-    approved = [r for r in rows.values() if r["verdict"] == "approve"]
-    judged = [r for r in approved if status.get(r["work"]) in ("picked", "passed")]
-    shelved = sum(r["verdict"] == "shelve" for r in rows.values())
-    lines = [f"Approved {len(approved)}, shelved {shelved}, approved works with a known outcome: {len(judged)}."]
+    """Does the Critic's order agree with what the user picks?"""
+    judged = [r for r in _last_views().values()
+              if r["verdict"] in ("keep", "approve") and r["of"] and status.get(r["work"]) in ("picked", "passed")]
+    lines = [f"Works with a comparison and a known outcome: {len(judged)}."]
     if len(judged) < MIN_EVIDENCE:
         return lines + [f"Not enough evidence yet (needs {MIN_EVIDENCE})."]
-    picks = [r for r in judged if status[r["work"]] == "picked"]
-    misses = [r for r in judged if status[r["work"]] == "passed"]
-    lines.append(f"The user published {len(picks)} of {len(judged)} approved works ({len(picks) / len(judged):.0%}).")
-    if len(picks) * 2 < len(judged):
-        lines.append("**The Critic is too lenient: approve only when the work wins every exemplar comparison.**")
-    lines += [f"- Approved but passed over: `{r['work']}` — Critic said: {r['reason']}" for r in misses[-5:]]
+    high = [r for r in judged if r["wins"] * 2 > r["of"]]
+    low = [r for r in judged if r["wins"] * 2 <= r["of"]]
+    for label, rows in (("won more than half of the comparisons", high), ("won half or fewer", low)):
+        picks = sum(status[r["work"]] == "picked" for r in rows)
+        lines.append(f"- Published of those that {label}: {picks}/{len(rows)}")
+    surprises = [r for r in low if status[r["work"]] == "picked"]
+    lines += [f"- Ranked low, yet published: `{r['work']}` — the Critic said: {r['reason']}" for r in surprises[-5:]]
     return lines
 
 
@@ -173,8 +207,8 @@ def build_profile() -> str:
     lines = [
         "# Taste profile", "",
         "Generated by `uv run python scripts/taste.py profile`. Do not edit.", "",
-        "Use this for **how good** a work must be, never for **what** it should depict: the diversity",
-        "prescription always wins, and copying the subject, palette or layout of a picked work is clustering.", "",
+        "Use this to see what the user enjoys, never as a pass mark and never for **what** to depict. Experiments do not read it. The diversity",
+        "prescription comes first, and copying the subject, palette or layout of a picked work is clustering.", "",
         "## Earlier comments by the user (closed list, newest first)", "",
     ]
     seen = set()

@@ -38,15 +38,18 @@ def setup():
     FRAMES_DIR.mkdir(exist_ok=True)
     py5.color_mode(py5.HSB, 360, 100, 100, 100)
     py5.background(0)
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
 
 def draw():
     # Subtle blur instead of pure clear
+    if py5.frame_count <= 2:
+        py5.background(0, 0, 0)  # P2D and P3D start with two gray pictures: clear both
     py5.push_matrix()
-    py5.reset_matrix()
     py5.no_lights()
     py5.blend_mode(py5.BLEND)
-    py5.fill(0, 0, 0, 40)
+    py5.fill(0, 0, 0, 55)
     py5.no_stroke()
+    py5.hint(py5.DISABLE_DEPTH_TEST)  # the picture is light on light, and depth from earlier frames would hide new lines
     py5.rect(0, 0, py5.width, py5.height)
     py5.pop_matrix()
 
@@ -64,7 +67,7 @@ def draw():
     
     # Z is a complex scalar field. We extract contour lines where sin(Z) is near 0.
     # This creates thick, glowing bands
-    contour_mask = np.abs(np.sin(Z * 3.5)) < 0.1
+    contour_mask = np.abs(np.sin(Z * 3.5)) < 0.06
     
     iy, ix = np.where(contour_mask)
     
@@ -90,10 +93,11 @@ def draw():
     py5.begin_shape(py5.POINTS)
     for i in range(len(px)):
         # Vivid chartreuse/teal to magenta
-        py5.stroke(hues[i], 85, 90, 80)
+        py5.stroke(hues[i], 85, 100, 85)
         py5.vertex(px[i], py[i], pz[i])
     py5.end_shape()
 
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
     py5.save_frame(str(FRAMES_DIR / "frame-####.png"))
 
     if py5.frame_count % 60 == 0:

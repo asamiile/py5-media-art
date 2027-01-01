@@ -29,12 +29,16 @@ def setup():
     py5.pixel_density(1)
     py5.color_mode(py5.HSB, 360, 100, 100, 100)
     FRAMES_DIR.mkdir(exist_ok=True)
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
     
 def draw():
     # Motion blur background
+    if py5.frame_count <= 2:
+        py5.background(10, 5, 10)  # P2D and P3D start with two gray pictures: clear both
     py5.blend_mode(py5.BLEND)
     py5.no_stroke()
     py5.fill(10, 5, 10, 30)
+    py5.hint(py5.DISABLE_DEPTH_TEST)  # the picture is light on light, and depth from earlier frames would hide new lines
     py5.rect(0, 0, py5.width, py5.height)
     
     py5.blend_mode(py5.ADD)
@@ -44,6 +48,7 @@ def draw():
     py5.translate(py5.width / 2, py5.height / 2, -200)
     
     # Slow majestic rotation of the entire structure
+    py5.scale(py5.height / 1300)
     py5.rotate_x(py5.sin(t * 0.5) * 0.3)
     py5.rotate_y(t * 0.2)
     py5.rotate_z(py5.cos(t * 0.3) * 0.2)
@@ -81,13 +86,14 @@ def draw():
         
         # Map color to index
         hue = (i / NUM_LINES * 360 + t * 50) % 360
-        py5.stroke(hue, 90, 100, 40)
+        py5.stroke(hue, 90, 100, 30)
         
         py5.vertex(x1, y1, z1)
         py5.vertex(x2, y2, z2)
         
     py5.end_shape()
 
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
     py5.save_frame(str(FRAMES_DIR / "frame-####.png"))
 
     if py5.frame_count % 60 == 0:

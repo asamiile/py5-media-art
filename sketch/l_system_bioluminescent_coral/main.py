@@ -51,19 +51,21 @@ def setup():
     FRAMES_DIR.mkdir(exist_ok=True)
     
     lsys = generate_lsystem(MAX_DEPTH)
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
 
 def draw():
+    if py5.frame_count <= 2:
+        py5.background(0, 0, 0)  # P2D and P3D start with two gray pictures: clear both
     py5.blend_mode(py5.BLEND)
     py5.fill(0, 0, 0, 20)
     py5.no_stroke()
     
     # Draw background
-    py5.hint(py5.DISABLE_DEPTH_TEST)
+    py5.hint(py5.DISABLE_DEPTH_TEST)  # the picture is light on light, and depth from earlier frames would hide new lines
     py5.push_matrix()
     py5.camera()
     py5.rect(0, 0, py5.width, py5.height)
     py5.pop_matrix()
-    py5.hint(py5.ENABLE_DEPTH_TEST)
     
     py5.blend_mode(py5.ADD)
 
@@ -73,7 +75,7 @@ def draw():
     py5.rotate_x(py5.PI / 8) # slightly tilt back
     
     # Draw L-system
-    length = 15.0
+    length = py5.height * 0.0076
     angle = py5.radians(25) + np.sin(time * 0.5) * 0.05
     
     py5.stroke_weight(2)
@@ -103,6 +105,7 @@ def draw():
             py5.pop_matrix()
             depth -= 1
 
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
     py5.save_frame(str(FRAMES_DIR / "frame-####.png"))
 
     if py5.frame_count % 60 == 0:

@@ -72,8 +72,11 @@ def setup():
     # Initial spawn all
     mask = np.ones(NUM_PARTICLES, dtype=bool)
     spawn_particles(mask, 0)
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
     
 def draw():
+    if py5.frame_count <= 2:
+        py5.background(10, 80, 5)  # P2D starts with two gray pictures: clear both
     py5.blend_mode(py5.BLEND)
     # Slow fade
     py5.fill(10, 80, 5, 20)
@@ -135,6 +138,7 @@ def draw():
                     py5.vertex(p[0], p[1])
             py5.end_shape()
 
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
     py5.save_frame(str(FRAMES_DIR / "frame-####.png"))
 
 

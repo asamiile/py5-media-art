@@ -34,18 +34,22 @@ def setup():
     py5.pixel_density(1)
     FRAMES_DIR.mkdir(exist_ok=True)
     py5.background(0)
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
 
 def draw():
     global x, y
     
+    if py5.frame_count <= 2:
+        py5.background(0, 0, 0)  # P2D and P3D start with two gray pictures: clear both
     t = py5.frame_count / TOTAL_FRAMES
     
     # Clifford attractor parameters morphing over time
     # We smoothly interpolate parameters to explore different chaotic regimes
-    a = py5.lerp(1.4, -1.7, (np.sin(t * np.pi * 2) + 1) / 2)
-    b = py5.lerp(1.9, 1.8, (np.cos(t * np.pi * 2) + 1) / 2)
-    c = py5.lerp(-1.2, -1.9, (np.sin(t * np.pi * 4) + 1) / 2)
-    d = py5.lerp(-1.5, -0.4, (np.cos(t * np.pi * 4) + 1) / 2)
+    # a loop through chaotic values only: elsewhere all points fall onto a few dots and the picture goes black
+    a = 1.7 + 0.15 * np.sin(t * np.pi * 2)
+    b = 1.7 + 0.15 * np.cos(t * np.pi * 2)
+    c = 0.6 + 0.15 * np.sin(t * np.pi * 4)
+    d = 1.2 + 0.15 * np.cos(t * np.pi * 4)
     
     # Fade out previous frame slightly
     py5.blend_mode(py5.BLEND)
@@ -85,7 +89,7 @@ def draw():
     # High density -> Bright Cyan / White
     # Low density -> Deep Magenta / Blue
     
-    density_norm = np.clip(density * 0.5, 0, 255)
+    density_norm = 110 * (1 - np.exp(-density * 0.35))  # soft shoulder: single hits stay visible, dense folds do not burn out
     
     # Base color buffer extraction
     curr_r = pixels[:, :, 1].astype(np.float32)
@@ -107,6 +111,7 @@ def draw():
     
     py5.update_np_pixels()
     
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
     py5.save_frame(str(FRAMES_DIR / "frame-####.png"))
 
     if py5.frame_count % 60 == 0:

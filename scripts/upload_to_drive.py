@@ -4,6 +4,7 @@ Send work outputs to Google Drive (see lib/drive_upload.py).
   uv run python scripts/upload_to_drive.py <work_name> [...]   # upload the given works
   uv run python scripts/upload_to_drive.py --all               # every work that still has a local video
   uv run python scripts/upload_to_drive.py --fetch <work_name> # download a work's videos back
+  uv run python scripts/upload_to_drive.py --videos-only <work_name>  # leave the stills out
   uv run python scripts/upload_to_drive.py --enabled           # exit 0 when uploads are configured
 """
 
@@ -39,6 +40,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("works", nargs="*", help="work names (sketch/<work_name>)")
     parser.add_argument("--all", action="store_true", help="upload every work that still has a local video")
+    parser.add_argument("--videos-only", action="store_true", help="do not copy stills")
     parser.add_argument("--fetch", action="store_true", help="download videos of the given works from Drive")
     parser.add_argument("--enabled", action="store_true", help="only report whether uploads are configured")
     args = parser.parse_args()
@@ -62,7 +64,7 @@ def main() -> int:
     kept = []
     for i, target in enumerate(targets, 1):
         print(f"[{i}/{len(targets)}] {target.name}")
-        kept += [f"{target.name}/{n}" for n in upload_work(target)["kept"]]
+        kept += [f"{target.name}/{n}" for n in upload_work(target, videos_only=args.videos_only)["kept"]]
     print(f"Done: {len(targets)} works -> {remote()}")
     if kept:
         print("Left locally:\n  " + "\n  ".join(kept))

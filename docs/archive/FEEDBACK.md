@@ -1,7 +1,6 @@
-# User Feedback
+# Past feedback
 
-**CRITICAL RULE**: ONLY the USER may write to the `Rating` and `Comment` field.
-Agents MUST NOT write anything in the `Comment` field. When registering a new work, Agents must leave the `Rating` and `Comment` fields empty or with their default labels as placeholders for the user.
+Ratings and comments written by hand until 2026-11. Closed: what the user publishes is the signal now (`.agents/TASTE.md`).
 
 ## kam_resonance_tori
 

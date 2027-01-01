@@ -1,0 +1,104 @@
+"""
+Publish works on YouTube (see lib/youtube.py). Setup: "Publish on YouTube" in README.md.
+
+  uv run --group publish python scripts/publish.py login                     # once: sign in to YouTube
+  uv run --group publish python scripts/publish.py youtube WORK [...] --dry-run  # show what would be sent
+  uv run --group publish python scripts/publish.py youtube WORK [...]        # upload, only you can see it
+  uv run --group publish python scripts/publish.py release WORK [...] --comments-off  # make it public
+
+Uploads start private because the API cannot turn comments off: that is done in YouTube Studio
+before the release (.agents/skills/publish-youtube/SKILL.md).
+"""
+
+from __future__ import annotations
+
+import argparse
+import sys
+import tempfile
+from pathlib import Path
+
+sys.path.append(str(Path(__file__).resolve().parents[1]))
+
+from lib import youtube as yt
+from lib.taste import build_profile, is_published, record_upload, youtube_uploads
+
+
+def publish(client, name: str, privacy: str, concept: str, again: bool, dry_run: bool) -> None:
+    earlier = youtube_uploads().get(name)
+    if not again and (earlier or is_published("youtube", name)):
+        where = f" (https://youtu.be/{earlier['id']}, {earlier['privacy']})" if earlier else ""
+        raise yt.PublishError(f"{name}: already on YouTube{where}")
+    metadata = yt.build_metadata(name, privacy, concept)
+    where, filename = yt.locate_video(name)
+    if dry_run:
+        print(f"=== {metadata['snippet']['title']} [{privacy}] <- {where}: {filename}\n{metadata['snippet']['description']}")
+        return
+    with tempfile.TemporaryDirectory(prefix="py5-publish-") as workdir:
+        print(f"{name}: getting the video from {where}")
+        path = yt.get_video(name, where, filename, Path(workdir))
+        print(f"{name}: uploading {path.stat().st_size / 1e6:.0f} MB")
+        video_id = yt.upload(client, path, metadata)
+    record_upload(name, video_id, privacy)  # before the playlist, so a failure there cannot cause a second upload
+    print(f"{name}: https://youtu.be/{video_id} ({privacy})")
+    try:
+        yt.add_to_playlist(client, video_id)
+    except Exception as exc:  # noqa: BLE001
+        raise yt.PublishError(f"{name}: uploaded, but not added to the playlist; add it in YouTube Studio ({exc})") from exc
+
+
+def release(client, name: str) -> None:
+    earlier = youtube_uploads().get(name)
+    if not earlier:
+        raise yt.PublishError(f"{name}: was not uploaded with this script")
+    yt.make_public(client, earlier["id"])
+    record_upload(name, earlier["id"], "public")
+    print(f"{name}: public, https://youtu.be/{earlier['id']}")
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = parser.add_subparsers(dest="command", required=True)
+    sub.add_parser("login")
+    up = sub.add_parser("youtube")
+    up.add_argument("works", nargs="+")
+    up.add_argument("--private", action="store_true", help="the default; kept so that it can be stated")
+    up.add_argument("--concept", default="", help="text for the description, instead of the README's (one work only)")
+    up.add_argument("--again", action="store_true", help="upload although the work is already on YouTube")
+    up.add_argument("--dry-run", action="store_true", help="show title, description and file; send nothing")
+    rel = sub.add_parser("release")
+    rel.add_argument("works", nargs="+")
+    comments = rel.add_mutually_exclusive_group(required=True)
+    comments.add_argument("--comments-off", action="store_true", help="confirm that comments were turned off in YouTube Studio")
+    comments.add_argument("--comments-on", action="store_true", help="release with comments allowed")
+    args = parser.parse_args()
+    if getattr(args, "concept", "") and len(args.works) > 1:
+        parser.error("--concept needs exactly one work")
+
+    failed = []
+    try:
+        client = None if getattr(args, "dry_run", False) else yt.connect(login=args.command == "login")
+        if args.command == "login":
+            print("Logged in to the right channel")
+            return 0
+    except yt.PublishError as exc:
+        print(exc)
+        return 1
+    for name in dict.fromkeys(args.works):
+        try:
+            if args.command == "release":
+                release(client, name)
+            else:
+                publish(client, name, "private", args.concept, args.again, args.dry_run)
+        except yt.PublishError as exc:
+            failed.append(str(exc))
+        except Exception as exc:  # noqa: BLE001  (API or network error: report it and go on with the next work)
+            failed.append(f"{name}: {type(exc).__name__}: {exc}")
+    if not getattr(args, "dry_run", False):
+        build_profile()
+    if failed:
+        print("\nNot completed:\n- " + "\n- ".join(failed))
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

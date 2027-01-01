@@ -1,0 +1,200 @@
+"""
+Learns what the user picks, and feeds it back to the Planner and the Critic.
+
+The only signal is what the user published on YouTube or Adobe Stock
+(``.agents/published.json``); nobody rates works by hand. A work counts as *passed over* only when a newer
+work was already picked; anything newer than that is *pending* and is never counted.
+
+Image statistics do not predict picks (AUC about 0.6 over 760 previews), so nothing here
+scores beauty. The Critic compares a new work with picked ones by eye; the log of those
+predictions is then checked against what the user really picked.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+from collections import defaultdict
+from datetime import date
+from pathlib import Path
+
+from lib.diversity import GENRE_TAXONOMY, WorkEntry, infer_genre
+from lib.registry import PROJECT_ROOT, Entry, all_works, past_feedback
+
+PUBLISHED_JSON = PROJECT_ROOT / ".agents" / "published.json"
+CRITIC_LOG = PROJECT_ROOT / ".agents" / "critic_log.jsonl"
+TASTE_MD = PROJECT_ROOT / ".agents" / "TASTE.md"
+SKETCH_ROOT = PROJECT_ROOT / "sketch"
+MIN_EVIDENCE = 8  # fewer judged works than this is reported as "not enough evidence"
+
+
+def _load() -> dict[str, dict]:
+    if PUBLISHED_JSON.exists():
+        return json.loads(PUBLISHED_JSON.read_text(encoding="utf-8"))
+    return {"checked": {}, "works": {}}
+
+
+def days_since_check(site: str) -> int | None:
+    """Days since the site was last read, or None if it never was."""
+    checked = _load()["checked"].get(site)
+    return (date.today() - date.fromisoformat(checked)).days if checked else None
+
+
+def match_titles(titles: list[str]) -> list[str]:
+    """Map published titles ("kinetic hopf fibration 4d") to work names."""
+    def key(text: str) -> str:
+        return re.sub(r"[^a-z0-9]", "", re.sub(r"(\.mp4|_p\d+)$", "", text.strip().lower()))
+
+    works = {key(p.name): p.name for p in SKETCH_ROOT.iterdir() if p.is_dir()}
+    return sorted({works[key(t)] for t in titles if key(t) in works})
+
+
+def add_published(site: str, names: list[str]) -> int:
+    """Add works to a site's list and mark the site as read today. Returns how many were new."""
+    data = _load()
+    known = set(data["works"].get(site, []))
+    data["works"][site] = sorted(known | set(names))
+    data["checked"][site] = date.today().isoformat()
+    PUBLISHED_JSON.write_text(json.dumps(data, indent=1) + "\n", encoding="utf-8")
+    return len(data["works"][site]) - len(known)
+
+
+def youtube_uploads() -> dict[str, dict[str, str]]:
+    """``{work: {"id": ..., "privacy": ...}}`` for videos uploaded by ``scripts/publish.py``."""
+    return _load().get("youtube_uploads", {})
+
+
+def record_upload(name: str, video_id: str, privacy: str) -> None:
+    """Remember an upload. Only a public video counts as published."""
+    data = _load()
+    data.setdefault("youtube_uploads", {})[name] = {"id": video_id, "privacy": privacy}
+    if privacy == "public":
+        data["works"]["youtube"] = sorted({*data["works"].get("youtube", []), name})
+    PUBLISHED_JSON.write_text(json.dumps(data, indent=1) + "\n", encoding="utf-8")
+
+
+def is_published(site: str, name: str) -> bool:
+    return name in _load()["works"].get(site, [])
+
+
+def verdicts() -> dict[str, str]:
+    """``{work: "picked" | "passed" | "pending"}`` for every registered work, newest first."""
+    picked = {name for names in _load()["works"].values() for name in names}
+    result, seen_pick = {}, False
+    for entry in all_works():
+        seen_pick = seen_pick or entry.name in picked
+        if entry.name not in result:
+            result[entry.name] = "picked" if entry.name in picked else "passed" if seen_pick else "pending"
+    return result
+
+
+def preview_path(name: str) -> Path | None:
+    folder = SKETCH_ROOT / name
+    for candidate in (folder / f"{name}.png", folder / f"{name}_p1.png", *sorted(folder.glob("*.png"))):
+        if candidate.exists():
+            return candidate
+    return None
+
+
+def _genre(entry: Entry) -> str:
+    return entry.field("Genre") or infer_genre(
+        WorkEntry(name=entry.name, concept=entry.field("Concept"), techniques=entry.field("Techniques"))
+    )
+
+
+def exemplars(genre: str = "", picked: int = 3, passed: int = 2, exclude: str = "") -> dict[str, list[Entry]]:
+    """
+    Recent picked and passed-over works that have a preview; same genre first.
+
+    Only works with a composition archetype count: older ones use the banned infographic layout.
+    """
+    status = verdicts()
+    with_preview = [e for e in all_works() if e.name != exclude and e.field("Composition Archetype") and preview_path(e.name)]
+    ranked = sorted(with_preview, key=lambda e: bool(genre) and _genre(e) != genre) if genre else with_preview
+    result: dict[str, list[Entry]] = {"picked": [], "passed": []}
+    for entry in ranked:
+        group = result.get(status.get(entry.name, ""))
+        if group is not None and len(group) < (picked if status[entry.name] == "picked" else passed):
+            group.append(entry)
+        if len(result["picked"]) >= picked and len(result["passed"]) >= passed:
+            break
+    return result
+
+
+def log_prediction(name: str, wins: int, of: int, total: int, verdict: str, reason: str) -> None:
+    """Record the Critic's judgement, to be checked later against the user's pick."""
+    row = {"date": date.today().isoformat(), "work": name, "wins": wins, "of": of,
+           "total": total, "verdict": verdict, "reason": reason}
+    with CRITIC_LOG.open("a", encoding="utf-8") as f:
+        f.write(json.dumps(row, ensure_ascii=False) + "\n")
+
+
+def _calibration(status: dict[str, str]) -> list[str]:
+    rows = {}
+    if CRITIC_LOG.exists():
+        for line in CRITIC_LOG.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                row = json.loads(line)
+                rows[row["work"]] = row  # the last verdict of a work counts
+    approved = [r for r in rows.values() if r["verdict"] == "approve"]
+    judged = [r for r in approved if status.get(r["work"]) in ("picked", "passed")]
+    shelved = sum(r["verdict"] == "shelve" for r in rows.values())
+    lines = [f"Approved {len(approved)}, shelved {shelved}, approved works with a known outcome: {len(judged)}."]
+    if len(judged) < MIN_EVIDENCE:
+        return lines + [f"Not enough evidence yet (needs {MIN_EVIDENCE})."]
+    picks = [r for r in judged if status[r["work"]] == "picked"]
+    misses = [r for r in judged if status[r["work"]] == "passed"]
+    lines.append(f"The user published {len(picks)} of {len(judged)} approved works ({len(picks) / len(judged):.0%}).")
+    if len(picks) * 2 < len(judged):
+        lines.append("**The Critic is too lenient: approve only when the work wins every exemplar comparison.**")
+    lines += [f"- Approved but passed over: `{r['work']}` — Critic said: {r['reason']}" for r in misses[-5:]]
+    return lines
+
+
+def _rates(works: list[Entry], status: dict[str, str], key) -> list[str]:
+    counts: dict[str, list[int]] = defaultdict(lambda: [0, 0])
+    for entry in works:
+        label = key(entry)
+        if label and status[entry.name] != "pending":
+            counts[label][1] += 1
+            counts[label][0] += status[entry.name] == "picked"
+    return [
+        f"| {label} | {p}/{n} | " + (f"{p / n:.0%} |" if n >= MIN_EVIDENCE else "not enough evidence |")
+        for label, (p, n) in sorted(counts.items())
+    ]
+
+
+def build_profile() -> str:
+    """Write the taste profile the Planner and the Critic read."""
+    works = list({e.name: e for e in reversed(all_works())}.values())[::-1]
+    status = verdicts()
+    tagged = [e for e in works if e.field("Composition Archetype")]
+    header = ["| Group | Picked | Rate |", "| --- | --- | --- |"]
+    lines = [
+        "# Taste profile", "",
+        "Generated by `uv run python scripts/taste.py profile`. Do not edit.", "",
+        "Use this for **how good** a work must be, never for **what** it should depict: the diversity",
+        "prescription always wins, and copying the subject, palette or layout of a picked work is clustering.", "",
+        "## Earlier comments by the user (closed list, newest first)", "",
+    ]
+    seen = set()
+    for entry in past_feedback():
+        comment = entry.field("Comment")
+        if len(comment) > 8 and comment.lower() not in seen:
+            seen.add(comment.lower())
+            lines.append(f"- `{entry.name}`: {comment}")
+    lines += ["", "## Pick rate by month", "", *header,
+              *_rates(works, status, lambda e: (re.match(r"\d{4}-\d{2}", e.field("Date")) or [""])[0])]
+    for axis in ("Genre", "Composition Archetype", "Motion Archetype"):
+        lines += ["", f"## Pick rate by {axis.lower()}", "", *header,
+                  *_rates(tagged, status, lambda e, a=axis: e.field(a))]
+    lines += ["", "## Critic calibration", "", *_calibration(status), "", "## Recent picks", ""]
+    lines += [f"- `{e.name}`" for e in works if status[e.name] == "picked"][:12]
+    lines += ["", "## Recently passed over", "", "Not picked although a newer work was. Not a rejection, only a weaker signal.", ""]
+    lines += [f"- `{e.name}`" for e in works if status[e.name] == "passed"][:8]
+    text = "\n".join(lines) + "\n"
+    TASTE_MD.write_text(text, encoding="utf-8")
+    return text
+
+
+GENRES = [name for name, _ in GENRE_TAXONOMY]

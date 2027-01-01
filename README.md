@@ -6,6 +6,33 @@ Generative video and still works made with [py5](https://py5coding.org/). Claude
 2. [Make works](#make-works): `/create-video-artwork`
 3. [Publish](#publish): `/publish-youtube {work_name}`, or Adobe Stock by hand
 
+## Workflow
+
+```mermaid
+flowchart TD
+    create(["/create-video-artwork"]) --> learn["Update taste profile"]
+    learn --> make["Plan, write, render"]
+    make --> check["Check and compare"]
+    check --> save["Commit, save to Drive"]
+    save --> choose{"Publish it?"}
+    choose -- yes --> publish(["/publish-youtube"])
+    publish --> youtube["Upload to YouTube"]
+    youtube --> record["Commit the record"]
+    record --> catalog["Update the catalog"]
+    catalog --> merge(["Merge into main"])
+    choose -- no --> merge
+    record -. "next works learn from it" .-> learn
+
+    classDef you fill:#ffe8a3,stroke:#b8860b,color:#222
+    class create,choose,publish,merge you
+```
+
+Yellow steps are yours; the rest runs on its own.
+
+- **Taste profile**: what you published so far (`.agents/TASTE.md`). It guides the next works; no work is scored.
+- **Check and compare**: faults are fixed; the comparison with published works only suggests which to look at first.
+- **Catalog**: a work that is not published joins it the next time the catalog is updated.
+
 ## Setup
 
 Needs [uv](https://docs.astral.sh/uv/) and Java 17 or newer (for py5):
@@ -55,7 +82,7 @@ Open this repository in Claude Code or Antigravity and run:
 
 Options can be combined, for example `image 5 lite`. Each work is planned, written, checked, rendered, reviewed, committed to a `feature/works-YYYYMMDD` branch and uploaded to Google Drive. The steps are defined in [workflow.md](.agents/skills/shared/workflow.md).
 
-The [work catalog](https://github.com/asamiile/py5-media-art/tree/catalog) lists every work with a preview and description. To bring it up to date:
+The [work catalog](https://github.com/asamiile/py5-media-art/tree/catalog) lists every work with a preview and description. `/publish-youtube` updates it. To do it by hand:
 
 ```bash
 uv run python scripts/catalog.py            # writes catalog/ on this computer
@@ -64,7 +91,7 @@ uv run python scripts/catalog.py --publish  # also puts it on GitHub
 
 ## Publish
 
-**YouTube**: uploads the video as private, turns comments off, then makes it public. The title comes from the work name and the description from `Theme` in the work's README.
+**YouTube**: uploads the video as private, turns comments off, then makes it public. It also commits the record of it and updates the catalog. The title comes from the work name and the description from `Theme` in the work's README.
 
 ```
 /publish-youtube {work_name} [...]          # publish

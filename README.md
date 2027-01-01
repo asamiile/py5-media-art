@@ -10,28 +10,28 @@ Generative video and still works made with [py5](https://py5coding.org/). Claude
 
 ```mermaid
 flowchart TD
-    create(["You: /create-video-artwork"])
-    learn["Read what was published<br>and update the taste profile"]
-    make["Plan, write and render"]
-    check["Check for faults,<br>compare with published works"]
-    save["Commit to a work branch,<br>save video and still to Google Drive"]
-    choose{"You: publish it?"}
-    publish(["You: /publish-youtube"])
-    youtube["Upload to YouTube,<br>comments off, make public"]
-    record["Commit the publishing record<br>and the taste profile"]
-    catalog["Update the work catalog"]
-    merge(["You: merge into main"])
-
-    create --> learn --> make --> check --> save --> choose
-    choose -- yes --> publish --> youtube --> record --> catalog --> merge
+    create(["/create-video-artwork"]) --> learn["Update taste profile"]
+    learn --> make["Plan, write, render"]
+    make --> check["Check and compare"]
+    check --> save["Commit, save to Drive"]
+    save --> choose{"Publish it?"}
+    choose -- yes --> publish(["/publish-youtube"])
+    publish --> youtube["Upload to YouTube"]
+    youtube --> record["Commit the record"]
+    record --> catalog["Update the catalog"]
+    catalog --> merge(["Merge into main"])
     choose -- no --> merge
-    record -. "the next works learn from it" .-> learn
+    record -. "next works learn from it" .-> learn
 
     classDef you fill:#ffe8a3,stroke:#b8860b,color:#222
     class create,choose,publish,merge you
 ```
 
-Yellow steps are yours; the rest runs on its own. A work that is not published joins the catalog the next time the catalog is updated.
+Yellow steps are yours; the rest runs on its own.
+
+- **Taste profile**: what you published so far (`.agents/TASTE.md`). It guides the next works; no work is scored.
+- **Check and compare**: faults are fixed; the comparison with published works only suggests which to look at first.
+- **Catalog**: a work that is not published joins it the next time the catalog is updated.
 
 ## Setup
 

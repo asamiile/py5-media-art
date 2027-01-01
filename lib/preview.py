@@ -6,30 +6,9 @@ from pathlib import Path
 from typing import Any
 
 
-def preview_filename(
-    pattern: int = 1,
-    revision: int | None = None,
-    work_name: str | None = None,
-) -> str:
-    """
-    Return the preview filename for a pattern and optional revision.
-
-    When ``work_name`` is provided, returns ``{work_name}.png`` for the default
-    first pattern (``pattern == 1`` and ``revision is None``), or
-    ``{work_name}_p{pattern}.png`` / ``{work_name}_v{revision}.png`` when
-    explicitly requested.
-    """
-    if pattern < 1:
-        raise ValueError("pattern must be >= 1")
-    if revision is not None and revision < 1:
-        raise ValueError("revision must be >= 1")
-
-    stem = work_name if work_name else "preview"
-    if pattern > 1:
-        stem = f"{stem}_p{pattern}"
-    if revision is not None:
-        stem = f"{stem}_v{revision}"
-    return f"{stem}.png"
+def preview_filename(work_name: str | None = None, pattern: int = 1) -> str:
+    """``{work_name}.png``. ``pattern`` is no longer used; earlier works still pass it."""
+    return f"{work_name or 'preview'}.png"
 
 
 def abort_if_blank(min_std: float = 1.0) -> None:

@@ -6,8 +6,7 @@ Shared naming, file, and staging rules for py5 media art skills.
 
 - Use concise, evocative 2–4 word `snake_case` names for new concepts (e.g., `vermilion_basalt_faults`, `sashiko_indigo_drift`, `mist_catenary_veil`).
 - **Forbidden affixes**: Never prefix names with `kinetic_` and never suffix names with `_2d` or `_3d`. Avoid long 6–8 word academic/scientific jargon chains.
-- Do not add `_v1` to first versions.
-- If intentionally remaking or replacing the idea of a past work, create a new directory with the next suffix: `{base_work_name}_v2`, `{base_work_name}_v3`, etc.
+- One work has one name and one picture: no version or pattern suffixes (`_v2`, `_p1`). A new take on an old idea is a new work with its own name.
 - Never overwrite an existing past work directory.
 
 ## Pure Visual Canvas (Zero Text / Zero Infographic Panels)
@@ -17,8 +16,7 @@ Shared naming, file, and staging rules for py5 media art skills.
 
 ## Preview Images
 
-- Use `{work_name}.png` for the default preview image (do not append `_p1` or `_v1`).
-- Only if a work deliberately includes multiple distinct patterns or variants, save the additional ones as `{work_name}_p2.png`, `{work_name}_p3.png`, etc.
+- Save the preview image as `{work_name}.png`. Works made before 2027 may still have `{work_name}_p1.png`; leave those as they are.
 - Do not create or commit an unsuffixed `preview.png` for new works.
 - `{work_name}.png` must exist before review and commit.
 
@@ -31,7 +29,6 @@ sketch/
     *.glsl                   # optional shaders (see shaders.md)
     README.md
     {work_name}.png
-    {work_name}_p2.png       # optional additional pattern
     {work_name}.mp4          # animation only; moved to Google Drive after commit
     frames/                  # sequential PNGs, not committed
 ```

@@ -18,7 +18,7 @@ Shared naming, file, and staging rules for py5 media art skills.
 
 - Save the preview image as `{work_name}.png`. Works made before 2027 may still have `{work_name}_p1.png`; leave those as they are.
 - Do not create or commit an unsuffixed `preview.png` for new works.
-- `{work_name}.png` must exist before review and commit.
+- `{work_name}.png` must exist before review. Pictures are not committed; they live on Google Drive.
 
 ## Work Directory
 
@@ -28,8 +28,8 @@ sketch/
     main.py
     *.glsl                   # optional shaders (see shaders.md)
     README.md
-    {work_name}.png
-    {work_name}.mp4          # animation only; moved to Google Drive after commit
+    {work_name}.png          # not committed; copied to Google Drive
+    {work_name}.mp4          # animation only; not committed, moved to Google Drive
     frames/                  # sequential PNGs, not committed
 ```
 
@@ -37,7 +37,7 @@ sketch/
 
 Stage only intended files:
 
-- `sketch/{work_name}/`
+- `sketch/{work_name}/` (code, shaders and README; git ignores pictures and videos)
 - `sketch/WORKS.md`
 - `.agents/TASTE.md`, `.agents/published.json`, `.agents/critic_log.jsonl`, `docs/archive/` (written by the scripts)
 

@@ -22,12 +22,14 @@ import threading
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from contextlib import contextmanager
+from io import BytesIO
 from pathlib import Path
 from urllib.parse import quote, unquote
+from urllib.request import urlopen
 
 from PIL import Image, ImageDraw, ImageFont
 
-from lib.drive_upload import remote
+from lib.drive_upload import choose_still, remote
 from lib.registry import PROJECT_ROOT, Entry, all_works
 from lib.taste import SKETCH_ROOT, _genre, is_published, preview_path, youtube_uploads
 from lib.trial import run_copy
@@ -101,7 +103,7 @@ def video_preview(source: str, out: Path) -> dict:
     return {"width": width, "height": height, "seconds": round(seconds, 1)}
 
 
-def still_preview(source: Path, out: Path) -> dict:
+def still_preview(source: Path | BytesIO, out: Path) -> dict:
     with Image.open(source) as image:
         width, height = image.size
         _marked(image.convert("RGB").resize(_fit(width, height), Image.Resampling.LANCZOS)).save(
@@ -178,8 +180,10 @@ def describe(entry: Entry, files: dict[str, int]) -> dict:
     try:
         source, size = (video := choose_video(entry.name, list(files))), files[video]
     except PublishError:
-        still = preview_path(entry.name)
-        source, size = (still.name, still.stat().st_size) if still else ("", 0)
+        source = choose_still(entry.name, list(files))
+        size = files.get(source, 0)
+        if not source and (still := preview_path(entry.name)):  # made here and not uploaded yet
+            source, size = still.name, still.stat().st_size
     published = [site for site in SITES if is_published(site, entry.name)]
     folder = folder_of(entry.name)
     if not source and not published and (SKETCH_ROOT / folder / "main.py").exists() and folder:
@@ -236,7 +240,12 @@ def build(out: Path, names: list[str] | None = None, workers: int = 6, render: b
                 with code_slots:
                     facts = code_preview(items[name]["folder"], part)
             elif source.lower().endswith(".png"):
-                facts = still_preview(preview_path(name), part)
+                local = preview_path(name)
+                if local and local.name == source:
+                    facts = still_preview(local, part)
+                else:
+                    with urlopen(f"{base}/{quote(name)}/{quote(source)}") as reply:
+                        facts = still_preview(BytesIO(reply.read()), part)
             else:
                 facts = video_preview(f"{base}/{quote(name)}/{quote(source)}", part)
             part.replace(target)

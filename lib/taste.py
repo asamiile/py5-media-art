@@ -19,6 +19,7 @@ from datetime import date
 from pathlib import Path
 
 from lib.diversity import GENRE_TAXONOMY, WorkEntry, infer_genre
+from lib.drive_upload import choose_still, fetch_still
 from lib.registry import PROJECT_ROOT, Entry, all_works, past_feedback
 
 PUBLISHED_JSON = PROJECT_ROOT / ".agents" / "published.json"
@@ -106,11 +107,10 @@ def verdicts() -> dict[str, str]:
 
 
 def preview_path(name: str) -> Path | None:
+    """The work's still on this computer. Git does not hold the stills; Google Drive does (``fetch_still``)."""
     folder = SKETCH_ROOT / name
-    for candidate in (folder / f"{name}.png", folder / f"{name}_p1.png", *sorted(folder.glob("*.png"))):
-        if candidate.exists():
-            return candidate
-    return None
+    still = choose_still(name, [p.name for p in folder.glob("*.png")])
+    return folder / still if still else None
 
 
 def _genre(entry: Entry) -> str:
@@ -121,18 +121,19 @@ def _genre(entry: Entry) -> str:
 
 def exemplars(genre: str = "", picked: int = 3, passed: int = 2, exclude: str = "") -> dict[str, list[Entry]]:
     """
-    Recent picked and passed-over works that have a preview; same genre first.
+    Recent picked and passed-over works that have a preview (fetched from Drive if needed); same genre first.
 
     Only works with a composition archetype count: older ones use the banned infographic layout.
     """
     status = verdicts()
-    with_preview = [e for e in all_works() if e.name != exclude and e.field("Composition Archetype") and preview_path(e.name)]
-    ranked = sorted(with_preview, key=lambda e: bool(genre) and _genre(e) != genre) if genre else with_preview
+    works = [e for e in all_works() if e.name != exclude and e.field("Composition Archetype") and (SKETCH_ROOT / e.name).is_dir()]
+    ranked = sorted(works, key=lambda e: bool(genre) and _genre(e) != genre) if genre else works
     result: dict[str, list[Entry]] = {"picked": [], "passed": []}
     for entry in ranked:
         group = result.get(status.get(entry.name, ""))
         if group is not None and len(group) < (picked if status[entry.name] == "picked" else passed):
-            group.append(entry)
+            if preview_path(entry.name) or fetch_still(SKETCH_ROOT / entry.name):
+                group.append(entry)
         if len(result["picked"]) >= picked and len(result["passed"]) >= passed:
             break
     return result

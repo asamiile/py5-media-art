@@ -4,7 +4,7 @@ Generative video and still works made with [py5](https://py5coding.org/). Claude
 
 1. [Set up](#setup) once
 2. [Make works](#make-works): `/create-video-artwork`
-3. [Publish](#publish): `/publish-youtube {work_name}`, or Adobe Stock by hand
+3. [Publish](#publish): `/publish-youtube {work_name}`, `/publish-adobe-stock {work_name}`
 
 ## Setup
 
@@ -71,11 +71,16 @@ uv run python scripts/catalog.py --publish  # also puts it on GitHub
 /publish-youtube {work_name} [...] private  # stop before making it public
 ```
 
-**Adobe Stock**: upload by hand or with Claude Desktop, because Adobe Stock refuses scripts. Then record it:
+**Adobe Stock**: prepares the video, the still and a CSV with title, keywords and category in `stock/`. You drag them into the upload page, because Adobe Stock has no upload API.
 
-```bash
-uv run python scripts/taste.py add adobe_stock {work_name}
 ```
+/publish-adobe-stock {work_name} [...]
+```
+
+1. Drag the videos and stills (not the CSV) into the [upload page](https://contributor.stock.adobe.com/jp/uploads) and wait until all of them are processed
+2. Upload `adobe_stock.csv` with the CSV button on that page
+3. Set what the CSV cannot: no recognizable people or property, and file type illustration for stills
+4. Check and submit, then tell Claude, which records the works as published
 
 New works learn from what was published. Nothing has to be rated by hand.
 

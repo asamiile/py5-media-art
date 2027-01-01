@@ -55,6 +55,7 @@ def setup():
     pos[:, 1] = np.random.uniform(0, py5.height, num_particles)
     
     ages = np.random.uniform(0, 100, num_particles)
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
 
 def draw():
     global pos, ages
@@ -84,10 +85,11 @@ def draw():
     py5.blend_mode(py5.ADD)
     
     # Schlieren optics effect
-    py5.stroke(220, 230, 255, 30) # Faint electric blue/silver tint
-    py5.stroke_weight(1.5)
+    py5.stroke(220, 230, 255, 95) # Faint electric blue/silver tint
+    py5.stroke_weight(2.6)
     py5.points(pos)
 
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
     py5.save_frame(str(FRAMES_DIR / "frame-####.png"))
 
     if py5.frame_count % 60 == 0:

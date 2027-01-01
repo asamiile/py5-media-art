@@ -30,10 +30,10 @@ PREVIEW_SIZE, OUTPUT_SIZE, _ = get_sizes()
 SIZE = OUTPUT_SIZE
 
 # --- Simulation Parameters ---
-SEGMENT_LEN = 8.0
-INFLUENCE_RADIUS = 120.0
-KILL_RADIUS = 15.0
-NUM_ATTRACTORS = 800
+SEGMENT_LEN = 17.0
+INFLUENCE_RADIUS = 300.0
+KILL_RADIUS = 30.0
+NUM_ATTRACTORS = 1500
 
 # Nodes list of dicts: {"x", "y", "parent", "depth", "descendants"}
 nodes = []
@@ -48,14 +48,16 @@ def scatter_attractors(W, H):
     centers = [
         (W * 0.35, H * 0.35),
         (W * 0.65, H * 0.30),
-        (W * 0.50, H * 0.45),
+        (W * 0.50, H * 1.1),
         (W * 0.50, H * 0.22)
     ]
-    np_rng = np.random.default_rng(42)
+    np_rng = np.random.default_rng()
+    # A line of points above the root, or the growth would never reach the others.
+    pts.extend([W * 0.5 + np_rng.normal(0, 40), y] for y in np.arange(H * 0.5, H * 0.84, 60))
     while len(pts) < NUM_ATTRACTORS:
         cx, cy = centers[np_rng.choice(len(centers))]
-        x = np_rng.normal(cx, 160.0)
-        y = np_rng.normal(cy, 120.0)
+        x = np_rng.normal(cx, W * 0.13)
+        y = np_rng.normal(cy, H * 0.13)
         if 50 < x < W - 50 and 50 < y < H - 50:
             pts.append([x, y])
     return np.array(pts, dtype=np.float32)
@@ -160,7 +162,7 @@ def draw():
     
     # Run multiple steps per frame to animate growth quickly
     if active:
-        steps_per_frame = 3
+        steps_per_frame = 1
         for _ in range(steps_per_frame):
             step_growth()
             
@@ -175,8 +177,8 @@ def draw():
             p = nodes[node["parent"]]
             
             # Pipe model thickness calculation: stroke weight based on descendant count
-            sw = math.sqrt(node["descendants"]) * 0.45
-            sw = py5.constrain(sw, 0.9, 18.0)
+            sw = math.sqrt(node["descendants"]) * 1.1
+            sw = py5.constrain(sw, 2.4, 40.0)
             
             # Depth-based color mapping (Warm amber/gold near root, electric cyan/teal at tips)
             t = node["depth"] / max_depth
@@ -197,7 +199,7 @@ def draw():
             
     # Draw attractors (Bioluminescent auxin spores fading/pulsing)
     py5.no_stroke()
-    pulse = math.sin(frame * 0.1) * 1.5 + 2.5
+    pulse = math.sin(frame * 0.1) * 3 + 8
     for ax, ay in attractors:
         # Random hues for organic feel
         py5.fill(325, 80, 85, 45)
@@ -206,7 +208,7 @@ def draw():
     # Vignette shadow
     for i in range(16):
         alpha = int(4 + i * 5)
-        m = i * 22
+        m = i * 7
         py5.fill(240, 35, 3, alpha)
         py5.rect(0, 0, W, m)
         py5.rect(0, H - m, W, m)
@@ -214,10 +216,7 @@ def draw():
         py5.rect(W - m, 0, m, H)
 
     # HUD readout
-    py5.fill(185, 40, 90, 140)
-    py5.text_size(20)
-    status = "growing" if active else "complete"
-    py5.text(f"t={frame/FPS:.2f}s  nodes: {len(nodes)}  attractors: {len(attractors)}  status: {status}", 50, H - 50)
+
 
     # Blank screen check
     if frame == 2 or frame % 60 == 0:

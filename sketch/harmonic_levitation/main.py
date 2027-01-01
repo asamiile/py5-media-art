@@ -95,7 +95,7 @@ class HarmonicLevitation:
         # 3. Apply Physics
         # High friction to ensure they stay in traps
         friction = 0.92
-        self.vel = self.vel * friction + force * 0.4
+        self.vel = self.vel * friction + force * 1.6
         
         # Add a bit of Brownian motion/noise for organic feel
         noise = np.random.normal(0, 0.08, (NUM_PARTICLES, 2))
@@ -152,20 +152,20 @@ class HarmonicLevitation:
         
         # Level 1: Trapped / Low Energy (Deep Violet)
         mask1 = speeds < 0.8
-        py5.stroke(120, 60, 255, 80) # Amethyst
-        py5.stroke_weight(1.0)
+        py5.stroke(150, 95, 255, 235) # Amethyst
+        py5.stroke_weight(3.2)
         py5.points(self.particles[mask1])
         
         # Level 2: Transition (Electric Cyan)
         mask2 = (speeds >= 0.8) & (speeds < 2.5)
-        py5.stroke(0, 220, 255, 120) # Cyan
-        py5.stroke_weight(1.5)
+        py5.stroke(0, 220, 255, 200) # Cyan
+        py5.stroke_weight(3.6)
         py5.points(self.particles[mask2])
         
         # Level 3: High Energy / Moving (White-Gold)
         mask3 = speeds >= 2.5
-        py5.stroke(255, 240, 200, 180) # Gold
-        py5.stroke_weight(2.0)
+        py5.stroke(255, 240, 200, 230) # Gold
+        py5.stroke_weight(3.2)
         py5.points(self.particles[mask3])
         
         py5.blend_mode(py5.BLEND)

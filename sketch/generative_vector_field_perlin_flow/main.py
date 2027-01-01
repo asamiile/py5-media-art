@@ -37,6 +37,7 @@ def setup():
     py5.color_mode(py5.HSB, 360, 100, 100, 100)
     FRAMES_DIR.mkdir(exist_ok=True)
     py5.background(5)
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
     
 def draw():
     global px, py, vx, vy, colors
@@ -53,34 +54,17 @@ def draw():
     t = py5.frame_count * 0.005
     noise_scale = 0.002
     
-    py5.begin_shape(py5.POINTS)
-    for i in range(NUM_PARTICLES):
-        # Calculate Perlin noise value for current position
-        # We manually use py5.noise in a loop here. Since py5.noise isn't fully vectorized, 
-        # it might be slightly slow for 30k, but usually manageable in pure P2D.
-        angle = py5.noise(px[i] * noise_scale, py[i] * noise_scale, t) * py5.TWO_PI * 4
-        
-        # Update velocity based on vector field angle
-        vx[i] = py5.cos(angle) * 2.0
-        vy[i] = py5.sin(angle) * 2.0
-        
-        # Update position
-        px[i] += vx[i]
-        py[i] += vy[i]
-        
-        # Screen wrap
-        if px[i] < 0: px[i] += py5.width
-        if px[i] > py5.width: px[i] -= py5.width
-        if py[i] < 0: py[i] += py5.height
-        if py[i] > py5.height: py[i] -= py5.height
-        
-        # Determine color based on flow angle
-        hue = (py5.degrees(angle) + t * 50) % 360
-        py5.stroke(hue, 80, 80, 50)
-        py5.vertex(px[i], py[i])
-        
-    py5.end_shape()
+    angle = py5.noise(px * noise_scale, py * noise_scale, t) * py5.TWO_PI * 4
+    step_x, step_y = np.cos(angle) * 2.0, np.sin(angle) * 2.0
+    px[:] = (px + step_x) % py5.width
+    py[:] = (py + step_y) % py5.height
+    hue = (np.degrees(angle) + t * 50) % 360
+    for low in range(0, 360, 15):  # one call for each color
+        group = (hue >= low) & (hue < low + 15)
+        py5.stroke(low, 80, 80, 50)
+        py5.points(np.stack([px[group], py[group]], axis=1))
 
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
     py5.save_frame(str(FRAMES_DIR / "frame-####.png"))
 
     if py5.frame_count % 60 == 0:

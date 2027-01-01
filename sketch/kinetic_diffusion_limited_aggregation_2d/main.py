@@ -35,8 +35,8 @@ SIZE = OUTPUT_SIZE
 # or DLA with a biased attachment probability.
 
 NUM_PARTICLES = 30000
-PARTICLE_RADIUS = py5.height * 0.003
-CLUSTER_RADIUS = py5.height * 0.45
+PARTICLE_RADIUS = SIZE[1] * 0.003
+CLUSTER_RADIUS = SIZE[1] * 0.45
 
 tree_pts = [] # List of (x, y)
 tree_colors = []
@@ -165,7 +165,7 @@ def setup():
         tree_colors.append((hue, sat, br))
 
 def draw():
-    py5.background(0, 0, 5, 20) # Slight trail effect
+    py5.background(0, 0, 5) # Slight trail effect
     
     # Animate blooming by revealing particles over time
     particles_per_frame = len(tree_pts) / TOTAL_FRAMES
@@ -174,7 +174,7 @@ def draw():
     # Ease out cubic: 1 - (1-t)^3
     eased_t = 1.0 - (1.0 - t)**3
     
-    visible_count = int(eased_t * len(tree_pts))
+    visible_count = max(1, int(eased_t * len(tree_pts)))
     visible_count = min(visible_count, len(tree_pts))
     
     py5.no_stroke()

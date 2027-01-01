@@ -74,33 +74,25 @@ def draw():
     py5.blend_mode(py5.ADD)
     
     py5.no_fill()
-    py5.stroke_weight(2)
+    py5.stroke_weight(5)
     
     # Draw the chromatin fiber
+    py5.scale(3)
+    points = [node.get_pos(t) for node in nodes]
+    hues = [(150 + py5.sin(i * 0.01 + t * py5.TWO_PI) * 50) % 360 for i in range(len(nodes))]  # Cyans and greens
     py5.begin_shape()
-    for i, node in enumerate(nodes):
-        x, y, z = node.get_pos(t)
-        
-        # Color based on position in chain and folding state
-        hue = (150 + py5.sin(i * 0.01 + t * py5.TWO_PI) * 50) % 360 # Cyans and greens
-        py5.stroke(hue, 80, 100, 60)
-        
+    for (x, y, z), hue in zip(points, hues):
+        py5.stroke(hue, 80, 100, 75)
         py5.vertex(x, y, z)
-        
-        # Occasionally draw a "histone" or nucleosome
-        if i % 50 == 0:
-            py5.push_matrix()
-            py5.translate(x, y, z)
-            py5.no_stroke()
-            py5.fill(hue, 90, 100, 80)
-            py5.sphere_detail(5)
-            py5.sphere(8)
-            py5.pop_matrix()
-            
-            # Reset stroke for path
-            py5.no_fill()
-            
     py5.end_shape()
+    py5.no_stroke()
+    py5.sphere_detail(12)
+    for (x, y, z), hue in list(zip(points, hues))[::20]:
+        py5.push_matrix()
+        py5.translate(x, y, z)
+        py5.fill((hue + 130) % 360, 70, 100, 85)
+        py5.sphere(9)
+        py5.pop_matrix()
 
     py5.blend_mode(py5.BLEND)
 

@@ -148,7 +148,7 @@ def draw():
     img = py5.create_image(GRID_W, GRID_H, py5.ARGB)
     img.load_np_pixels()
     img.np_pixels[:] = img_data
-    img.update_pixels()
+    img.update_np_pixels()
     
     py5.image(img, 0, 0, py5.width, py5.height)
     

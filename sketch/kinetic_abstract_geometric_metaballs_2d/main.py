@@ -110,12 +110,10 @@ def draw():
     B = (b * 2.55).astype(np.uint32)
     A = np.full_like(R, 255)
     
-    pixels_argb = (A << 24) | (R << 16) | (G_val << 8) | B
-    
     img = py5.create_image(W, H, py5.ARGB)
-    img.load_pixels()
-    img.pixels = pixels_argb
-    img.update_pixels()
+    img.load_np_pixels()
+    img.np_pixels[:] = np.stack([A, R, G_val, B], axis=1).reshape(H, W, 4).astype(np.uint8)
+    img.update_np_pixels()
     
     py5.background(0)
     py5.image(img, 0, 0, py5.width, py5.height)

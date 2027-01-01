@@ -32,6 +32,7 @@ def setup():
     py5.background(10)
     py5.hint(py5.DISABLE_DEPTH_TEST)
     py5.blend_mode(py5.ADD)
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
 
 def draw_menger(size, depth):
     if depth == 0:
@@ -50,7 +51,10 @@ def draw_menger(size, depth):
 def draw():
     py5.no_stroke()
     py5.fill(10, 20)
+    py5.blend_mode(py5.BLEND)  # darken: under ADD this would brighten until all is white
+    py5.camera()  # the camera of the last frame would leave part of the picture uncovered
     py5.rect(0, 0, py5.width, py5.height)
+    py5.blend_mode(py5.ADD)
     
     t = py5.frame_count * 0.02
     
@@ -65,7 +69,7 @@ def draw():
     py5.rotate_y(t * 0.5)
     
     hue = (150 + t * 20) % 360
-    py5.stroke(hue, 80, 90, 50)
+    py5.stroke(hue, 85, 90, 12)
     py5.stroke_weight(2)
     py5.no_fill()
     
@@ -75,6 +79,7 @@ def draw():
     if py5.frame_count % 60 == 0:
         py5.load_np_pixels()
 
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
     py5.save_frame(str(FRAMES_DIR / "frame-####.png"))
 
     if py5.frame_count % 60 == 0:

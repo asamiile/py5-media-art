@@ -42,7 +42,7 @@ def setup():
     os.makedirs(FRAMES_DIR)
     
     # Initialize amoeba in center
-    radius = 600
+    radius = 330
     angles = np.linspace(0, 2*np.pi, N_NODES, endpoint=False)
     pos[:-1, 0] = WIDTH/2 + radius * np.cos(angles)
     pos[:-1, 1] = HEIGHT/2 + radius * np.sin(angles)
@@ -50,13 +50,18 @@ def setup():
     
     # Initialize organelles inside
     for i in range(N_ORG):
-        r = py5.random(100, radius - 150)
+        r = py5.random(60, radius - 120)
         a = py5.random(0, 2*np.pi)
         org_pos[i] = [WIDTH/2 + r * np.cos(a), HEIGHT/2 + r * np.sin(a)]
 
 # -----------------------------------------------------------------------------
 # Physics Engine
 # -----------------------------------------------------------------------------
+def noise01(*at):
+    """os_noise goes from -1 to 1. Without this, every force leaned to one side and the body flew away."""
+    return (py5.os_noise(*at) + 1) / 2
+
+
 def compute_spring(p1, p2, v1, v2, k, d, rest_l):
     diff = p2 - p1
     dist = np.linalg.norm(diff)
@@ -72,7 +77,7 @@ def update_physics(time_t):
     global pos, vel, org_pos, org_vel
     
     forces = np.zeros_like(pos)
-    base_radius = 600
+    base_radius = 330
     
     k_perimeter = 0.05
     d_perimeter = 0.1
@@ -85,8 +90,8 @@ def update_physics(time_t):
     for i in range(N_NODES):
         # Spoke to center - modulate rest length with noise
         angle_ratio = i / N_NODES
-        pulse = py5.os_noise(angle_ratio * 3.0, time_t * 0.5) * 400 - 100
-        pulse += np.sin(time_t * 3.0 + angle_ratio * np.pi * 2) * 150
+        pulse = noise01(angle_ratio * 3.0, time_t * 0.5) * 220 - 55
+        pulse += np.sin(time_t * 3.0 + angle_ratio * np.pi * 2) * 60
         current_spoke_l = base_radius + pulse
         
         f_sp = compute_spring(pos[i], pos[-1], vel[i], vel[-1], k_spoke, d_spoke, current_spoke_l)
@@ -100,9 +105,9 @@ def update_physics(time_t):
         forces[next_i] -= f_per
         
         # Organic wobble noise
-        noise_x = py5.os_noise(pos[i,0]*0.005, pos[i,1]*0.005, time_t) - 0.5
-        noise_y = py5.os_noise(pos[i,0]*0.005 + 100.0, pos[i,1]*0.005 + 100.0, time_t) - 0.5
-        forces[i] += np.array([noise_x, noise_y]) * 15.0
+        noise_x = noise01(pos[i,0]*0.005, pos[i,1]*0.005, time_t) - 0.5
+        noise_y = noise01(pos[i,0]*0.005 + 100.0, pos[i,1]*0.005 + 100.0, time_t) - 0.5
+        forces[i] += np.array([noise_x, noise_y]) * 5.0
         
     # Global drag
     forces -= vel * 0.04
@@ -110,7 +115,7 @@ def update_physics(time_t):
     # Keep center gently drifting around middle
     center_pos = pos[-1]
     drift_force = np.array([WIDTH/2, HEIGHT/2]) - center_pos
-    forces[-1] += drift_force * 0.01
+    forces[-1] += drift_force * 0.3
     
     # Update state
     acc = forces / masses[:, None]
@@ -121,7 +126,7 @@ def update_physics(time_t):
     org_forces = np.zeros_like(org_pos)
     for i in range(N_ORG):
         # Tied loosely to center
-        f_c = compute_spring(org_pos[i], pos[-1], org_vel[i], vel[-1], 0.01, 0.05, 300)
+        f_c = compute_spring(org_pos[i], pos[-1], org_vel[i], vel[-1], 0.01, 0.05, 150)
         org_forces[i] += f_c
         
         # Repel from each other
@@ -133,8 +138,8 @@ def update_physics(time_t):
                     org_forces[i] += (diff / dist) * (200 - dist) * 0.05
                     
         # Add wobble
-        noise_x = py5.os_noise(org_pos[i,0]*0.01, time_t, float(i)) - 0.5
-        noise_y = py5.os_noise(time_t, org_pos[i,1]*0.01, float(i)) - 0.5
+        noise_x = noise01(org_pos[i,0]*0.01, time_t, float(i)) - 0.5
+        noise_y = noise01(time_t, org_pos[i,1]*0.01, float(i)) - 0.5
         org_forces[i] += np.array([noise_x, noise_y]) * 10.0
         
     org_forces -= org_vel * 0.05
@@ -164,8 +169,8 @@ def draw():
         hue = 320 if i % 2 == 0 else 45
         
         for layer in range(4):
-            py5.fill(hue, 90, 80, 10 - layer*2)
-            py5.circle(opos[0], opos[1], 80 + layer*40)
+            py5.fill(hue, 90, 80, 26 - layer*5)
+            py5.circle(opos[0], opos[1], 60 + layer*30)
             
         py5.fill(hue, 50, 100, 80)
         py5.circle(opos[0], opos[1], 40)
@@ -173,7 +178,7 @@ def draw():
     # Draw center nucleus
     cpos = pos[-1]
     for layer in range(5):
-        py5.fill(280, 80, 90, 8 - layer)
+        py5.fill(280, 80, 90, 22 - layer*3)
         py5.circle(cpos[0], cpos[1], 150 + layer*50)
     py5.fill(280, 40, 100, 90)
     py5.circle(cpos[0], cpos[1], 80)
@@ -206,18 +211,18 @@ def draw():
             
         py5.end_shape()
 
-    draw_membrane(scale_offset=-0.03, stroke_weight=0, alpha=0, fill_alpha=5)
-    draw_membrane(scale_offset=0, stroke_weight=20, alpha=10)
-    draw_membrane(scale_offset=0.015, stroke_weight=8, alpha=30)
-    draw_membrane(scale_offset=0.025, stroke_weight=3, alpha=80)
+    draw_membrane(scale_offset=-0.03, stroke_weight=0, alpha=0, fill_alpha=26)
+    draw_membrane(scale_offset=0, stroke_weight=20, alpha=28)
+    draw_membrane(scale_offset=0.015, stroke_weight=8, alpha=55)
+    draw_membrane(scale_offset=0.025, stroke_weight=4, alpha=95)
     
     # Draw floating plankton
     py5.fill(185, 40, 100, 60)
     py5.no_stroke()
     for i in range(150):
-        px = py5.os_noise(i * 10.0, time_t * 0.1) * WIDTH * 1.2 - WIDTH*0.1
-        py_y = (HEIGHT + 200 - (py5.frame_count * (2.0 + py5.os_noise(float(i)*5.0, 0.0)*2.0))) % (HEIGHT + 400) - 200
-        size = 4 + py5.os_noise(float(i)*7.0, 0.0) * 4
+        px = noise01(i * 10.0, time_t * 0.1) * WIDTH * 1.2 - WIDTH*0.1
+        py_y = (HEIGHT + 200 - (py5.frame_count * (2.0 + noise01(float(i)*5.0, 0.0)*2.0))) % (HEIGHT + 400) - 200
+        size = 4 + noise01(float(i)*7.0, 0.0) * 4
         py5.circle(px, py_y, size)
 
     # Save frame

@@ -64,6 +64,7 @@ def setup():
     py5.size(*SIZE, py5.P2D)
     py5.background(3, 5, 15)
     FRAMES_DIR.mkdir(exist_ok=True)
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
 
 def draw():
     global PARTICLE_POS
@@ -88,18 +89,19 @@ def draw():
     py5.blend_mode(py5.ADD)
     
     # Emerald
-    py5.stroke(50, 255, 180, 2)
-    py5.stroke_weight(1.2)
+    py5.stroke(50, 255, 180, 130)
+    py5.stroke_weight(3.2)
     py5.points(PARTICLE_POS[mask][::2])
     
     # Amber
-    py5.stroke(255, 200, 50, 1)
-    py5.stroke_weight(0.8)
+    py5.stroke(255, 200, 50, 110)
+    py5.stroke_weight(2.6)
     py5.points(PARTICLE_POS[mask][1::2])
     
     py5.pop_matrix()
     
     # Save frame
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
     py5.save_frame(str(FRAMES_DIR / "frame-####.png"))
     
     if py5.frame_count >= TOTAL_FRAMES:

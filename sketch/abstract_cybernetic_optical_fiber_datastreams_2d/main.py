@@ -32,7 +32,7 @@ def setup():
     py5.background(5, 5, 10)
     
     global particles, num_particles
-    num_particles = 200
+    num_particles = 1500
     particles = np.zeros((num_particles, 4)) # x, y, hue, length
     for i in range(num_particles):
         particles[i, 0] = py5.random(py5.width)
@@ -48,7 +48,7 @@ def draw():
     
     time_t = py5.frame_count * 0.005
     
-    py5.stroke_weight(2)
+    py5.stroke_weight(4)
     py5.no_fill()
     
     for i in range(num_particles):

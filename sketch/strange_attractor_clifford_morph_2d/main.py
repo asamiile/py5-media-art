@@ -29,6 +29,7 @@ def setup():
     py5.color_mode(py5.HSB, 360, 100, 100, 100)
     py5.blend_mode(py5.ADD)
     FRAMES_DIR.mkdir(exist_ok=True)
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
     
 def get_clifford_params(t):
     # Slowly morphing parameters for the Clifford Attractor
@@ -39,6 +40,8 @@ def get_clifford_params(t):
     return a, b, c, d
 
 def draw():
+    if py5.frame_count <= 2:
+        py5.background(10, 80, 5)  # P2D and P3D start with two gray pictures: clear both
     py5.blend_mode(py5.BLEND)
     # Give a slight fade for motion blur
     py5.fill(10, 80, 5, 20)
@@ -84,6 +87,7 @@ def draw():
         py5.vertex(screen_x[i], screen_y[i])
     py5.end_shape()
 
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
     py5.save_frame(str(FRAMES_DIR / "frame-####.png"))
 
 

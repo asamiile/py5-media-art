@@ -43,10 +43,10 @@ class Particle:
         self.life_speed = random.uniform(0.002, 0.005)
         
         if self.is_ember:
-            self.size = random.uniform(2, 6)
+            self.size = random.uniform(6, 16)
             self.speed_y = random.uniform(2, 5)
         else:
-            self.size = random.uniform(20, 60)
+            self.size = random.uniform(150, 420)
             self.speed_y = random.uniform(0.5, 2)
             
     def update(self, frame):
@@ -85,7 +85,7 @@ class Particle:
             py5.box(self.size)
         else:
             # Additive smoke
-            py5.fill(220, 20, 60, 10 * fade)
+            py5.fill(215, 35, 75, 17 * fade)
             py5.no_stroke()
             py5.circle(0, 0, self.size) # 2D circle facing camera
             
@@ -105,6 +105,7 @@ def setup():
 
 def draw():
     py5.background(10, 50, 10) # Dark ambient background
+    py5.hint(py5.DISABLE_DEPTH_TEST)
     py5.blend_mode(py5.ADD)
     
     # Camera

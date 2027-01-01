@@ -12,7 +12,7 @@ from lib.preview import maybe_save_exit_on_frame, preview_filename
 from lib.sizes import get_sizes
 
 SKETCH_DIR = sketch_dir(__file__)
-PREVIEW_FRAME = 60
+PREVIEW_FRAME = 3
 PREVIEW_FILENAME = preview_filename(pattern=1)
 PREVIEW_SIZE, OUTPUT_SIZE, SIZE = get_sizes()
 
@@ -21,6 +21,16 @@ NUM_STARS = 15000
 
 def setup():
     py5.size(*SIZE, py5.P2D)
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
+
+
+def draw():
+    draw_lens()
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
+    maybe_save_exit_on_frame(PREVIEW_FRAME, SKETCH_DIR, filename=PREVIEW_FILENAME)
+
+
+def draw_lens():
     py5.background(2, 3, 8) # Very dark navy
     
     # Generate background stars
@@ -34,7 +44,7 @@ def setup():
     py5.no_stroke()
     for i in range(150):
         r = py5.remap(i, 0, 150, 600, 0)
-        alpha = py5.remap(i, 0, 150, 1, 15)
+        alpha = py5.remap(i, 0, 150, 2, 24)
         # Deep spectral gradient: Indigo -> Violet -> Magenta
         if i < 50:
             py5.fill(10, 20, 50, alpha)
@@ -89,14 +99,14 @@ def setup():
                 render_y = center_y + ty
                 
                 # Brightness boost inside the lens
-                py5.stroke(*layer["col"], b * 0.6 * (1 + mag_factor))
+                py5.stroke(*layer["col"], min(255, 130 + b * (1 + mag_factor)))
+                py5.stroke_weight(3.2 + 4.5 * mag_factor)
             else:
                 render_x, render_y = sx, sy
-                py5.stroke(*layer["col"], b * 0.4)
+                py5.stroke(*layer["col"], 70 + b * 0.8)
+                py5.stroke_weight(2.4)
             
             py5.point(render_x, render_y)
 
-def draw():
-    maybe_save_exit_on_frame(PREVIEW_FRAME, SKETCH_DIR, filename=PREVIEW_FILENAME)
 
 py5.run_sketch()

@@ -39,6 +39,10 @@ A = np.zeros((GRID_SIZE, GRID_SIZE), dtype=np.float32)
 K_fft = np.zeros((GRID_SIZE, GRID_SIZE), dtype=np.complex64)
 img_buffer = None
 
+_y, _x = np.ogrid[-GRID_SIZE // 2 : GRID_SIZE // 2, -GRID_SIZE // 2 : GRID_SIZE // 2]
+DISH = _x * _x + _y * _y > (GRID_SIZE // 2 - 2) ** 2
+
+
 def build_kernel(r, size):
     """Build normalized annular kernel in the frequency domain."""
     y, x = np.ogrid[-size // 2 : size // 2, -size // 2 : size // 2]
@@ -57,9 +61,9 @@ def initialize_grid(size):
     a = np.zeros((size, size), dtype=np.float32)
     c = size // 2
     # Place 6 localized random patches of activity
-    for _ in range(6):
-        sx = c + random.randint(-18, 18)
-        sy = c + random.randint(-18, 18)
+    for _ in range(40):
+        sx = c + random.randint(-88, 88)
+        sy = c + random.randint(-88, 88)
         radius = random.randint(7, 13)
         for y in range(max(0, sy - radius), min(size, sy + radius + 1)):
             for x in range(max(0, sx - radius), min(size, sx + radius + 1)):
@@ -93,6 +97,9 @@ def draw():
     
     # Update grid
     next_A = np.clip(A + dt * growth, 0.0, 1.0)
+    next_A[DISH] = 0
+    if next_A.mean() < 0.01 and fc < 700:  # the culture died out: add new cells
+        next_A = np.maximum(next_A, initialize_grid(GRID_SIZE))
     
     # Wither/decay during final phase for a clean loop transition back to dark void
     if fc > 780:
@@ -139,17 +146,10 @@ def draw():
     alpha = np.clip(alpha, 0, 255).astype(np.int32)
     
     # Combine into ARGB format
-    argb = (
-        (alpha << 24)
-        | (color_r << 16)
-        | (color_g << 8)
-        | color_b
-    )
-    
-    # Write directly to offscreen image pixels
-    img_buffer.load_pixels()
-    img_buffer.pixels[:] = argb.flatten()
-    img_buffer.update_pixels()
+    alpha[DISH] = 0  # nothing grows outside the dish
+    img_buffer.load_np_pixels()
+    img_buffer.np_pixels[:] = np.stack([alpha, color_r, color_g, color_b], axis=2).astype(np.uint8)
+    img_buffer.update_np_pixels()
 
     # 3. Draw HUD and Upscaled Simulation to Main Canvas
     py5.background(8, 4, 16)
@@ -179,8 +179,8 @@ def draw():
     py5.circle(cx, cy, dish_radius * 1.5)
     
     # Primary glass dish boundary
-    py5.stroke(255, 255, 255, 14)
-    py5.stroke_weight(2.5)
+    py5.stroke(200, 225, 255, 90)
+    py5.stroke_weight(6)
     py5.circle(cx, cy, dish_radius * 2.0)
     
     # Subtle glass reflection arc

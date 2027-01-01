@@ -87,7 +87,7 @@ def draw():
     e = stars[:, 1]
     theta = stars[:, 5]
     r = a * (1 - e**2) / (1 + e * np.cos(theta))
-    d_theta = 2.0 / (r**1.5) # Arbitrary factor for visual speed
+    d_theta = 90.0 / (r**1.5) # Arbitrary factor for visual speed
     stars[:, 5] += d_theta
     
     # Calculate new positions
@@ -107,8 +107,7 @@ def draw():
     # 1. Background Starfield
     py5.stroke(200, 200, 255, 100)
     py5.stroke_weight(1)
-    for s in bg_stars:
-        py5.point(*s)
+    py5.points(bg_stars)
         
     # 2. S-Stars and Trails (Additive)
     py5.blend_mode(py5.ADD)
@@ -116,23 +115,24 @@ def draw():
         # Determine color based on velocity (r)
         # Faster (smaller r) = Whiter/Brighter
         r_val = np.linalg.norm(current_pos[i])
-        alpha = py5.lerp(255, 50, r_val / 600.0)
+        alpha = py5.lerp(255, 90, min(1, r_val / 600.0))
+        warm = float(np.clip(1.3 - stars[i, 0] / 450, 0, 1))  # inner orbits gold, outer orbits blue
         
         # Draw Trail
         py5.no_fill()
-        py5.stroke_weight(1.5)
+        py5.stroke_weight(2.6)
         py5.begin_shape()
         for j in range(TRAIL_LENGTH):
             t_pos = trails[i, j]
             if np.all(t_pos == 0): continue
             # Gradient alpha for trail
             t_alpha = alpha * (1.0 - j / TRAIL_LENGTH)
-            py5.stroke(255, 255, 200, t_alpha)
+            py5.stroke(90 + 165 * warm, 140 + 50 * warm, 255 - 175 * warm, t_alpha)
             py5.vertex(*t_pos)
         py5.end_shape()
         
         # Draw Star Core
-        py5.stroke_weight(3)
+        py5.stroke_weight(8)
         py5.stroke(255, 255, 255, alpha)
         py5.point(*current_pos[i])
         

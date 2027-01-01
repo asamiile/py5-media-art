@@ -100,16 +100,13 @@ def draw():
     y2d_valid = y2d[valid]
     
     # Draw points
-    py5.stroke(0, 255, 255, 150)
-    py5.stroke_weight(2)
-    py5.begin_shape(py5.POINTS)
-    for x, y in zip(x2d_valid, y2d_valid):
-        py5.vertex(x, y)
-    py5.end_shape()
+    py5.stroke(0, 215, 255, 190)
+    py5.stroke_weight(5)
+    py5.points(np.stack([x2d_valid, y2d_valid], axis=1))
     
     # Glitch layer
     py5.stroke(255, 0, 255, 200) # Magenta
-    py5.stroke_weight(4)
+    py5.stroke_weight(10)
     py5.begin_shape(py5.POINTS)
     # small portion for glitch
     for i in range(min(500, len(glitch_idx))):

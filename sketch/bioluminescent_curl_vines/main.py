@@ -93,8 +93,8 @@ class Vine:
         t = self.age / self.max_age
         
         # Tapering stroke weight
-        weight = py5.remap(self.age, 0, self.max_age, 5.5, 0.4)
-        alpha = py5.remap(self.age, 0, self.max_age, 25, 2)
+        weight = py5.remap(self.age, 0, self.max_age, 12, 2)
+        alpha = py5.remap(self.age, 0, self.max_age, 75, 12)
         
         # Shift color along the vine: base is emerald/teal, tip is teal/neon yellow
         # Base: hue 160 (Emerald) -> 200 (Teal) -> 45 (Gold) at tip
@@ -124,7 +124,7 @@ class Vine:
         # Translucent double-ellipse leaf
         leaf_hue = (parent_hue + 25) % 360
         py5.fill(leaf_hue, 55, 95, 34)
-        size = self.rng.uniform(12, 28)
+        size = self.rng.uniform(26, 60)
         py5.ellipse(0, -size * 0.45, size * 0.5, size)
         
         # Glow center
@@ -157,6 +157,7 @@ def setup():
         
     # Clear canvas to dark slate once at start
     py5.background(210, 60, 6)
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
 
 def draw():
     # Progressive clearing for trails
@@ -173,6 +174,7 @@ def draw():
         vine.draw_segments()
         
     # Save frame
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
     py5.save_frame(str(FRAMES_DIR / "frame-####.png"))
 
     # Fail-safe: abort if nothing is drawn

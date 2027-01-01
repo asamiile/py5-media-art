@@ -33,7 +33,7 @@ f = 0.1
 
 dt = 0.01
 
-NUM_LINES = 100
+NUM_LINES = 400
 positions = None
 
 def setup():
@@ -45,20 +45,22 @@ def setup():
     FRAMES_DIR.mkdir(exist_ok=True)
     
     positions = (np.random.rand(NUM_LINES, 3) - 0.5) * 2.0
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
 
 def draw():
     global positions
+    if py5.frame_count <= 2:
+        py5.background(0, 0, 0)  # P2D and P3D start with two gray pictures: clear both
     py5.blend_mode(py5.BLEND)
-    py5.fill(0, 0, 0, 10)
+    py5.fill(0, 0, 0, 5)
     py5.no_stroke()
     
     # Draw background
-    py5.hint(py5.DISABLE_DEPTH_TEST)
+    py5.hint(py5.DISABLE_DEPTH_TEST)  # the picture is light on light, and depth from earlier frames would hide new lines
     py5.push_matrix()
     py5.camera()
     py5.rect(0, 0, py5.width, py5.height)
     py5.pop_matrix()
-    py5.hint(py5.ENABLE_DEPTH_TEST)
 
     py5.blend_mode(py5.ADD)
     
@@ -69,9 +71,9 @@ def draw():
     py5.rotate_z(time * 0.5)
     
     # Scale up the attractor
-    py5.scale(150)
+    py5.scale(py5.height * 0.24)
     
-    py5.stroke_weight(2)
+    py5.stroke_weight(7 / (py5.height * 0.24))  # scale() makes dots thicker too
     py5.no_fill()
     
     for i in range(NUM_LINES):
@@ -89,12 +91,13 @@ def draw():
         hue = (10 + (np.linalg.norm([nx, ny, nz]) * 50) + time * 50) % 360
         # restrict to fire colors: 0 (red) to 60 (yellow)
         fire_hue = hue % 60
-        py5.stroke(fire_hue, 90, 100, 30)
+        py5.stroke(fire_hue, 90, 100, 85)
         
         py5.line(x, y, z, nx, ny, nz)
         
         positions[i] = [nx, ny, nz]
 
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
     py5.save_frame(str(FRAMES_DIR / "frame-####.png"))
 
     if py5.frame_count % 60 == 0:

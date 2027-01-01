@@ -43,7 +43,7 @@ class KerrSystem:
         self.center_vel[m] *= -1
         
         # Reset velocities for a fresh field each frame (drift-based)
-        self.velocities *= 0.1
+        self.velocities *= 0.55
         
         # Apply self-focusing towards centers
         for i in range(len(self.centers)):
@@ -51,7 +51,7 @@ class KerrSystem:
             dist_sq = np.sum(diff**2, axis=1)[:, np.newaxis]
             
             # Kerr effect: force is strong near centers but decays
-            width = 100 + 40 * np.sin(t * 2 + i)
+            width = 190 + 60 * np.sin(t * 2 + i)
             # Use a soft-core potential to avoid infinite speeds
             force = (diff / (dist_sq + 500)) * 5.0
             # Intensity-based focus
@@ -74,23 +74,23 @@ class KerrSystem:
         speed = np.linalg.norm(self.velocities, axis=1)
         
         # 1. Background Haze (Deep Emerald) - Increased Alpha
-        py5.stroke(0, 80, 40, 40)
-        py5.stroke_weight(1.2)
-        py5.points(self.particles[::4])
+        py5.stroke(0, 140, 110, 255)
+        py5.stroke_weight(3.2)
+        py5.points(self.particles[::2])
         
         # 2. Neon Lime Filaments
         m = speed > 1.2
         if np.any(m):
             pts = self.particles[m]
-            py5.stroke(120, 255, 60, 90)
-            py5.stroke_weight(1.8)
+            py5.stroke(120, 255, 60, 230)
+            py5.stroke_weight(3)
             py5.points(pts[::2])
             
             # 3. Prism White Cores
             m2 = speed[m] > 2.5
             if np.any(m2):
                 py5.stroke(220, 255, 240, 160)
-                py5.stroke_weight(2.5)
+                py5.stroke_weight(4)
                 py5.points(pts[m2])
 
 sys_obj = None

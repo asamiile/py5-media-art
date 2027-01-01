@@ -29,11 +29,14 @@ def setup():
     py5.background(0)
     py5.color_mode(py5.HSB, 360, 100, 100, 100)
     FRAMES_DIR.mkdir(exist_ok=True)
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
 
 def draw():
     # Keep trails by adding a black transparent box in front of camera
     # P3D requires disabling depth test for 2D background overlay or just using hint
-    py5.hint(py5.DISABLE_DEPTH_TEST)
+    if py5.frame_count <= 2:
+        py5.background(0, 0, 0)  # P2D and P3D start with two gray pictures: clear both
+    py5.hint(py5.DISABLE_DEPTH_TEST)  # the picture is light on light, and depth from earlier frames would hide new lines
     py5.blend_mode(py5.BLEND)
     py5.fill(0, 0, 0, 15)
     py5.no_stroke()
@@ -42,13 +45,13 @@ def draw():
     py5.camera()
     py5.rect(0, 0, py5.width, py5.height)
     py5.pop_matrix()
-    py5.hint(py5.ENABLE_DEPTH_TEST)
 
     py5.blend_mode(py5.ADD)
     
     time = py5.frame_count * 0.02
     
     py5.translate(py5.width/2, py5.height/2, -200)
+    py5.scale(py5.height / 1450)
     py5.rotate_x(time * 0.3)
     py5.rotate_y(time * 0.5)
     py5.rotate_z(time * 0.2)
@@ -69,12 +72,12 @@ def draw():
         hue = (i * (360 / num_strands) + time * 50) % 360
         # constrain palette to Magenta (300) -> Red (0) -> Gold (50) -> Cyan (180)
         # Just use a mapped palette instead
-        if i % 3 == 0:
-            py5.stroke(300, 90, 100, 30) # Magenta
-        elif i % 3 == 1:
-            py5.stroke(50, 90, 100, 30) # Gold
+        if i < num_strands // 3:  # one color per bundle: mixed strand by strand they add up to white
+            py5.stroke(300, 90, 90, 7) # Magenta
+        elif i < num_strands * 2 // 3:
+            py5.stroke(40, 90, 90, 7) # Gold
         else:
-            py5.stroke(180, 90, 100, 30) # Cyan
+            py5.stroke(185, 90, 90, 7) # Cyan
             
         for t in range(points_per_strand):
             pt = t * 0.05
@@ -89,6 +92,7 @@ def draw():
             
         py5.end_shape()
 
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
     py5.save_frame(str(FRAMES_DIR / "frame-####.png"))
 
     if py5.frame_count % 60 == 0:

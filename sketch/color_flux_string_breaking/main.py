@@ -51,13 +51,19 @@ def setup():
     FRAMES_DIR.mkdir(exist_ok=True, parents=True)
     py5.background(0)
     py5.blend_mode(py5.ADD)
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
 
 def draw():
     global num_active, particles, velocities, charges, active
     
     # Very slight fade for persistence
+    if py5.frame_count <= 2:
+        py5.background(0)  # P2D and P3D start with two gray pictures: clear both
     py5.blend_mode(py5.BLEND)
+    py5.no_stroke()
     py5.fill(0, 12)
+    py5.hint(py5.DISABLE_DEPTH_TEST)  # the picture is light on light, and depth from earlier frames would hide new lines
+    py5.camera()  # the camera of the last frame would leave part of the picture uncovered
     py5.rect(0, 0, py5.width, py5.height)
     py5.blend_mode(py5.ADD)
     
@@ -122,7 +128,7 @@ def draw():
         v_active[parent_indices] = dir_center[parent_indices] * 0.02
         
         # Draw blinding white flashes at snap points
-        py5.stroke(255, 255, 255, 200)
+        py5.stroke(255, 255, 255, 30)
         py5.stroke_weight(4)
         py5.begin_shape(py5.POINTS)
         for i in range(num_snapped):
@@ -133,7 +139,7 @@ def draw():
         num_active += num_snapped * 2
 
     # Draw all active particles
-    py5.stroke_weight(1.5)
+    py5.stroke_weight(2.5)
     
     # Group by charge for faster rendering
     for charge_idx, color in enumerate(colors):
@@ -143,7 +149,7 @@ def draw():
             
         group_p = p_active[mask]
         
-        py5.stroke(*color, 150)
+        py5.stroke(*color, 130)
         py5.begin_shape(py5.POINTS)
         for i in range(len(group_p)):
             py5.vertex(group_p[i, 0], group_p[i, 1], group_p[i, 2])
@@ -163,6 +169,7 @@ def draw():
     py5.reset_matrix()
     py5.pop_matrix()
 
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
     py5.save_frame(str(FRAMES_DIR / "frame-####.png"))
 
     if py5.frame_count >= TOTAL_FRAMES:

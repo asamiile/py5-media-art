@@ -23,7 +23,7 @@ uv run python scripts/check_diversity.py check {work_name} # audit a sketch agai
 
 - Learn from the Works You Publish
 
-Works you publish become the quality bar for new ones; there is nothing to rate by hand. The creation command checks the YouTube playlist by itself, at most once a day (needs `yt-dlp`). Adobe Stock refuses scripts, so works published only there are recorded with a command:
+Works you publish show new ones what you enjoy; they are not a pass mark, and there is nothing to rate by hand. The creation command checks the YouTube playlist by itself, at most once a day (needs `yt-dlp`). Adobe Stock refuses scripts, so works published only there are recorded with a command:
 
 ```bash
 uv run python scripts/taste.py sync                          # check YouTube now
@@ -55,10 +55,10 @@ flowchart TD
     B --> C[Planner<br/>Creative Brief]
     C --> D[Artist<br/>main.py]
     D --> E[Check and render<br/>still / video]
-    E --> F{Critic<br/>compare with published works}
-    F -- revise, max 2 --> D
-    F -- still not good enough --> G[Shelve<br/>log and discard]
-    F -- approve --> H[README and WORKS.md]
+    E --> F{Critic<br/>broken or not?}
+    F -- fix, max 2 --> D
+    F -- still broken --> G[Discard<br/>log it]
+    F -- keep, with comments and a place in the viewing order --> H[README and WORKS.md]
     H --> I[Commit and push<br/>feature branch]
     I --> J[Upload to Google Drive]
     J --> L[Add a missing algorithm<br/>to logic-lab, if any]
@@ -72,13 +72,13 @@ flowchart TD
 | Diversity prescription | Picks a genre, composition and motion that the last 3 works did not use | `scripts/check_diversity.py plan` |
 | Plan | Writes a Creative Brief, after searching all past works for similar ones | `planner` skill, `scripts/registry.py search` |
 | Implement | Writes `sketch/{work_name}/main.py` | `artist` skill |
-| Check and render | Rejects banned layouts and names before rendering; blank frames and sudden flashes after | `scripts/check_diversity.py check`, `scripts/check_output.py` |
-| Review | Compares the work with published ones; revises it up to 2 times (1 with `lite`), then approves or shelves it | `critic` skill |
+| Check and render | Before the long render: rejects banned layouts and names, and a trial run that stays empty, starts white or stops with an error. After it: blank frames and sudden flashes. The same check stops a faulty video before YouTube | `scripts/check_diversity.py check`, `scripts/check_output.py --trial`, `scripts/check_output.py` |
+| Review | Only faults and broken promises (text, signature, naming, safety) are sent back, up to 2 times (1 with `lite`). Expression is not graded: the Critic compares the work with published ones, comments, and sets the order in which you look | `critic` skill, `scripts/taste.py queue` |
 | Document | Writes the work's README, registers it, and archives old entries to `docs/archive/` | `scripts/registry.py archive` |
 | Commit and upload | Pushes to `feature/works-YYYYMMDD`, then sends the outputs to Google Drive | `scripts/upload_to_drive.py` |
 | Contribute | If the work needed a reusable algorithm that [logic-lab](https://github.com/asamiile/logic-lab) lacks, opens a pull request there with an example, README, test and manifest entry. logic-lab checks, reviews and merges it automatically, and reports to Discord | `contribute-logic-lab` skill |
 
-Everything up to the upload is automatic. Choosing works stays with you. Publishing the chosen ones on YouTube is one command, `/publish-youtube` (see "Publish on YouTube"); Adobe Stock is done by hand or with Claude Desktop.
+Everything up to the upload is automatic. Choosing works stays with you: `uv run python scripts/taste.py queue` lists those you have not chosen from, the most promising first. One work in five is an experiment that ignores the taste profile. A work can declare an intended exception, such as an empty start, in `INTENT` in its `main.py`. Publishing the chosen ones on YouTube is one command, `/publish-youtube` (see "Publish on YouTube"); Adobe Stock is done by hand or with Claude Desktop.
 
 ### Shaders (optional)
 
@@ -130,6 +130,7 @@ Uploads are recorded in `.agents/published.json`, so nothing is uploaded twice, 
 uv run --group publish python scripts/publish.py youtube {work_name} --dry-run       # show title, description and file
 uv run --group publish python scripts/publish.py youtube {work_name} [...]           # upload as private
 uv run --group publish python scripts/publish.py release {work_name} --comments-off  # make public
+uv run --group publish python scripts/publish.py sync                                # record what is public on the channel, also videos uploaded by hand
 ```
 
 Setup (once), in the [Google Cloud console](https://console.cloud.google.com/):
@@ -144,6 +145,15 @@ uv run --group publish python scripts/publish.py login
 ```
 
 Google shows an "unverified app" warning, because the app is your own. The login is stored in `~/.config/py5-media-art/`, never in the repository.
+
+### Work Catalog
+
+A local page with every work: animated preview, name, description, and where it is published. Needs rclone, ffmpeg and img2webp (`brew install webp`). Only new or changed previews are made.
+
+```bash
+uv run python scripts/catalog.py            # build catalog/ (not committed)
+uv run python scripts/catalog.py --render   # also draw unpublished works that have no image or video (takes hours)
+```
 
 ### Generate Article
 

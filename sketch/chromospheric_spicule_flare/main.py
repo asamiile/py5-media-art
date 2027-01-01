@@ -100,7 +100,7 @@ def update():
     
     # Update physics
     # Lorentz-ish force + vertical gravity
-    part_vel += b_total * 0.5
+    part_vel += b_total * 0.01
     part_vel[:, 2] -= 0.05 # Solar gravity approx
     
     # Flare acceleration
@@ -143,11 +143,11 @@ def draw():
     dist_from_origin = np.linalg.norm(part_pos, axis=1)
     alpha = np.clip((part_life / LIFESPAN) * 100 * (1 - (dist_from_origin - RADIUS) / 2000), 0, 100)
     
-    py5.stroke_weight(1.5)
+    py5.stroke_weight(4)
     for chunk in chunks:
         if len(chunk) == 0: continue
         avg_h = float(np.mean(part_hue[chunk]))
-        avg_a = float(np.mean(alpha[chunk]) * 0.2)
+        avg_a = float(np.mean(alpha[chunk]) * 0.9)
         
         # Flare modulation
         t = py5.frame_count * 0.02

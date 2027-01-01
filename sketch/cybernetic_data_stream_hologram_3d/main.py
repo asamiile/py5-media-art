@@ -23,7 +23,7 @@ PREVIEW_SIZE, OUTPUT_SIZE, _ = get_sizes()
 SIZE = OUTPUT_SIZE
 
 streams = []
-num_streams = 200
+num_streams = 420
 
 def setup():
     py5.size(*SIZE, py5.P3D)
@@ -33,11 +33,11 @@ def setup():
     
     for i in range(num_streams):
         # random radius and angle
-        radius = py5.random(100, 800)
+        radius = py5.random(200, 1900)
         angle = py5.random(py5.TWO_PI)
         z = py5.random(-py5.height, py5.height)
-        speed = py5.random(5, 20)
-        length = py5.random(50, 300)
+        speed = py5.random(8, 30)
+        length = py5.random(200, 900)
         hue = py5.random(150, 190) # Cyan to deep green/blue
         streams.append({'r': radius, 'a': angle, 'z': z, 's': speed, 'l': length, 'h': hue})
 
@@ -51,14 +51,14 @@ def draw():
     py5.rotate_x(py5.PI / 6)
     py5.rotate_y(t * 0.2)
     
-    py5.stroke_weight(3)
+    py5.stroke_weight(8)
     
     for s in streams:
         s['z'] += s['s']
         if s['z'] > py5.height:
             s['z'] = -py5.height
             s['a'] = py5.random(py5.TWO_PI)
-            s['r'] = py5.random(100, 800)
+            s['r'] = py5.random(200, 1900)
             s['h'] = py5.random(150, 190)
             
         x = py5.cos(s['a']) * s['r']
@@ -70,7 +70,7 @@ def draw():
         py5.point(x, y, z)
         
         # The tail of the stream
-        py5.stroke(s['h'], 80, 50, 30)
+        py5.stroke(s['h'], 80, 85, 60)
         py5.line(x, y, z, x, y - s['l'], z)
         
         # Random data bursts (branches)

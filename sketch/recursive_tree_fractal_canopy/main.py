@@ -26,11 +26,12 @@ def setup():
     py5.pixel_density(1)
     py5.color_mode(py5.HSB, 360, 100, 100, 100)
     FRAMES_DIR.mkdir(exist_ok=True)
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
     
 def draw_branch(len, depth, max_depth, t):
     # Map depth to color and thickness
     hue = (depth * 25 + t * 20) % 360
-    py5.stroke(hue, 80, 100, 90)
+    py5.stroke(hue, 85, 80, 16)
     py5.stroke_weight(py5.remap(depth, 0, max_depth, 15, 1))
     
     # Draw current branch
@@ -73,15 +74,18 @@ def draw_branch(len, depth, max_depth, t):
     else:
         # Draw glowing leaves at the tips
         py5.no_stroke()
-        py5.fill(hue, 60, 100, 80)
+        py5.fill(hue, 70, 90, 10)
         leaf_size = 10 + py5.sin(t * 3 + depth) * 5
         py5.circle(0, 0, leaf_size)
 
 def draw():
     # Motion blur / fade
+    if py5.frame_count <= 2:
+        py5.background(0, 0, 0)  # P2D and P3D start with two gray pictures: clear both
     py5.blend_mode(py5.BLEND)
     py5.no_stroke()
     py5.fill(0, 0, 0, 30)
+    py5.hint(py5.DISABLE_DEPTH_TEST)  # the picture is light on light, and depth from earlier frames would hide new lines
     py5.rect(0, 0, py5.width, py5.height)
     
     py5.blend_mode(py5.ADD)
@@ -93,23 +97,24 @@ def draw():
     
     # Center tree
     py5.push_matrix()
-    draw_branch(250, 0, 10, t)
+    draw_branch(py5.height * 0.24, 0, 10, t)
     py5.pop_matrix()
     
     # Left tree
     py5.push_matrix()
-    py5.translate(-500, 100)
+    py5.translate(-py5.width * 0.3, 100)
     py5.rotate(py5.PI/16)
-    draw_branch(200, 0, 9, t + 10)
+    draw_branch(py5.height * 0.19, 0, 9, t + 10)
     py5.pop_matrix()
     
     # Right tree
     py5.push_matrix()
-    py5.translate(500, 100)
+    py5.translate(py5.width * 0.3, 100)
     py5.rotate(-py5.PI/16)
-    draw_branch(200, 0, 9, t + 20)
+    draw_branch(py5.height * 0.19, 0, 9, t + 20)
     py5.pop_matrix()
     
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
     py5.save_frame(str(FRAMES_DIR / "frame-####.png"))
 
     if py5.frame_count % 60 == 0:

@@ -26,10 +26,11 @@ SIZE = OUTPUT_SIZE
 
 # Physarum simulation parameters
 NUM_AGENTS = 150000
+MAP = (1280, 720)  # the trails are simulated small and enlarged, which keeps 4K fast
 SENSOR_ANGLE = np.pi / 4.0
-SENSOR_OFFSET = 35
+SENSOR_OFFSET = 14
 ROTATION_ANGLE = np.pi / 4.0
-STEP_SIZE = 3
+STEP_SIZE = 1.6
 DECAY = 0.90
 
 agents_pos = None
@@ -44,18 +45,18 @@ def setup():
     
     # Initialize agents at the center
     agents_pos = np.zeros((NUM_AGENTS, 2), dtype=np.float32)
-    agents_pos[:, 0] = SIZE[0] / 2.0 + np.random.randn(NUM_AGENTS) * 50
-    agents_pos[:, 1] = SIZE[1] / 2.0 + np.random.randn(NUM_AGENTS) * 50
+    agents_pos[:, 0] = MAP[0] / 2.0 + np.random.randn(NUM_AGENTS) * 190
+    agents_pos[:, 1] = MAP[1] / 2.0 + np.random.randn(NUM_AGENTS) * 110
     agents_ang = np.random.rand(NUM_AGENTS).astype(np.float32) * 2 * np.pi
     
-    trail_map = np.zeros((SIZE[1], SIZE[0]), dtype=np.float32)
+    trail_map = np.zeros((MAP[1], MAP[0]), dtype=np.float32)
     
     py5.background(0)
 
 def draw():
     global agents_pos, agents_ang, trail_map
     
-    w, h = SIZE[0], SIZE[1]
+    w, h = MAP
     
     # 1. Sense
     def get_sense(angle_offset):
@@ -109,10 +110,10 @@ def draw():
     py5.load_np_pixels()
     
     # Use color map
-    c_val = np.clip(trail_map, 0, 5) / 5.0
-    r = (c_val * 50).astype(np.uint8)
-    g = (c_val * 255).astype(np.uint8)
-    b = (c_val * 200).astype(np.uint8)
+    c_val = np.clip(trail_map, 0, 14) / 14.0
+    r = (c_val ** 2.2 * 230).astype(np.uint8)
+    g = (c_val * 245).astype(np.uint8)
+    b = (20 + c_val ** 0.7 * 180).astype(np.uint8)
     a = np.full_like(r, 255)
     
     color_arr = np.dstack((a, r, g, b))
@@ -121,7 +122,7 @@ def draw():
     if rh != h or rw != w:
         # Retina fallback
         import cv2
-        resized = cv2.resize(color_arr, (rw, rh), interpolation=cv2.INTER_NEAREST)
+        resized = cv2.resize(color_arr, (rw, rh), interpolation=cv2.INTER_CUBIC)
         py5.np_pixels[:, :, :] = resized
     else:
         py5.np_pixels[:, :, :] = color_arr
@@ -129,12 +130,7 @@ def draw():
     py5.update_np_pixels()
     
     # Draw agents as points using point() for brightness
-    py5.blend_mode(py5.ADD)
-    py5.stroke(100, 255, 255, 100)
-    py5.stroke_weight(1)
-    # Using py5.points() instead of looping
-    py5.points(agents_pos)
-    py5.blend_mode(py5.BLEND)
+
     
     py5.save_frame(str(FRAMES_DIR / "frame-####.png"))
 

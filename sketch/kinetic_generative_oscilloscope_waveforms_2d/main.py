@@ -4,6 +4,7 @@ import subprocess
 import sys
 import random
 import math
+import numpy as np
 import py5
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
@@ -33,7 +34,7 @@ def setup():
     py5.no_fill()
 
 def draw():
-    py5.background(120, 100, 5, 20)  # Very dark green background
+    py5.background(140, 100, 5)  # Very dark green background
     py5.translate(py5.width / 2, py5.height / 2)
     
     t = py5.frame_count / FPS
@@ -42,32 +43,24 @@ def draw():
     points_per_line = 3000
     
     for i in range(num_lines):
-        py5.begin_shape(py5.LINE_STRIP)
+        py5.begin_shape()
         
         hue = 120 + i * 5  # Terminal phosphor green variations
-        py5.stroke(hue, 90, 90, 50)
-        py5.stroke_weight(2)
+        py5.stroke(hue, 85, 95, 75)
+        py5.stroke_weight(5)
         
         freq_x = 3 + py5.os_noise(i * 0.1, t * 0.2) * 5
         freq_y = 4 + py5.os_noise(i * 0.1 + 10, t * 0.2) * 5
         phase_x = t * (1 + i * 0.1)
         phase_y = t * (1.2 + i * 0.1)
         
-        for p in range(points_per_line):
-            pt = p / points_per_line * py5.TWO_PI
-            
-            # AM and FM modulation
-            mod_x = math.sin(pt * 15 + t * 5) * 0.1
-            mod_y = math.sin(pt * 12 + t * 4) * 0.1
-            
-            x = math.sin((pt + mod_x) * freq_x + phase_x) * (py5.width * 0.4)
-            y = math.sin((pt + mod_y) * freq_y + phase_y) * (py5.height * 0.4)
-            
-            # Apply distortion
-            distortion = py5.os_noise(x * 0.005, y * 0.005, t) * 50
-            
-            py5.vertex(x + distortion, y + distortion)
-            
+        pt = np.arange(points_per_line) / points_per_line * py5.TWO_PI
+        mod_x = np.sin(pt * 15 + t * 5) * 0.1
+        mod_y = np.sin(pt * 12 + t * 4) * 0.1
+        x = np.sin((pt + mod_x) * freq_x + phase_x) * (py5.width * 0.4)
+        y = np.sin((pt + mod_y) * freq_y + phase_y) * (py5.height * 0.4)
+        distortion = py5.os_noise(x * 0.005, y * 0.005, t) * 50
+        py5.vertices(np.stack([x + distortion, y + distortion], axis=1))
         py5.end_shape()
 
     py5.save_frame(str(FRAMES_DIR / "frame-####.png"))

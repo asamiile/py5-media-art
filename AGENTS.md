@@ -7,8 +7,8 @@ Use `/create-video-artwork [image|video] [N|loop] [lite]` to automate (default: 
 1. **Branch** — `feature/works-$(date +%Y%m%d)`
 2. **Plan** — Run `uv run python scripts/check_diversity.py plan`, then Planner reads `sketch/WORKS.md` + `.agents/TASTE.md` → Creative Brief (`.agents/skills/planner/SKILL.md`)
 3. **Implement** — Artist executes brief in `sketch/{work_name}/main.py` as 100% pure visual media art with zero canvas text or infographic panels (`.agents/skills/artist/SKILL.md`)
-4. **Preview** — `uv run python sketch/{work_name}/main.py` → saves pattern-specific previews (ensure process terminates)
-5. **Review** — Run `uv run python scripts/check_diversity.py check {work_name}` + `scripts/check_output.py {work_name}` and Critic loop, max 2 revisions; the Critic compares the work with ones the user picked, and a work that still fails is shelved, not committed (`.agents/skills/critic/SKILL.md`)
+4. **Preview** — `uv run python scripts/check_output.py --trial {work_name}` must pass first (it draws the first 5 seconds and finds an empty picture or a white start); then `uv run python sketch/{work_name}/main.py` → saves pattern-specific previews (ensure process terminates)
+5. **Review** — `scripts/check_diversity.py check {work_name}` + `scripts/check_output.py {work_name}` must pass, then the Critic compares and comments (max 2 rounds). Only faults and broken promises are rejected; expression is never graded, and the user chooses from `scripts/taste.py queue` (`.agents/skills/critic/SKILL.md`)
 6. **Document** — Add README.md, update `sketch/WORKS.md`, then run `uv run python scripts/registry.py archive`
 7. **Commit & Push**
 8. **Upload** — `uv run python scripts/upload_to_drive.py {work_name}` → stills copied / videos moved to Google Drive (`.agents/skills/shared/drive-upload.md`)
@@ -29,7 +29,8 @@ All agents must follow:
 - **Resolution**: Preview 1920×1080 | Output 3840×2160 (change `SIZE` constant)
 - **Retina**: After `py5.load_np_pixels()`, check `py5.np_pixels.shape[:2]` for actual size
 - **No fixed seeds**: Results should vary each run
-- **Diversity & Anti-Clustering**: Enforce 5-axis rotation (Genre, Composition Archetype, Motion Archetype, Tonal/Palette Family, and Technique/Renderer), pure visual composition (zero `py5.text()`, zero `FIG. 01..08` telemetry flank cards or central medallions), concise naming (no `kinetic_` prefix or `_2d`/`_3d` suffix), and programmatic verification via `scripts/check_diversity.py` (see `.agents/skills/planner/SKILL.md` and `.agents/skills/critic/SKILL.md`)
+- **Checks and freedom**: three layers ("Three Layers of Checking" in `.agents/skills/shared/workflow.md`): faults and promises pass or fail, expression is left to the user. Intended exceptions are declared in `INTENT`; one work in five is an experiment without the taste profile
+- **Diversity**: Start from the suggested 5-axis rotation (Genre, Composition Archetype, Motion Archetype, Tonal/Palette Family, and Technique/Renderer), pure visual composition (zero `py5.text()`, zero `FIG. 01..08` telemetry flank cards or central medallions), concise naming (no `kinetic_` prefix or `_2d`/`_3d` suffix), and programmatic verification via `scripts/check_diversity.py` (see `.agents/skills/planner/SKILL.md` and `.agents/skills/critic/SKILL.md`)
 - **Strict Anonymity & No Signatures/Seals (個人特定・署名要素の厳格な排除)**: Never include artist signatures, name seals/hanko (落款・印章), monograms, initials, personal marks, or any element that could identify or imply an individual author. Artworks are 100% autonomous algorithmic generative art without human authorship marks.
 - **Registry size**: `sketch/WORKS.md` holds the newest 40 entries; older ones are in `docs/archive/` (find them with `scripts/registry.py search`)
 - **Publishing**: `/publish-youtube` (`.agents/skills/publish-youtube/SKILL.md`, `scripts/publish.py`) publishes on YouTube with comments off. Run it only for works the user named in this request, never as part of the creation pipeline

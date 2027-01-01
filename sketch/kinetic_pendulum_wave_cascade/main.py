@@ -38,7 +38,9 @@ def draw():
     # Motion blur / fade
     py5.fill(0, 0, 0, 40)
     py5.no_stroke()
+    py5.blend_mode(py5.BLEND)  # darken: under ADD this would brighten until all is white
     py5.rect(0, 0, py5.width, py5.height)
+    py5.blend_mode(py5.ADD)
     
     t = py5.frame_count / TOTAL_FRAMES # normalized time 0.0 to 1.0
     

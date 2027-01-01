@@ -86,7 +86,7 @@ def draw():
     
     offset = -GRID_SIZE * SPACING / 2
     
-    py5.stroke_weight(1.5)
+    py5.stroke_weight(3)
     py5.color_mode(py5.HSB, 360, 100, 100, 100)
     
     # Draw horizontal spins
@@ -106,7 +106,10 @@ def draw():
     h_lines[~mask, 1] = np.stack([px[~mask], py[~mask], np.zeros_like(px[~mask])], axis=-1)
     
     py5.stroke(220, 80, 40, 20)
-    py5.lines(h_lines.reshape(-1, 6))
+    py5.stroke(185, 75, 85, 75)  # the two spin directions in two colors
+    py5.lines(h_lines[mask].reshape(-1, 6))
+    py5.stroke(265, 65, 90, 75)
+    py5.lines(h_lines[~mask].reshape(-1, 6))
 
     # Draw vertical spins
     v_indices = np.indices((GRID_SIZE-1, GRID_SIZE))
@@ -125,10 +128,13 @@ def draw():
     v_lines[~mask, 1] = np.stack([px[~mask], py[~mask], np.zeros_like(px[~mask])], axis=-1)
     
     py5.stroke(220, 80, 40, 20)
-    py5.lines(v_lines.reshape(-1, 6))
+    py5.stroke(185, 75, 85, 75)  # the two spin directions in two colors
+    py5.lines(v_lines[mask].reshape(-1, 6))
+    py5.stroke(265, 65, 90, 75)
+    py5.lines(v_lines[~mask].reshape(-1, 6))
 
     # Draw monopoles
-    py5.stroke_weight(8)
+    py5.stroke_weight(16)
     for m in sim.monopoles:
         px = offset + m[0] * SPACING
         py = offset + m[1] * SPACING
@@ -141,13 +147,13 @@ def draw():
         py5.point(px, py, 5)
         
         # Glow
-        py5.stroke_weight(15)
+        py5.stroke_weight(38)
         if m[2] == 1:
             py5.stroke(80, 70, 100, 20)
         else:
             py5.stroke(0, 70, 100, 20)
         py5.point(px, py, 5)
-        py5.stroke_weight(8)
+        py5.stroke_weight(16)
 
     py5.color_mode(py5.RGB, 255, 255, 255, 255)
     py5.pop_matrix()

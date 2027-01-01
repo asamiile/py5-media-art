@@ -1,39 +1,79 @@
-## Media Art Works
+# py5 Media Art
 
-### Generate Art Works
+Generative video and still works made with [py5](https://py5coding.org/). Claude Code plans, writes, checks and renders them on its own; choosing which ones to publish stays with a person.
 
-- Install ffmpeg (once)
+- [Commands](#commands)
+- [Setup](#setup)
+- [Make works](#make-works)
+- [Choose works](#choose-works)
+- [Publish](#publish)
+- [Other tools](#other-tools)
+
+## Commands
+
+Open this repository in Claude Code or Antigravity and run:
+
+| Command | What it does |
+| --- | --- |
+| `/create-video-artwork` | Makes new works, from the idea to Google Drive |
+| `/publish-youtube {work_name}` | Publishes chosen works on YouTube with comments off |
+| `/polish {work_name}` | Makes an improved version of an existing work |
+| `/export-mobile {work_name}` | Re-encodes a video for phones, landscape and portrait |
+| `/write-medium-article {work_name}` | Drafts a Medium article in `medium/` (not committed) |
+| `/contribute-logic-lab` | Adds a reusable algorithm to [logic-lab](https://github.com/asamiile/logic-lab) |
+
+## Setup
+
+### Basics
+
+Needs [uv](https://docs.astral.sh/uv/), Java 17 or newer (for py5) and ffmpeg:
 
 ```bash
 brew install ffmpeg
+uv sync
 ```
 
-- Run a Sketch
+Shaders are optional. Check that they work on this machine:
 
 ```bash
-uv run python sketch/{work_name}/main.py
+uv run python scripts/check_shaders.py
 ```
 
-- Check Portfolio Diversity & Anti-Bias Rules
+### Google Drive upload
+
+Finished outputs go to Google Drive, one folder per work. Without this setup, videos stay in `sketch/`.
 
 ```bash
-uv run python scripts/check_diversity.py plan              # 5-axis diversity prescription for the next work
-uv run python scripts/check_diversity.py check {work_name} # audit a sketch against naming/template/palette bias
+brew install rclone
+rclone config create gdrive drive scope=drive   # log in to Google Drive in the browser
+cp .env.example .env                            # then set PY5_UPLOAD_REMOTE
 ```
 
-- Learn from the Works You Publish
+| Variable | Description |
+| --- | --- |
+| `PY5_UPLOAD_REMOTE` | Upload destination (e.g. `gdrive:Media/py5-media-art`). No upload if unset |
+| `PY5_UPLOAD` | Set to `0` to skip uploading |
+| `PY5_UPLOAD_TRANSFERS` | Parallel uploads (default `8`) |
+| `PY5_UPLOAD_CHUNK_SIZE` | Drive upload chunk size (default `64M`; uses this much memory per parallel upload) |
 
-Works you publish show new ones what you enjoy; they are not a pass mark, and there is nothing to rate by hand. The creation command checks the YouTube playlist by itself, at most once a day (needs `yt-dlp`). Adobe Stock refuses scripts, so works published only there are recorded with a command:
+rclone's shared client ID is being retired in 2026. Create [your own client ID](https://rclone.org/drive/#making-your-own-client-id) and set it with `rclone config update gdrive client_id=... client_secret=...`.
+
+### Publish on YouTube
+
+Once, in the [Google Cloud console](https://console.cloud.google.com/):
+
+1. Create a project and enable **YouTube Data API v3**
+2. **Google Auth Platform**: set up the app as **External**, then **publish the app** (while it is in "Testing", the login expires every 7 days). Home page: this repository; privacy policy: [docs/PRIVACY.md](docs/PRIVACY.md); leave the logo empty
+3. **Clients**: create an OAuth client of type **Desktop app**, download its JSON, and save it as `~/.config/py5-media-art/client_secret.json`
+4. Sign in and choose the channel that owns the playlist:
 
 ```bash
-uv run python scripts/taste.py sync                          # check YouTube now
-uv run python scripts/taste.py add adobe_stock {work_name}   # works published only on Adobe Stock
-uv run python scripts/registry.py search lichen terrace      # has a similar work been made?
+uv run --group publish python scripts/publish.py login
 ```
 
-- Autonomous artwork creation via Claude Code / Antigravity
+Google shows an "unverified app" warning, because the app is your own. The login is stored in `~/.config/py5-media-art/`, never in the repository.
 
-Open this repository and run:
+## Make works
 
 ```
 /create-video-artwork              # 1 work: video (15-30s @ 60fps) + still
@@ -45,9 +85,9 @@ Open this repository and run:
 
 Options can be combined in any order, for example `image 5 lite`.
 
-### Automation Pipeline
+### Automation pipeline
 
-What `/create-video-artwork` does for each work. The full definition is in [.agents/skills/shared/workflow.md](.agents/skills/shared/workflow.md).
+What the command does for each work. The full definition is in [.agents/skills/shared/workflow.md](.agents/skills/shared/workflow.md).
 
 ```mermaid
 flowchart TD
@@ -78,44 +118,39 @@ flowchart TD
 | Commit and upload | Pushes to `feature/works-YYYYMMDD`, then sends the outputs to Google Drive | `scripts/upload_to_drive.py` |
 | Contribute | If the work needed a reusable algorithm that [logic-lab](https://github.com/asamiile/logic-lab) lacks, opens a pull request there with an example, README, test and manifest entry. logic-lab checks, reviews and merges it automatically, and reports to Discord | `contribute-logic-lab` skill |
 
-Everything up to the upload is automatic. Choosing works stays with you: `uv run python scripts/taste.py queue` lists those you have not chosen from, the most promising first. One work in five is an experiment that ignores the taste profile. A work can declare an intended exception, such as an empty start, in `INTENT` in its `main.py`. Publishing the chosen ones on YouTube is one command, `/publish-youtube` (see "Publish on YouTube"); Adobe Stock is done by hand or with Claude Desktop.
+One work in five is an experiment that ignores the taste profile. A work can declare an intended exception, such as an empty start, in `INTENT` in its `main.py`.
 
-### Shaders (optional)
-
-Sketches can use GLSL shaders via `lib/shaders.py` (finishing pass: bloom, tone map, grain; GPU fragment-shader fields). Requires the `P2D`/`P3D` renderer and py5 >= 0.10.11a0. Check that shaders work on this machine:
+### Run the steps by hand
 
 ```bash
-uv run python scripts/check_shaders.py
-```
-
-### Google Drive upload
-
-Finished outputs go to Google Drive, one folder per work: stills are copied (they stay in the repository), videos are moved (the local copy is deleted after a checksum-verified upload). The artwork skills run this automatically after commit & push.
-
-```bash
-brew install rclone
-rclone config create gdrive drive scope=drive   # Log in to Google Drive in the browser
-cp .env.example .env                            # then set PY5_UPLOAD_REMOTE
-```
-
-| Variable | Description |
-| --- | --- |
-| `PY5_UPLOAD_REMOTE` | Upload destination (e.g. `gdrive:Media/py5-media-art`). No upload if unset |
-| `PY5_UPLOAD` | Set to `0` to skip uploading |
-| `PY5_UPLOAD_TRANSFERS` | Parallel uploads (default `8`) |
-| `PY5_UPLOAD_CHUNK_SIZE` | Drive upload chunk size (default `64M`; uses this much memory per parallel upload) |
-
-```bash
+uv run python scripts/check_diversity.py plan                 # suggestions for the next work
+uv run python scripts/registry.py search lichen terrace       # has a similar work been made?
+uv run python scripts/check_diversity.py check {work_name}    # name, layout and palette
+uv run python scripts/check_output.py --trial {work_name}     # draw the first 5 seconds
+uv run python sketch/{work_name}/main.py                      # render the work
+uv run python scripts/check_output.py {work_name}             # check the finished files
 uv run python scripts/upload_to_drive.py {work_name}          # upload one work
 uv run python scripts/upload_to_drive.py --all                # move every video left in sketch/
 uv run python scripts/upload_to_drive.py --fetch {work_name}  # download a work's videos back
 ```
 
-rclone's shared client ID is being retired in 2026. Create [your own client ID](https://rclone.org/drive/#making-your-own-client-id) and set it with `rclone config update gdrive client_id=... client_secret=...`.
+Stills are copied to Google Drive and stay in the repository. Videos are moved: the local copy is deleted after a checksum-verified upload.
 
-### Publish on YouTube
+## Choose works
 
 ```bash
+uv run python scripts/taste.py queue        # works you have not chosen from, the most promising first
+uv run python scripts/catalog.py            # build catalog/, a local page with every work (not committed)
+uv run python scripts/catalog.py --render   # also draw unpublished works that have no image or video (takes hours)
+```
+
+The catalog shows an animated preview, the name, the description, and where each work is published. It needs rclone, ffmpeg and img2webp (`brew install webp`). Only new or changed previews are made.
+
+## Publish
+
+### YouTube
+
+```
 /publish-youtube {work_name} [...]          # publish with comments off
 /publish-youtube {work_name} [...] private  # stop before making them public, to check them first
 ```
@@ -124,7 +159,7 @@ rclone's shared client ID is being retired in 2026. Create [your own client ID](
 2. Turns comments off in YouTube Studio with Claude in Chrome. The API cannot do this, and uploads through it ignore the channel's default
 3. Makes the video public
 
-Uploads are recorded in `.agents/published.json`, so nothing is uploaded twice, and public works are learned from. The API allows 100 uploads a day. The command needs Claude in Chrome, signed in to YouTube. Without it, run steps 1 and 3 yourself and turn comments off by hand in between:
+The command needs Claude in Chrome, signed in to YouTube. The API allows 100 uploads a day. Without Claude in Chrome, run steps 1 and 3 yourself and turn comments off by hand in between:
 
 ```bash
 uv run --group publish python scripts/publish.py youtube {work_name} --dry-run       # show title, description and file
@@ -133,37 +168,26 @@ uv run --group publish python scripts/publish.py release {work_name} --comments-
 uv run --group publish python scripts/publish.py sync                                # record what is public on the channel, also videos uploaded by hand
 ```
 
-Setup (once), in the [Google Cloud console](https://console.cloud.google.com/):
+### Adobe Stock
 
-1. Create a project and enable **YouTube Data API v3**
-2. **Google Auth Platform**: set up the app as **External**, then **publish the app** (while it is in "Testing", the login expires every 7 days). Home page: this repository; privacy policy: [docs/PRIVACY.md](docs/PRIVACY.md); leave the logo empty
-3. **Clients**: create an OAuth client of type **Desktop app**, download its JSON, and save it as `~/.config/py5-media-art/client_secret.json`
-4. Sign in and choose the channel that owns the playlist:
+Upload by hand or with Claude Desktop. Adobe Stock refuses scripts, so record what was published there:
 
 ```bash
-uv run --group publish python scripts/publish.py login
+uv run python scripts/taste.py add adobe_stock {work_name}
 ```
 
-Google shows an "unverified app" warning, because the app is your own. The login is stored in `~/.config/py5-media-art/`, never in the repository.
+### What publishing teaches
 
-### Work Catalog
-
-A local page with every work: animated preview, name, description, and where it is published. Needs rclone, ffmpeg and img2webp (`brew install webp`). Only new or changed previews are made.
+Published works are recorded in `.agents/published.json`, so nothing is uploaded twice. They show new works what you enjoy; they are not a pass mark, and there is nothing to rate by hand. `/create-video-artwork` checks the YouTube playlist at most once a day (needs `yt-dlp`). To check now:
 
 ```bash
-uv run python scripts/catalog.py            # build catalog/ (not committed)
-uv run python scripts/catalog.py --render   # also draw unpublished works that have no image or video (takes hours)
+uv run python scripts/taste.py sync
 ```
 
-### Generate Article
+## Other tools
 
-- Generate a Medium draft article for a sketch
-
-```
-/write-medium-article {work_name}
-```
-
-The generated Markdown file is saved to `medium/`. Paste the contents into Medium's editor to publish.
+- **Shaders**: sketches can use GLSL through `lib/shaders.py` (bloom, tone map, grain, GPU fragment-shader fields) with the `P2D` or `P3D` renderer. Guide: [.agents/skills/shared/shaders.md](.agents/skills/shared/shaders.md)
+- **Work list**: [sketch/WORKS.md](sketch/WORKS.md) holds the newest 40 works, [docs/archive/](docs/archive/) the older ones
 
 ## License
 
@@ -174,7 +198,6 @@ The generated Markdown file is saved to `medium/`. Paste the contents into Mediu
 If you find this helpful, consider supporting the work:
 
 [![BuyMeACoffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-ffdd00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/asamiile)
-
 
 ## Author
 

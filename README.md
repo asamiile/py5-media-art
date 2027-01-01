@@ -71,10 +71,10 @@ uv run python scripts/catalog.py --publish  # also puts it on GitHub
 /publish-youtube {work_name} [...] private  # stop before making it public
 ```
 
-**Adobe Stock**: prepares the video, the still and a CSV with title, keywords and category in `stock/`. You drag them into the upload page, because Adobe Stock has no upload API.
+**Adobe Stock**: upload by hand or with Claude Desktop, because Adobe Stock refuses scripts. Then record it:
 
-```
-/publish-adobe-stock {work_name} [...]
+```bash
+uv run python scripts/taste.py add adobe_stock {work_name}
 ```
 
 New works learn from what was published. Nothing has to be rated by hand.

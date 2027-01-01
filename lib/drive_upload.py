@@ -3,7 +3,7 @@ Send finished work outputs to Google Drive with rclone.
 
 Each work gets its own folder on Drive: ``{remote}/{work_name}/``.
 
-- Stills (``*.png``, ``*.jpg``) are copied; the repository keeps them.
+- Stills (``*.png``, ``*.jpg``) are copied; the local copy stays, ignored by git.
 - Videos (``*.mp4``, ``*.mov``, ``*.webm``) are moved; rclone verifies each
   upload by checksum and deletes the local copy only after it succeeds.
   Videos ffprobe cannot read stay local.
@@ -152,6 +152,25 @@ def upload_work(work_dir: Path, videos_only: bool = False) -> dict[str, list[str
     if report["kept"]:
         print(f"[Drive Upload] Left in {work_dir}: {', '.join(report['kept'])}")
     return report
+
+
+def choose_still(name: str, files: list[str]) -> str:
+    """The still that stands for a work among its file names, or ""."""
+    stills = sorted(f for f in files if f.lower().endswith(".png"))
+    return next((f for f in (f"{name}.png", f"{name}_p1.png") if f in stills), stills[0] if stills else "")
+
+
+def fetch_still(work_dir: Path) -> Path | None:
+    """Download a work's still from Drive into its sketch folder (git ignores it there)."""
+    work_dir = Path(work_dir)
+    if not is_enabled():
+        return None
+    source = f"{remote()}/{work_dir.name}"
+    listing = _rclone(["lsf", "--files-only", source], capture_output=True)
+    still = choose_still(work_dir.name, listing.stdout.splitlines()) if listing.returncode == 0 else ""
+    if not still or _rclone(["copyto", f"{source}/{still}", str(work_dir / still)], capture_output=True).returncode:
+        return None
+    return work_dir / still
 
 
 def fetch_videos(work_dir: Path) -> list[str]:

@@ -1,25 +1,27 @@
 ---
 name: polish
-description: "Autonomously polish and refine existing artwork based on user feedback. Includes feedback analytics to identify trends and a critique loop to ensure high-precision refinements."
+description: "Autonomously polish and refine an existing artwork named by the user, or picked from their earlier comments. Includes a critique loop to ensure high-precision refinements."
 allowed-tools: Bash, Read, Write, Edit
 ---
 
 # Polish Artwork Skill
 
-Autonomously polishes an existing py5 media art sketch by analyzing feedback trends, selecting an improvement target, and implementing an enhanced version with high precision.
+Autonomously polishes an existing py5 media art sketch named in the arguments (with what to improve, if given), or chosen from the earlier comments, and implementing an enhanced version with high precision.
 
 ## Workflow
 
-1. **Perform Feedback Analytics**
+1. **Learn the Preferences**
+   - Read `.agents/TASTE.md` (what the user publishes).
    - Run the analytics script to identify trends: `uv run python .agents/skills/polish/scripts/analyze_feedback.py`
    - **Identify Patterns**: Use the script's output to identify keywords in positive and negative feedback (e.g., spatial density, motion pacing, contrast, abstraction level, tonal balance).
    - **Trend Analysis**: Check how the user's preferences apply to the selected work without forcing a uniform dark/gold palette across unrelated genres.
    - Create an internal summary of "User Preference Constraints" to guide the next polish.
 
 2. **Select Polish Target**
-   - Parse all work entries and calculate priority (see **Selection Priority**).
+   - If the arguments name a work, use it and skip the next two lines.
+   - Otherwise parse the earlier comments in `docs/archive/FEEDBACK.md` and calculate priority (see **Selection Priority**). Skip works that already have a newer `_v{n}` directory.
    - Choose the highest-priority work.
-   - Cross-reference with `sketch/WORKS.md` to ensure the core technique is understood.
+   - Cross-reference with `sketch/WORKS.md` (older works: `docs/archive/works-*.md`) to ensure the core technique is understood.
 
 3. **Generate Precise Refinement Plan**
    - Analyze the specific Comment for the selected target.
@@ -40,8 +42,6 @@ Autonomously polishes an existing py5 media art sketch by analyzing feedback tre
 
 6. **Update Documentation & Registry**
    - Update `sketch/WORKS.md` with the new version entry.
-   - Update `.agents/FEEDBACK.md` by adding the new version header (e.g., `## {work_name}_v2`) at the top.
-   - **IMPORTANT**: Do not write to the `Rating` or `Comment` fields of the new entry.
    - Update `sketch/{work_name}_v{n}/README.md` with "Changes from previous version" notes.
 
 7. **Commit**

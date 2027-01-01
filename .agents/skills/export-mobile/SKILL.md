@@ -82,7 +82,7 @@ No new sketch is created — only the existing rendered video is transcoded.
 
 - Output filenames follow the pattern `{work_name}_{orientation}.mp4` (`landscape` or `portrait`).
 - Never overwrite the original source file.
-- Do **not** modify `main.py`, `WORKS.md`, or `FEEDBACK.md`.
+- Do **not** modify `main.py` or `WORKS.md`.
 - Do **not** commit unless explicitly requested.
 - When finished, run `uv run python scripts/upload_to_drive.py {work_name}` to move the source and both outputs back to Google Drive.
 - If the source video does not exist at all (artwork never rendered), report clearly:

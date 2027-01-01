@@ -17,12 +17,12 @@ COLORS = [
 ]
 
 
-def analyze_feedback(feedback_path: Path) -> None:
-    if not feedback_path.exists():
-        print(f"Feedback file not found: {feedback_path}")
+def analyze_feedback(feedback_paths: list[Path]) -> None:
+    content = "\n".join(p.read_text(encoding="utf-8") for p in feedback_paths if p.exists())
+    if not content:
+        print(f"Feedback files not found: {feedback_paths}")
         return
 
-    content = feedback_path.read_text(encoding="utf-8")
     entries = re.split(r"\n## ", content)
 
     positive_keywords: Counter[str] = Counter()
@@ -84,4 +84,4 @@ def analyze_feedback(feedback_path: Path) -> None:
 
 
 if __name__ == "__main__":
-    analyze_feedback(Path(".agents/FEEDBACK.md"))
+    analyze_feedback([Path("docs/archive/FEEDBACK.md")])

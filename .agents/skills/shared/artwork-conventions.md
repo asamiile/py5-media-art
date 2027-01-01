@@ -42,7 +42,7 @@ Stage only intended files:
 
 - `sketch/{work_name}/`
 - `sketch/WORKS.md`
-- `.agents/FEEDBACK.md`
+- `.agents/TASTE.md`, `.agents/published.json`, `.agents/critic_log.jsonl`, `docs/archive/` (written by the scripts)
 
 Do not stage unrelated pending changes.
 
@@ -50,14 +50,6 @@ Do not stage unrelated pending changes.
 
 After commit and push, send the work's outputs to Google Drive (stills copied, videos moved) — see `.agents/skills/shared/drive-upload.md`.
 
-## FEEDBACK.md Protocol
+## Taste Signal
 
-- **Agents MUST NOT** write anything in the `Rating` or `Comment` fields of `.agents/FEEDBACK.md`.
-- These fields are reserved EXCLUSIVELY for the USER to provide feedback and critique.
-- When registering a new work, the Agent should only create the header and empty fields:
-  ```markdown
-  ## {work_name}
-
-  - **Rating**: 
-  - **Comment**: 
-  ```
+Nobody rates works by hand. What the user publishes on YouTube or Adobe Stock is the signal; `scripts/taste.py` reads it into `.agents/TASTE.md`.

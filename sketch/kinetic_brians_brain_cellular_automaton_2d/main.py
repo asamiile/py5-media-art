@@ -38,7 +38,6 @@ def setup():
     py5.size(*SIZE)
     py5.pixel_density(1)
     FRAMES_DIR.mkdir(exist_ok=True)
-    py5.color_mode(py5.HSB, 360, 100, 100, 100)
     py5.background(10, 15, 20)
     py5.no_stroke()
     
@@ -75,8 +74,6 @@ def draw():
         hue = (140 + x * 1.5 + y * 1.5 + t * 50) % 360
         py5.fill(hue, 90, 100, 100)
         py5.rect(x * CELL_SIZE, y * CELL_SIZE, CELL_SIZE, CELL_SIZE)
-
-    py5.color_mode(py5.RGB, 255)
 
     py5.save_frame(str(FRAMES_DIR / "frame-####.png"))
 

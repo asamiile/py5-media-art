@@ -10,3 +10,9 @@ dependencies = [
     "py5>=0.10.11a0",
     "scipy>=1.17.1",
 ]
+
+[dependency-groups]
+publish = [
+    "google-api-python-client>=2.204.1",
+    "google-auth-oauthlib>=1.6.0",
+]

@@ -92,7 +92,7 @@ uv run python sketch/{work_name}/main.py
 - **Still works**: Verify `sketch/{work_name}/{work_name}.png` (and any `_p2.png`, etc.) exists and is non-blank.
 - **Animation works**: Verify `sketch/{work_name}/{work_name}.mp4` and `sketch/{work_name}/{work_name}.png` exist and `frames/` is cleaned up.
 
-Then check the output for blank frames, a white start and sudden flashes, and fix any `[FAIL]` (the README line is checked again in Step 7):
+Then check the output for blank frames, a white start, sudden flashes and a picture larger than 4K, and fix any `[FAIL]` (the README line is checked again in Step 7):
 ```bash
 uv run python scripts/check_output.py {work_name}
 ```

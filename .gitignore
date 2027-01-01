@@ -23,6 +23,9 @@ sketch/*/frames/
 # Medium article drafts
 medium/
 
+# Files to upload to Adobe Stock by hand (scripts/publish.py stock)
+stock/
+
 # Environment variables
 .env
 

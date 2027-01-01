@@ -70,10 +70,10 @@ uv run python scripts/catalog.py   # writes catalog/, not committed
 /publish-youtube {work_name} [...] private  # stop before making it public
 ```
 
-**Adobe Stock**: upload by hand or with Claude Desktop, because Adobe Stock refuses scripts. Then record it:
+**Adobe Stock**: prepares the video, the still and a CSV with title, keywords and category in `stock/`. You drag them into the upload page, because Adobe Stock has no upload API.
 
-```bash
-uv run python scripts/taste.py add adobe_stock {work_name}
+```
+/publish-adobe-stock {work_name} [...]
 ```
 
 New works learn from what was published. Nothing has to be rated by hand.

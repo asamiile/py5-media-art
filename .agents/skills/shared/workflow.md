@@ -96,7 +96,7 @@ uv run python scripts/check_output.py {work_name}
   ```
 
 ### 9. Contribute to Logic Lab (only when something is missing there)
-- **Standard Depth**: follow `.agents/skills/contribute-logic-lab/SKILL.md`. If the work's core algorithm is reusable and logic-lab lacks it, add it there in a pull request for the user to review. Most works add nothing.
+- **Standard Depth**: follow `.agents/skills/contribute-logic-lab/SKILL.md`. If the work's core algorithm is reusable and logic-lab lacks it, add it there in a pull request, which logic-lab reviews and merges automatically. Most works add nothing.
 - **Lite Depth**: skip, but name the candidate in the final report.
 - If a README line changed here, commit and push it with the work. A failure in this step never undoes the work.
 - List every pull request opened there in the final report.

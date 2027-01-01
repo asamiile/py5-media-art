@@ -303,7 +303,7 @@ def _cell(name: str, item: dict) -> str:
         title = f'<a href="{REPOSITORY}/{quote(item["folder"])}">{title}</a>'
     return (f'<td valign="top" width="{THUMB + 20}">{image}<br>{title}<br>'
             f'<sub>{" · ".join(f for f in facts if f)}<br>{" · ".join(sites) or "Not published"}</sub><br>'
-            f"<sub>{about}</sub></td>")
+            f"{about}</td>")  # not in <sub>: GitHub draws the lines of <details> in it on top of each other
 
 
 def write_no_media(out: Path, items: dict[str, dict]) -> None:

@@ -1,7 +1,12 @@
 # kinetic_cellular_automata_game_of_life_2d
 
-**Date**: 2026-07-21
-**Type**: Animation (900 frames, 60fps)
+![Preview](kinetic_cellular_automata_game_of_life_2d.png)
+
+## Metadata
+- **Date**: 2026-07-21
+- **Theme**: Conway's Game of Life as a living circuit: cells bloom and fade softly, and glowing lines join the ones that touch.
+- **Technique**: Cellular automaton
+- **Animation**: 15 s at 60 fps
 
 ## Concept
 A cinematic, cybernetic reimagining of Conway's classic "Game of Life" cellular automaton. Instead of rigid pixels flashing on and off, this artwork treats the grid as a living neural network or a high-tech circuit board. Cells smoothly bloom into existence and fade away, leaving glowing trails and connecting lines to their neighbors.

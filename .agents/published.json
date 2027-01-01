@@ -301,6 +301,7 @@
    "recaman_orbital_harmonics",
    "recursive_fractal_spirograph",
    "recursive_interference",
+   "recursive_lsystem_cyber_city_3d",
    "recursive_membranes",
    "resonant_void",
    "riemann_surface_unfolding",
@@ -694,12 +695,1344 @@
   ]
  },
  "youtube_uploads": {
-  "sienna_capillary_glaze": {
-   "id": "J6yNw1yieKc",
+  "abstract_bauhaus_geometric_composition_2d": {
+   "id": "JI8DfeiyTrA",
+   "privacy": "public"
+  },
+  "abstract_cellular_automata_crystals_3d": {
+   "id": "xBjKQfYqsyY",
+   "privacy": "public"
+  },
+  "abstract_cellular_division_organics_2d": {
+   "id": "r3h43MC80jA",
+   "privacy": "public"
+  },
+  "abstract_cybernetic_circuit_board_maze_2d": {
+   "id": "XivSMizZay8",
+   "privacy": "public"
+  },
+  "abstract_cybernetic_circuit_grid_routing_2d": {
+   "id": "4RlfBQNFQ84",
+   "privacy": "public"
+  },
+  "abstract_cybernetic_circuit_sparks_2d": {
+   "id": "UrefQJucSQU",
+   "privacy": "public"
+  },
+  "abstract_fluid_iridescent_plasma_2d": {
+   "id": "9zW-CwuUajo",
+   "privacy": "public"
+  },
+  "abstract_generative_boids_flocking_3d": {
+   "id": "QtaM_YIOYrI",
+   "privacy": "public"
+  },
+  "abstract_generative_cellular_automata_1d": {
+   "id": "Ykef8qu6rjs",
+   "privacy": "public"
+  },
+  "abstract_geometric_chromatic_aberration_2d": {
+   "id": "2IE8cPHOkOA",
+   "privacy": "public"
+  },
+  "abstract_liquid_displacement_map": {
+   "id": "pUeyUjCFasE",
+   "privacy": "public"
+  },
+  "abstract_math_lissajous_interference_web_2d": {
+   "id": "XNiHWhqVAGE",
+   "privacy": "public"
+  },
+  "abstract_math_strange_attractor_clifford_2d": {
+   "id": "nW7l8NkNIpI",
+   "privacy": "public"
+  },
+  "abstract_optical_illusion_moire_2d": {
+   "id": "VVh6WI2baJ8",
+   "privacy": "public"
+  },
+  "abstract_optical_illusion_truchet_tiles_2d": {
+   "id": "CscjunHi_VE",
+   "privacy": "public"
+  },
+  "abstract_particle_spring_physics_mesh": {
+   "id": "IqXQi0zHszE",
+   "privacy": "public"
+  },
+  "abstract_plasma_fluid_dynamics_3d": {
+   "id": "awU1Wgx3b-g",
+   "privacy": "public"
+  },
+  "abstract_quantum_entanglement_web_3d": {
+   "id": "VfwnC5VGJt8",
+   "privacy": "public"
+  },
+  "abstract_quantum_wavefunction_collapse": {
+   "id": "xeBwXF7q5qk",
+   "privacy": "public"
+  },
+  "abstract_sacred_geometry_torus_knot_mandala_3d": {
+   "id": "5HP7PTVBXVY",
+   "privacy": "public"
+  },
+  "abstract_strange_attractor_morph_2d": {
+   "id": "CAnSPvREoKQ",
+   "privacy": "public"
+  },
+  "abstract_topological_mobius_strip_3d": {
+   "id": "1waqqrMomxc",
+   "privacy": "public"
+  },
+  "abstract_topological_moebius_strip": {
+   "id": "RYpQv4_P-AQ",
+   "privacy": "public"
+  },
+  "abstract_woven_fiber_tapestry_3d": {
+   "id": "DLyx82SiWSU",
+   "privacy": "public"
+  },
+  "abyssal_curl_whorls": {
+   "id": "vQ0bXvuvHHQ",
+   "privacy": "public"
+  },
+  "accretion_disk_instability": {
+   "id": "zLRrkSjp5mc",
+   "privacy": "public"
+  },
+  "acoustic_cavitation_luminescence": {
+   "id": "A516WGBxL9I",
+   "privacy": "public"
+  },
+  "adaptive_nerve_bloom": {
+   "id": "jLpyyBxpzmo",
+   "privacy": "public"
+  },
+  "aizawa_chaotic_sphere": {
+   "id": "flZeIPCSqek",
+   "privacy": "public"
+  },
+  "algorithmic_architecture": {
+   "id": "RsUN4WsY3m8",
+   "privacy": "public"
+  },
+  "algorithmic_cityscape_wireframe_3d": {
+   "id": "ptRu6Zx7LzU",
+   "privacy": "public"
+  },
+  "algorithmic_crystal_growth": {
+   "id": "tAI_CSTQp4g",
+   "privacy": "public"
+  },
+  "algorithmic_crystals": {
+   "id": "IeP_dMoyvLs",
+   "privacy": "public"
+  },
+  "algorithmic_fluid": {
+   "id": "O29KATI02HI",
+   "privacy": "public"
+  },
+  "algorithmic_origami_bloom": {
+   "id": "3Dw47UqleDM",
+   "privacy": "public"
+  },
+  "algorithmic_resonance_chambers": {
+   "id": "8C-zbRD8aLo",
+   "privacy": "public"
+  },
+  "alien_geometric_dna_helix_3d": {
+   "id": "0osdVTtBMMg",
+   "privacy": "public"
+  },
+  "ambient_bioluminescent_fractal_spores_3d": {
+   "id": "IcJfQOWC_-g",
+   "privacy": "public"
+  },
+  "ambient_subatomic_particle_collisions_3d": {
+   "id": "Rsh8TmczwrM",
+   "privacy": "public"
+  },
+  "anderson_localization_mesh": {
+   "id": "4JWrE9k6TGE",
+   "privacy": "public"
+  },
+  "asymptotic_giant_branch_pulsation": {
+   "id": "ArwvOk-dn-w",
+   "privacy": "public"
+  },
+  "axion_domain_walls": {
+   "id": "ihDzXPjk6sA",
+   "privacy": "public"
+  },
+  "axion_field_flux": {
+   "id": "7PIVA58lkis",
+   "privacy": "public"
+  },
+  "axion_string_conversion": {
+   "id": "e-ODjsPrv3Q",
+   "privacy": "public"
+  },
+  "belousov_zhabotinsky_spiral_waves_2d": {
+   "id": "OeS4hS5cwwk",
+   "privacy": "public"
+  },
+  "bifurcation_attractor_swarm": {
+   "id": "gwpmKCAml7I",
+   "privacy": "public"
+  },
+  "bioluminescent_mycelial_network": {
+   "id": "pO-_axdGGOQ",
+   "privacy": "public"
+  },
+  "bioluminescent_tension_web_3d": {
+   "id": "ua_fmpyp6_4",
+   "privacy": "public"
+  },
+  "bioluminescent_volumetric_beams": {
+   "id": "R9B33N-BUsY",
+   "privacy": "public"
+  },
+  "bitplane_moire_polyptych": {
+   "id": "j2AiEhUvMqo",
+   "privacy": "public"
+  },
+  "boid_murmuration_fluid": {
+   "id": "HjQlXPlGyI8",
+   "privacy": "public"
+  },
+  "boids_flocking_swirl": {
+   "id": "MlssQbzBhkk",
+   "privacy": "public"
+  },
+  "bose_einstein_condensate_vortices": {
+   "id": "8SLGTva9BCo",
+   "privacy": "public"
+  },
+  "casimir_vacuum_pressure": {
+   "id": "OGTGSVVOWw8",
+   "privacy": "public"
+  },
+  "celestial_de_jong_veil_2d": {
+   "id": "RU2C3X6GK7k",
+   "privacy": "public"
+  },
+  "celestial_n_body_orbital_resonance_3d": {
+   "id": "eIqlhjSErMg",
+   "privacy": "public"
+  },
+  "chaotic_data_galaxy_curl_field_3d": {
+   "id": "ftDNOjLUTYQ",
+   "privacy": "public"
+  },
+  "cherenkov_radiation_cone": {
+   "id": "1YbOndPtmN8",
+   "privacy": "public"
+  },
+  "chladni_plate_resonance": {
+   "id": "aXyOa6aC6No",
+   "privacy": "public"
+  },
+  "cholesteric_blue_phase_resonance": {
+   "id": "XjUympNFMIA",
+   "privacy": "public"
+  },
+  "chromatic_aberration_glass_prisms_3d": {
+   "id": "lJTc_Hdbu-4",
+   "privacy": "public"
+  },
+  "chromatic_drift": {
+   "id": "rjPxnWm5QfU",
+   "privacy": "public"
+  },
+  "chromatic_glass_monoliths_3d": {
+   "id": "EAU-ctMHRDQ",
+   "privacy": "public"
+  },
+  "chromatic_glitch_cube_field": {
+   "id": "BttcbPEwF9I",
+   "privacy": "public"
+  },
+  "chromatic_planck_fluctuations": {
+   "id": "X3_SQPj8su0",
+   "privacy": "public"
+  },
+  "chromatic_vector_field_glitch": {
+   "id": "cxfEFUxulgY",
+   "privacy": "public"
+  },
+  "cinnabar_ink_fronts": {
+   "id": "-MZJHYufio4",
+   "privacy": "public"
+  },
+  "clifford_vortex_filaments": {
+   "id": "4aRBEgrFvKk",
+   "privacy": "public"
+  },
+  "cosmic_inflation_pulse": {
+   "id": "i4sVzoQ8oXY",
+   "privacy": "public"
+  },
+  "cosmic_ray_cascade_resonance": {
+   "id": "ncUJSI5d4f4",
+   "privacy": "public"
+  },
+  "cosmic_string_network": {
+   "id": "ZpyUZgFcsiM",
+   "privacy": "public"
+  },
+  "crystalline_data_lattice_3d": {
+   "id": "a4_zmuxGXRY",
+   "privacy": "public"
+  },
+  "cyber_fluid_laminar_flow_3d": {
+   "id": "P4lwxISOD4A",
+   "privacy": "public"
+  },
+  "cyber_optical_illusion_mandala_2d": {
+   "id": "t58VYZLiCMw",
+   "privacy": "public"
+  },
+  "cyber_rain_caustics": {
+   "id": "af96gvWXNqw",
+   "privacy": "public"
+  },
+  "cybernetic_ascii_matrix_hologram_3d": {
+   "id": "uB3ePJns5Tw",
+   "privacy": "public"
+  },
+  "cybernetic_curl_noise_particle_flow_2d": {
+   "id": "nyEYpnjTHwE",
+   "privacy": "public"
+  },
+  "cybernetic_data_fabric_flow_3d": {
+   "id": "Lt1-NZiL8FQ",
+   "privacy": "public"
+  },
+  "cybernetic_flora_corruption": {
+   "id": "4Dumy83IMV4",
+   "privacy": "public"
+  },
+  "cybernetic_fluid_simulation_grid_2d": {
+   "id": "s1WwW_QZ6Ag",
+   "privacy": "public"
+  },
+  "cybernetic_grid_displacement_3d": {
+   "id": "j4PHMraUffM",
+   "privacy": "public"
+  },
+  "cybernetic_hologram_circuit_city": {
+   "id": "ejokCzV79oU",
+   "privacy": "public"
+  },
+  "cybernetic_holographic_flower_3d": {
+   "id": "ZJapyEhstOY",
+   "privacy": "public"
+  },
+  "cybernetic_hurricane_shard_vortex_3d": {
+   "id": "i4RpLFMEIcU",
+   "privacy": "public"
+  },
+  "cybernetic_wireframe_topography": {
+   "id": "K8BT4J2b5iE",
+   "privacy": "public"
+  },
+  "cymatic_nebula": {
+   "id": "KywI3tW-6uw",
+   "privacy": "public"
+  },
+  "dark_matter_halo": {
+   "id": "0Qq4luy6s4c",
+   "privacy": "public"
+  },
+  "dielectric_breakdown_resonance": {
+   "id": "v4WfVX65OEo",
+   "privacy": "public"
+  },
+  "differential_expansion": {
+   "id": "bMdfL9v1Zvg",
+   "privacy": "public"
+  },
+  "differential_growth_coral": {
+   "id": "Uw_3TTjFyxw",
+   "privacy": "public"
+  },
+  "digital_accretion_singularity": {
+   "id": "5o9_TBRiWR4",
+   "privacy": "public"
+  },
+  "digital_wireframe_sand_dunes_3d": {
+   "id": "LlBO871l_SA",
+   "privacy": "public"
+  },
+  "dirac_fluid_turbulence": {
+   "id": "k86AWFxuPCI",
+   "privacy": "public"
+  },
+  "dla_metropolis": {
+   "id": "IpnyhgKIKP8",
+   "privacy": "public"
+  },
+  "dynamic_truchet_maze_cpu": {
+   "id": "PBqllcCgpv4",
    "privacy": "public"
   },
   "eikonal_linen_shocks": {
    "id": "ONfqw893ywE",
+   "privacy": "public"
+  },
+  "elastic_residue": {
+   "id": "nihc9l-jaQU",
+   "privacy": "public"
+  },
+  "electrodeposition_dendrite_growth": {
+   "id": "Do5_OzL3dQk",
+   "privacy": "public"
+  },
+  "enneper_mineral_petals": {
+   "id": "omgEjmCqNzo",
+   "privacy": "public"
+  },
+  "entropic_dyson_swarm": {
+   "id": "soJ8JbEThKc",
+   "privacy": "public"
+  },
+  "entropic_monolith": {
+   "id": "zfJrkesZwZY",
+   "privacy": "public"
+  },
+  "escarpment_halftone_strata": {
+   "id": "IIdc-EFPaaE",
+   "privacy": "public"
+  },
+  "ethereal_volumetric_fog_light_beams_3d": {
+   "id": "TxJuF4MAuh4",
+   "privacy": "public"
+  },
+  "eutectic_alloy_solidification": {
+   "id": "od3Lg1R8rQM",
+   "privacy": "public"
+  },
+  "fluid_chromatic_ribbon_vortex_3d": {
+   "id": "gWZNNp0M1T0",
+   "privacy": "public"
+  },
+  "fluid_dynamics_ink_marbling_2d": {
+   "id": "aHNi0P0luo8",
+   "privacy": "public"
+  },
+  "fluid_nebula_particle_attractor_3d": {
+   "id": "iUF5pXGZGqo",
+   "privacy": "public"
+  },
+  "fluid_vector_field_topology_3d": {
+   "id": "efzgrEy8oPs",
+   "privacy": "public"
+  },
+  "fourier_epicycles": {
+   "id": "32_aK5X4ios",
+   "privacy": "public"
+  },
+  "fput_recurrence_lattice": {
+   "id": "y9kW96i391Q",
+   "privacy": "public"
+  },
+  "fractal_brownian_motion_terrain": {
+   "id": "Cz06wJMF0yM",
+   "privacy": "public"
+  },
+  "fractal_brownian_terrain": {
+   "id": "AaLR6uk8Qfw",
+   "privacy": "public"
+  },
+  "fractal_currents": {
+   "id": "GZMyFHsCdY8",
+   "privacy": "public"
+  },
+  "galactic_collision": {
+   "id": "W6s-6D7_wEY",
+   "privacy": "public"
+  },
+  "generative_aizawa_strange_attractor_3d": {
+   "id": "v2MHpDlsoEs",
+   "privacy": "public"
+  },
+  "generative_algorithmic_crystalline_growth_3d": {
+   "id": "Z5tPQqN7Has",
+   "privacy": "public"
+  },
+  "generative_algorithmic_geometric_interference_2d": {
+   "id": "HlE0d66Fn2s",
+   "privacy": "public"
+  },
+  "generative_algorithmic_origami_tessellation_2d": {
+   "id": "Yj0VhQ1guT0",
+   "privacy": "public"
+  },
+  "generative_apoptosis_fragmentation_2d": {
+   "id": "VP5a38M0PmA",
+   "privacy": "public"
+  },
+  "generative_botanical_l-system_bonsai_2d": {
+   "id": "HHE_9Ck3Qfo",
+   "privacy": "public"
+  },
+  "generative_chaotic_strange_attractor_dust_2d": {
+   "id": "4_83Mm9s2P0",
+   "privacy": "public"
+  },
+  "generative_chladni_plate_resonance_2d": {
+   "id": "FIwPfdpA6JA",
+   "privacy": "public"
+  },
+  "generative_crystallization_reaction_diffusion_3d": {
+   "id": "TFu2FqGr2rA",
+   "privacy": "public"
+  },
+  "generative_crystallography_fracture_3d": {
+   "id": "7rdiutXC79k",
+   "privacy": "public"
+  },
+  "generative_cymatic_frequency_mandala_2d": {
+   "id": "kI6kH7GrwfA",
+   "privacy": "public"
+  },
+  "generative_cytoskeleton_assembly_2d": {
+   "id": "bMpQ7wf-LV0",
+   "privacy": "public"
+  },
+  "generative_fbm_domain_warping_2d": {
+   "id": "RJNRQonuiVI",
+   "privacy": "public"
+  },
+  "generative_fluid_chromatic_vortices_3d": {
+   "id": "vik48Zie9sQ",
+   "privacy": "public"
+  },
+  "generative_geometric_kaleidoscope_2d": {
+   "id": "LZ8UoGvpRDY",
+   "privacy": "public"
+  },
+  "generative_isometric_cyber_circuit_board_2d": {
+   "id": "eYIPLEQjGaE",
+   "privacy": "public"
+  },
+  "generative_kinetic_harmonograph_pendulum_2d": {
+   "id": "rXK6EvqMPyY",
+   "privacy": "public"
+  },
+  "generative_liquid_crystal_interference_2d": {
+   "id": "iWk9mDnY724",
+   "privacy": "public"
+  },
+  "generative_liquid_metaballs_threshold": {
+   "id": "WzBMkulxWz0",
+   "privacy": "public"
+  },
+  "generative_liquid_neon_glitch_topography_2d": {
+   "id": "ZFbhf3sC1_U",
+   "privacy": "public"
+  },
+  "generative_luminous_noise_ribbons_2d": {
+   "id": "_dQ-ZWBxhI8",
+   "privacy": "public"
+  },
+  "generative_magnetic_field_lines_2d": {
+   "id": "bkQtoDxe8U0",
+   "privacy": "public"
+  },
+  "generative_neural_network_graph": {
+   "id": "Idw8ItoO8Ig",
+   "privacy": "public"
+  },
+  "generative_optical_flow_particles_2d": {
+   "id": "r9TuG26WneQ",
+   "privacy": "public"
+  },
+  "generative_phyllotaxis_sunflower_spiral_2d": {
+   "id": "jPWV2dj7Q8o",
+   "privacy": "public"
+  },
+  "generative_quantum_foam_bubbles_2d": {
+   "id": "kqnO5wAC-8k",
+   "privacy": "public"
+  },
+  "generative_terrain_topography": {
+   "id": "540jAeTjqTA",
+   "privacy": "public"
+  },
+  "generative_topological_mesh_distortion_3d": {
+   "id": "OptQKb8xp7Q",
+   "privacy": "public"
+  },
+  "generative_unknown_pleasures_landscape_2d": {
+   "id": "eJP8N83APxc",
+   "privacy": "public"
+  },
+  "generative_vector_field_flow_2d": {
+   "id": "PVSziXD5Efk",
+   "privacy": "public"
+  },
+  "generative_vector_field_flow_particles_2d": {
+   "id": "SCjMza9BzMI",
+   "privacy": "public"
+  },
+  "generative_vector_field_ribbons_3d": {
+   "id": "-yO9WhIYbd4",
+   "privacy": "public"
+  },
+  "geometric_fractal_hilbert_curve_3d": {
+   "id": "_oWHNhTONc4",
+   "privacy": "public"
+  },
+  "geometric_fractal_polyhedron_subdivision": {
+   "id": "ogetg01tfy4",
+   "privacy": "public"
+  },
+  "geometric_interference_bloom_3d": {
+   "id": "NT0o-n9Cx28",
+   "privacy": "public"
+  },
+  "geometric_origami_tessellation": {
+   "id": "VAQZiTNJnto",
+   "privacy": "public"
+  },
+  "geometric_sacred_flower_of_life": {
+   "id": "Xe8RQ6uVHj8",
+   "privacy": "public"
+  },
+  "gravitational_caustic_refraction": {
+   "id": "Q_zYusradg4",
+   "privacy": "public"
+  },
+  "gravitational_wave_chirp": {
+   "id": "o_ytZzFcC20",
+   "privacy": "public"
+  },
+  "harmonograph_slate_caustics": {
+   "id": "LzvAi1g6xQY",
+   "privacy": "public"
+  },
+  "heterodyne_amber_chorus": {
+   "id": "T7THPfrfw9E",
+   "privacy": "public"
+  },
+  "holographic_data_stream_tunnel_3d": {
+   "id": "A82doF87LDo",
+   "privacy": "public"
+  },
+  "holographic_quantum_interference_cube_3d": {
+   "id": "LTM6RglI6LM",
+   "privacy": "public"
+  },
+  "hopf_fibration_projection": {
+   "id": "Dck-AEhfhCw",
+   "privacy": "public"
+  },
+  "hopf_saffron_bundle": {
+   "id": "tdFnA5fkebA",
+   "privacy": "public"
+  },
+  "hyperbolic_risograph_geodesics": {
+   "id": "7dR3oKXh6sw",
+   "privacy": "public"
+  },
+  "hyperbolic_tessellation_portal_3d": {
+   "id": "QRrf3NjDL6c",
+   "privacy": "public"
+  },
+  "hypostyle_voussoir_colonnade": {
+   "id": "_-Cp1oj6sBI",
+   "privacy": "public"
+  },
+  "infinite_polygon_hyperspace_tunnel": {
+   "id": "gRh2-DwwBmQ",
+   "privacy": "public"
+  },
+  "isometric_neon_rain_ripples_3d": {
+   "id": "Fn-3oP5IYe0",
+   "privacy": "public"
+  },
+  "kaleidoscopic_geometry_mandala": {
+   "id": "x4ve1RvnHzI",
+   "privacy": "public"
+  },
+  "kam_resonance_tori": {
+   "id": "YA63hEWmUY8",
+   "privacy": "public"
+  },
+  "karman_washi_vortices": {
+   "id": "S9Q7ahTBSpw",
+   "privacy": "public"
+  },
+  "kasuri_shuttle_wavefronts": {
+   "id": "z2en092V4Tw",
+   "privacy": "public"
+  },
+  "kinetic_aharonov_bohm_quantum_2d": {
+   "id": "efZb0nG6E4g",
+   "privacy": "public"
+  },
+  "kinetic_aizawa_attractor_2d": {
+   "id": "F0NgZR3UHzY",
+   "privacy": "public"
+  },
+  "kinetic_analog_oscilloscope_interference_2d": {
+   "id": "h_JvDZtGzoQ",
+   "privacy": "public"
+  },
+  "kinetic_anisotropic_perona_malik_diffusion_2d": {
+   "id": "TgATE-Z9VnY",
+   "privacy": "public"
+  },
+  "kinetic_baroclinic_rossby_wave_jet_stream_2d": {
+   "id": "LuPpDJgm3_k",
+   "privacy": "public"
+  },
+  "kinetic_bedhead_attractor_2d": {
+   "id": "2WiKv8ajHgk",
+   "privacy": "public"
+  },
+  "kinetic_belousov_zhabotinsky_spiral_waves_2d": {
+   "id": "Y8zdAJ74O_0",
+   "privacy": "public"
+  },
+  "kinetic_benjamin_feir_rogue_waves_2d": {
+   "id": "xLVKQ0VJ7lE",
+   "privacy": "public"
+  },
+  "kinetic_bioluminescent_moss_colony_2d": {
+   "id": "sM0FI4tYKlQ",
+   "privacy": "public"
+  },
+  "kinetic_brusselator_reaction_diffusion_2d": {
+   "id": "Exr_nPNxfgc",
+   "privacy": "public"
+  },
+  "kinetic_chaotic_n_body_ribbons_2d": {
+   "id": "GPkeUyHQiHY",
+   "privacy": "public"
+  },
+  "kinetic_cherenkov_radiation_shock_front_2d": {
+   "id": "dVKOc_ivwzo",
+   "privacy": "public"
+  },
+  "kinetic_chiral_lattice_folding_3d": {
+   "id": "nKtb1UnG4y4",
+   "privacy": "public"
+  },
+  "kinetic_chladni_resonance_patterns_2d": {
+   "id": "S4jRtJ14UFs",
+   "privacy": "public"
+  },
+  "kinetic_cube_matrix_wave": {
+   "id": "qwe2N0c0GOs",
+   "privacy": "public"
+  },
+  "kinetic_double_diffusion_convection_2d": {
+   "id": "2ZoByc2hqHU",
+   "privacy": "public"
+  },
+  "kinetic_dynamical_casimir_vacuum_radiation_2d": {
+   "id": "36ygZJV5gDQ",
+   "privacy": "public"
+  },
+  "kinetic_faraday_quasicrystal_resonances_2d": {
+   "id": "C3GNXsLnkoY",
+   "privacy": "public"
+  },
+  "kinetic_ferrofluid_magnetic_sculpture_3d": {
+   "id": "b_RUHzNTgiI",
+   "privacy": "public"
+  },
+  "kinetic_ferrofluid_magnetic_spikes_2d": {
+   "id": "ox_R0Tmhgbc",
+   "privacy": "public"
+  },
+  "kinetic_flocking_neural_gates_2d": {
+   "id": "e4_4czrRZDQ",
+   "privacy": "public"
+  },
+  "kinetic_flow_field_perlin_noise_2d": {
+   "id": "3Zl0yJ4Yeuk",
+   "privacy": "public"
+  },
+  "kinetic_fluid_dynamics_particles_2d": {
+   "id": "2SCs7AcStKs",
+   "privacy": "public"
+  },
+  "kinetic_fluid_turbulence_ribbons_2d": {
+   "id": "-8jRypG0dm8",
+   "privacy": "public"
+  },
+  "kinetic_fluid_typography_matrix_2d": {
+   "id": "cDwRXBHWpIA",
+   "privacy": "public"
+  },
+  "kinetic_galaxy_collision_toomre_3d": {
+   "id": "V9fHV5EBXwU",
+   "privacy": "public"
+  },
+  "kinetic_glitch_cybernetic_mandala_2d": {
+   "id": "k6gD1EXJaL0",
+   "privacy": "public"
+  },
+  "kinetic_gravitational_lensing_accretion_disk_2d": {
+   "id": "SlASCUUwx4Y",
+   "privacy": "public"
+  },
+  "kinetic_harmonic_pendulum_web_2d": {
+   "id": "IHnCC4pdPkw",
+   "privacy": "public"
+  },
+  "kinetic_harmonograph_pendulum_spirograph_3d": {
+   "id": "JGuft2z0RvA",
+   "privacy": "public"
+  },
+  "kinetic_hopf_fibration_4d": {
+   "id": "CgIWnRDmtvs",
+   "privacy": "public"
+  },
+  "kinetic_ising_model_phase_transition_2d": {
+   "id": "Qj8-UGveiUM",
+   "privacy": "public"
+  },
+  "kinetic_kaleidoscope_mirror_room_3d": {
+   "id": "cxvulKVSFNU",
+   "privacy": "public"
+  },
+  "kinetic_kohonen_som_surface_2d": {
+   "id": "WTbJTKhbNB8",
+   "privacy": "public"
+  },
+  "kinetic_kpz_interface_roughening_2d": {
+   "id": "W3C2_30HFxc",
+   "privacy": "public"
+  },
+  "kinetic_kuramoto_chimera_states_2d": {
+   "id": "iWJ4d-x5dCE",
+   "privacy": "public"
+  },
+  "kinetic_kuramoto_coupled_oscillators_2d": {
+   "id": "h7-8hxHWZpM",
+   "privacy": "public"
+  },
+  "kinetic_lissajous_knot_orbitals_3d": {
+   "id": "8MGbGOzNY4o",
+   "privacy": "public"
+  },
+  "kinetic_logistic_cobweb_chaos_3d": {
+   "id": "BsgVc6s8qLA",
+   "privacy": "public"
+  },
+  "kinetic_magnetic_ferrofluid_spikes_2d": {
+   "id": "gb60RuTPu3Q",
+   "privacy": "public"
+  },
+  "kinetic_magnetic_field_iron_filings_2d": {
+   "id": "Pd9m8v9K1PI",
+   "privacy": "public"
+  },
+  "kinetic_math_topological_contour_flow_2d": {
+   "id": "-YSrRkg4PAA",
+   "privacy": "public"
+  },
+  "kinetic_may_leonard_predatory_spirals_2d": {
+   "id": "44_bGNWJeGs",
+   "privacy": "public"
+  },
+  "kinetic_metaball_lava_lamp_2d": {
+   "id": "yfvb8rXr2hE",
+   "privacy": "public"
+  },
+  "kinetic_metaball_plasma_2d": {
+   "id": "R3BoqcKfIUM",
+   "privacy": "public"
+  },
+  "kinetic_metaball_plasma_merger_2d": {
+   "id": "B-S56UoENU4",
+   "privacy": "public"
+  },
+  "kinetic_mhd_alfven_wave_coronal_loop_2d": {
+   "id": "0GRcN_8Y0hQ",
+   "privacy": "public"
+  },
+  "kinetic_moire_flat_band_superlattice_2d": {
+   "id": "L8oM5SqKXJQ",
+   "privacy": "public"
+  },
+  "kinetic_moire_interference_illusion_2d": {
+   "id": "fC54e_FmQxk",
+   "privacy": "public"
+  },
+  "kinetic_physics_gravitational_lensing_accretion_disk_3d": {
+   "id": "UOgxxW_CBuI",
+   "privacy": "public"
+  },
+  "kinetic_point_cloud_morph_3d": {
+   "id": "2LHHizVMfi8",
+   "privacy": "public"
+  },
+  "kinetic_polycrystalline_grain_growth_2d": {
+   "id": "JoAfd6jp-r0",
+   "privacy": "public"
+  },
+  "kinetic_poynting_robertson_dust_spiral_2d": {
+   "id": "HE2MWpEu-T8",
+   "privacy": "public"
+  },
+  "kinetic_quantum_wave_packet_scattering_2d": {
+   "id": "Xj6-fOE1a0U",
+   "privacy": "public"
+  },
+  "kinetic_retro_crt_typography_glitch_2d": {
+   "id": "M_0dV8VioCo",
+   "privacy": "public"
+  },
+  "kinetic_skyrmion_llg_dynamics_2d": {
+   "id": "GR0RnT8y-Pw",
+   "privacy": "public"
+  },
+  "kinetic_solar_flare_plasma_arcs_3d": {
+   "id": "NB31uCSzRJs",
+   "privacy": "public"
+  },
+  "kinetic_sonoluminescence_cavitation": {
+   "id": "SA7Qmo0qEao",
+   "privacy": "public"
+  },
+  "kinetic_spherical_curl_fluid_3d": {
+   "id": "ayj0HmtO28s",
+   "privacy": "public"
+  },
+  "kinetic_spirograph_nebula_3d": {
+   "id": "wNXjMaJjBqo",
+   "privacy": "public"
+  },
+  "kinetic_stable_fluids_turbulence_2d": {
+   "id": "ARiY8lt3cEk",
+   "privacy": "public"
+  },
+  "kinetic_swarm_vortex_milling_2d": {
+   "id": "P6nz0b7XhdM",
+   "privacy": "public"
+  },
+  "kinetic_topographic_fingerprint_2d": {
+   "id": "ZnE33aaTnTo",
+   "privacy": "public"
+  },
+  "kinetic_topographic_gray_scott_3d": {
+   "id": "_n8IITRJzPI",
+   "privacy": "public"
+  },
+  "kinetic_typography_glitch_matrix_2d": {
+   "id": "YyRxh3YKlB4",
+   "privacy": "public"
+  },
+  "kinetic_vector_field_bokeh_flow_2d": {
+   "id": "cD22Nc9O0x4",
+   "privacy": "public"
+  },
+  "kinetic_vicsek_flocking_transition_2d": {
+   "id": "b19Ukz5qWY0",
+   "privacy": "public"
+  },
+  "kinetic_viscoelastic_splat_2d": {
+   "id": "_o2VlJwp0ws",
+   "privacy": "public"
+  },
+  "kinetic_volumetric_curl_noise_flow_3d": {
+   "id": "VXMgzby11os",
+   "privacy": "public"
+  },
+  "kinetic_wave_interference_caustics_2d": {
+   "id": "EZH5kyK-jPw",
+   "privacy": "public"
+  },
+  "kinetic_woven_lissajous_fabric_2d": {
+   "id": "KFtC6p8nN20",
+   "privacy": "public"
+  },
+  "kuramoto_phase_synchronization": {
+   "id": "rtlDmg2Ar0A",
+   "privacy": "public"
+  },
+  "lichen_travertine_terraces": {
+   "id": "CAZeEMePeN0",
+   "privacy": "public"
+  },
+  "liquid_chrome_geometric_fracture_3d": {
+   "id": "2QvZvckBnVs",
+   "privacy": "public"
+  },
+  "liquid_marble_domain_warp": {
+   "id": "kz9-HTNw3mo",
+   "privacy": "public"
+  },
+  "lissajous_knot_orbital_decay": {
+   "id": "zmBcXuh3FRI",
+   "privacy": "public"
+  },
+  "lissajous_knot_tracer": {
+   "id": "mghm9nrfvyM",
+   "privacy": "public"
+  },
+  "lorenz_attractor_particle_flow": {
+   "id": "hbWWPDNa9U4",
+   "privacy": "public"
+  },
+  "luminescent_silk_interference_3d": {
+   "id": "NpGfirtvll8",
+   "privacy": "public"
+  },
+  "magnetic_ferrofluid_spikes_3d": {
+   "id": "iexNi-5C948",
+   "privacy": "public"
+  },
+  "magnetic_reconnection_flare": {
+   "id": "f5Vhu9GLEBg",
+   "privacy": "public"
+  },
+  "magnetohydrodynamic_z_pinch_instability": {
+   "id": "GsjM9Oc1-OQ",
+   "privacy": "public"
+  },
+  "magnetotactic_compass_swarm": {
+   "id": "pfQPml_AjYA",
+   "privacy": "public"
+  },
+  "metabolic_landscape": {
+   "id": "PiE04u2WfEY",
+   "privacy": "public"
+  },
+  "mobius_geodesic_flow": {
+   "id": "iJ8BylUT27s",
+   "privacy": "public"
+  },
+  "moire_interference_waves": {
+   "id": "YGAAOHzyW3w",
+   "privacy": "public"
+  },
+  "monsoon_resonance": {
+   "id": "TpAzwVQlXAI",
+   "privacy": "public"
+  },
+  "nematic_liquid_crystal_disclinations": {
+   "id": "zOv5OqIrGvE",
+   "privacy": "public"
+  },
+  "neon_cellular_datamosh": {
+   "id": "VCY9kgkPBxE",
+   "privacy": "public"
+  },
+  "neon_harmonograph_orbital_paths_3d": {
+   "id": "J2c9fJOx7ic",
+   "privacy": "public"
+  },
+  "neon_rain_forcefield_3d": {
+   "id": "ja8fWXxEJGg",
+   "privacy": "public"
+  },
+  "neon_superhighway_data_trails_3d": {
+   "id": "zNXHDuK9N08",
+   "privacy": "public"
+  },
+  "neon_wireframe_torus_knot": {
+   "id": "GQ8EqHbT1JI",
+   "privacy": "public"
+  },
+  "neural_plexus_synaptic_web_3d": {
+   "id": "qi2rFefDMxI",
+   "privacy": "public"
+  },
+  "noise_field_flow": {
+   "id": "S5XlGwO3_7c",
+   "privacy": "public"
+  },
+  "ochre_littoral_strata": {
+   "id": "VqOMSw_J0dM",
+   "privacy": "public"
+  },
+  "optical_illusion_moire_patterns": {
+   "id": "JViege_7g_o",
+   "privacy": "public"
+  },
+  "orbital_data_mesh": {
+   "id": "OmPlRC5UcCU",
+   "privacy": "public"
+  },
+  "perlin_flow_ribbons_2d": {
+   "id": "1rnjeDbjbyo",
+   "privacy": "public"
+  },
+  "phononic_crystal_lens": {
+   "id": "5AlMee31pjY",
+   "privacy": "public"
+  },
+  "polymer_chain_langevin_dynamics": {
+   "id": "YHObuZNu7wE",
+   "privacy": "public"
+  },
+  "primordial_polarization_swirl": {
+   "id": "Yu0Ei_7VKnY",
+   "privacy": "public"
+  },
+  "prismatic_recursive_glass": {
+   "id": "JqUibAGP6yg",
+   "privacy": "public"
+  },
+  "prismatic_resonator": {
+   "id": "JxVYH4Od6jc",
+   "privacy": "public"
+  },
+  "prismatic_spectral_glass_shatter_3d": {
+   "id": "6cWtd1m3658",
+   "privacy": "public"
+  },
+  "prussian_legendre_strata": {
+   "id": "rEt_WqjRtSE",
+   "privacy": "public"
+  },
+  "pulsar_magnetosphere_flux": {
+   "id": "aDxo7EgHWB4",
+   "privacy": "public"
+  },
+  "pulsating_crystal_lattice_heart_3d": {
+   "id": "zOPr7zt0ITo",
+   "privacy": "public"
+  },
+  "quantum_chaos_billiard": {
+   "id": "ayMnhFHRyQM",
+   "privacy": "public"
+  },
+  "quantum_chromatics": {
+   "id": "LTp3RQQ1m3A",
+   "privacy": "public"
+  },
+  "quantum_chromodynamics_lattice_3d": {
+   "id": "7yT05M5B5qc",
+   "privacy": "public"
+  },
+  "quantum_entangled_particle_strings_3d": {
+   "id": "0bVqNCaQPCo",
+   "privacy": "public"
+  },
+  "quantum_entanglement": {
+   "id": "ivhHNiuQtbw",
+   "privacy": "public"
+  },
+  "quantum_foam_architecture": {
+   "id": "xLqBOzs5WSA",
+   "privacy": "public"
+  },
+  "quantum_interference_glitch": {
+   "id": "6S2hUb0RGRM",
+   "privacy": "public"
+  },
+  "quantum_interference_wave_field_3d": {
+   "id": "0fPeedWPJv4",
+   "privacy": "public"
+  },
+  "quantum_interference_wave_particle_3d": {
+   "id": "pPJiZwxs7Kk",
+   "privacy": "public"
+  },
+  "quantum_interference_waves": {
+   "id": "GG19tTJOf3w",
+   "privacy": "public"
+  },
+  "quantum_orbital_electron_cloud": {
+   "id": "j0hoVNrGkx0",
+   "privacy": "public"
+  },
+  "quantum_singularity_shard_vortex_3d": {
+   "id": "df42VSX_-uI",
+   "privacy": "public"
+  },
+  "quantum_spin_foam_3d": {
+   "id": "NLrGNKjjz3s",
+   "privacy": "public"
+  },
+  "quantum_spin_liquid_entanglement": {
+   "id": "ZTrGtLhUWfQ",
+   "privacy": "public"
+  },
+  "quantum_tunneling_resonance": {
+   "id": "-9WfXBi06As",
+   "privacy": "public"
+  },
+  "quantum_zeno_decoherence": {
+   "id": "a_Sy0NZbBqM",
+   "privacy": "public"
+  },
+  "radiolarian_pulse": {
+   "id": "8zrEjZjcAIQ",
+   "privacy": "public"
+  },
+  "recaman_orbital_harmonics": {
+   "id": "sTohXnN6vjA",
+   "privacy": "public"
+  },
+  "recursive_fractal_spirograph": {
+   "id": "q5vsUZd-_hw",
+   "privacy": "public"
+  },
+  "recursive_interference": {
+   "id": "-l5mvL7nJQg",
+   "privacy": "public"
+  },
+  "recursive_lsystem_cyber_city_3d": {
+   "id": "4HCgLNsnM7I",
+   "privacy": "public"
+  },
+  "recursive_membranes": {
+   "id": "rzy4RG1eeeU",
+   "privacy": "public"
+  },
+  "resonant_void": {
+   "id": "47IS0Ek7zfg",
+   "privacy": "public"
+  },
+  "riemann_surface_unfolding": {
+   "id": "iwuvUDDG2NI",
+   "privacy": "public"
+  },
+  "rydberg_blockade_array": {
+   "id": "-nC5i_Ewbhs",
+   "privacy": "public"
+  },
+  "sacred_geometry_crystal_growth_3d": {
+   "id": "v4hXdaUiCc0",
+   "privacy": "public"
+  },
+  "sacred_geometry_torus_knot_wireframe_3d": {
+   "id": "WbMTVqXsYlg",
+   "privacy": "public"
+  },
+  "sacred_harmonograph_mandala_3d": {
+   "id": "Dpg5YmmNvdk",
+   "privacy": "public"
+  },
+  "scanline_overprint_matrix": {
+   "id": "GC8sJtLBMnE",
+   "privacy": "public"
+  },
+  "sienna_capillary_glaze": {
+   "id": "J6yNw1yieKc",
+   "privacy": "public"
+  },
+  "silken_clifford_attractor": {
+   "id": "wMQXh3kngvk",
+   "privacy": "public"
+  },
+  "singularity_braiding": {
+   "id": "YCYytsI7SBM",
+   "privacy": "public"
+  },
+  "solar_flare_loops": {
+   "id": "HCPowtxF1Ck",
+   "privacy": "public"
+  },
+  "spectral_coral": {
+   "id": "6rW3r6V0DUk",
+   "privacy": "public"
+  },
+  "spectral_prism": {
+   "id": "rPAgPvxb0Zw",
+   "privacy": "public"
+  },
+  "spectral_synchrony": {
+   "id": "DZAvoPBCdio",
+   "privacy": "public"
+  },
+  "spin_ice_monopoles": {
+   "id": "2COCizZK0EU",
+   "privacy": "public"
+  },
+  "stellar_equilibrium": {
+   "id": "t3TdDXKoNPo",
+   "privacy": "public"
+  },
+  "stellar_megastructure": {
+   "id": "X2btRnwPubI",
+   "privacy": "public"
+  },
+  "stellar_nursery_dust": {
+   "id": "8M5JM2Trabc",
+   "privacy": "public"
+  },
+  "stochastic_flow_field_ribbons_3d": {
+   "id": "COp1QAj8wmQ",
+   "privacy": "public"
+  },
+  "stochastic_lissajous_web_3d": {
+   "id": "vyMtJFJjplk",
+   "privacy": "public"
+  },
+  "strange_attractor_manifold": {
+   "id": "5bgbNG894jU",
+   "privacy": "public"
+  },
+  "string_theory_manifold": {
+   "id": "YSITRRiRkkM",
+   "privacy": "public"
+  },
+  "sumi_kuroshio_plumes": {
+   "id": "15br9NjG6Nc",
+   "privacy": "public"
+  },
+  "superfluid_helicity_resonance": {
+   "id": "3ZMBKyU2seM",
+   "privacy": "public"
+  },
+  "superfluid_vortex_lattice_2d": {
+   "id": "wYRnG9hFvOI",
+   "privacy": "public"
+  },
+  "superfluid_vortices": {
+   "id": "8FSsHjw1GmE",
+   "privacy": "public"
+  },
+  "supernova_remnant": {
+   "id": "93HXmLhdu88",
+   "privacy": "public"
+  },
+  "supersolid_lattice_vibration": {
+   "id": "jtuSO2kUHao",
+   "privacy": "public"
+  },
+  "supersymmetric_manifold_v2": {
+   "id": "KC27nDPjOWk",
+   "privacy": "public"
+  },
+  "surreal_fluid_plasma_turbulence_3d": {
+   "id": "rQpAycrgGzI",
+   "privacy": "public"
+  },
+  "synthetic_aurora": {
+   "id": "fjn8iCO1XNo",
+   "privacy": "public"
+  },
+  "topological_defect_string": {
+   "id": "EqjzUz2I9hY",
+   "privacy": "public"
+  },
+  "turing_chemotaxis_tesserae": {
+   "id": "v7_3xIkPfDE",
+   "privacy": "public"
+  },
+  "vacuum_fluctuations": {
+   "id": "F9U_HkFkP6Y",
+   "privacy": "public"
+  },
+  "viridian_catenary_canopy": {
+   "id": "KwkOMiZ-ZbI",
+   "privacy": "public"
+  },
+  "wavelet_quantizer_array": {
+   "id": "c7cRzJHofIA",
+   "privacy": "public"
+  },
+  "z_pinch_instability_flare": {
+   "id": "PI6PXLYLzXc",
    "privacy": "public"
   }
  }

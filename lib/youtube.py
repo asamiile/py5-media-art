@@ -178,6 +178,19 @@ def connect(login: bool = False):
     return client
 
 
+def public_videos(client) -> list[tuple[str, str]]:
+    """``(title, ID)`` of every public video on the channel, newest first."""
+    channel = client.channels().list(part="contentDetails", id=CHANNEL_ID).execute()["items"][0]
+    playlist, videos, token = channel["contentDetails"]["relatedPlaylists"]["uploads"], [], None
+    while True:
+        page = client.playlistItems().list(part="snippet,status", playlistId=playlist, maxResults=50, pageToken=token).execute()
+        videos += [(i["snippet"]["title"], i["snippet"]["resourceId"]["videoId"])
+                   for i in page["items"] if i["status"]["privacyStatus"] == "public"]
+        token = page.get("nextPageToken")
+        if not token:
+            return videos
+
+
 def upload(client, path: Path, metadata: dict, progress=print) -> str:
     """Upload a video (resumable) and return its ID."""
     from googleapiclient.http import MediaFileUpload

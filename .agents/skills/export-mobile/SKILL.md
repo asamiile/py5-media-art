@@ -25,7 +25,7 @@ No new sketch is created — only the existing rendered video is transcoded.
 
 ## Inputs
 
-- **Work name**: passed as the argument to the command (e.g. `lbm_karman_vortex_street`)
+- **Work name**: passed as the argument to the command (e.g. `dielectric_breakdown_resonance`)
 - **Source file**: `sketch/{work_name}/{work_name}.mp4`
 
 ## Workflow

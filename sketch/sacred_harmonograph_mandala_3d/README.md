@@ -1,7 +1,5 @@
 # sacred_harmonograph_mandala_3d
 
-![Preview](sacred_harmonograph_mandala_3d_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-31
 - **Theme**: A hundred and fifty looping curves weave a turning mandala in space, shading from gold to cyan.

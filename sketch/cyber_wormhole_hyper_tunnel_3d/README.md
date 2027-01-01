@@ -1,7 +1,5 @@
 # cyber_wormhole_hyper_tunnel_3d
 
-![Preview](cyber_wormhole_hyper_tunnel_3d.png)
-
 ## Metadata
 - **Date**: 2026-06-07
 - **Theme**: A hyper-speed tunnel effect using warped 3D geometric rings that give the illusion of traveling thro

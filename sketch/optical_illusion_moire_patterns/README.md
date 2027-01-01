@@ -1,7 +1,5 @@
 # optical_illusion_moire_patterns
 
-![Preview](optical_illusion_moire_patterns_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-23
 - **Theme**: A mind-bending optical illusion

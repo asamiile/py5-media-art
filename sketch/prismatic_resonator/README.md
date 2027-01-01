@@ -1,7 +1,5 @@
 # prismatic_resonator
 
-![Preview](preview_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-05
 - **Theme**: Optical physics, spectral refraction, geometric resonance, beautiful night sky.

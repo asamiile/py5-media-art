@@ -1,7 +1,5 @@
 # abstract_cellular_division_organics_2d
 
-![Preview](abstract_cellular_division_organics_2d_p1.png)
-
 ## Metadata
 - **Date**: 2026-06-21
 - **Theme**: An animated 15s sequence of a microscopic, organic look resembling cellular division or petri dish g

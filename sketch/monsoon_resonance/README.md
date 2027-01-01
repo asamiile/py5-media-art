@@ -1,7 +1,5 @@
 # monsoon_resonance
 
-![Preview](monsoon_resonance_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-10
 - **Theme**: still pond at midnight, summer monsoon raindrops, wave interference, meditative naturalism.

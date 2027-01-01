@@ -1,7 +1,5 @@
 # recursive_membranes
 
-![Preview](preview_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-05
 - **Theme**: Dimensional folding, iridescent surfaces, organic geometry, beautiful night sky.

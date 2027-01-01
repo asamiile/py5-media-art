@@ -1,7 +1,5 @@
 # magnetic_reconnection_flare
 
-![Preview](magnetic_reconnection_flare_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-10
 - **Theme**: Solar plasma, magnetic field topology, magnetic reconnection, astrophysics, coronal loops.

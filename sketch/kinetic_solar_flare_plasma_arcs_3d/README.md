@@ -1,7 +1,5 @@
 # kinetic_solar_flare_plasma_arcs_3d
 
-![Preview](kinetic_solar_flare_plasma_arcs_3d_p1.png)
-
 ## Metadata
 - **Date**: 2026-06-13
 - **Theme**: **Date**: 2026-06-17 **Format**: Animation (15s @ 60fps) **Theme**: A pulsing 3D visualization of ki

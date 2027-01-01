@@ -1,7 +1,5 @@
 # neural_plexus_synaptic_web_3d
 
-![Preview](neural_plexus_synaptic_web_3d_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-31
 - **Theme**: Three hundred points wander through deep blue space and light up a thread whenever two come close, like nerve cells making contact.

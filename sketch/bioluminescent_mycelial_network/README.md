@@ -1,7 +1,5 @@
 # bioluminescent_mycelial_network
 
-![Preview](preview_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-08
 - **Theme**: Organic growth, mycelial networks, self-organization, cosmic biological emergence, beautiful night sky.

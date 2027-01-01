@@ -1,7 +1,5 @@
 # axion_field_flux
 
-![Preview](preview_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-07
 - **Theme**: Dark matter, axion fields, Primakoff effect, scalar field oscillation, beautiful night sky.

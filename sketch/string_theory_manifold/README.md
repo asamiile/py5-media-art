@@ -1,7 +1,5 @@
 # string_theory_manifold
 
-![Preview](preview_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-05
 - **Theme**: Calabi-Yau manifolds, higher dimensions, hidden geometry, beautiful night sky.

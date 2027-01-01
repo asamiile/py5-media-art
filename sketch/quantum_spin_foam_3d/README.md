@@ -1,7 +1,5 @@
 # quantum_spin_foam_3d
 
-![Preview](quantum_spin_foam_3d_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-31
 - **Theme**: A microscopic look at quantum spin foam, represented as interlocking 3D rings that constantly flip o

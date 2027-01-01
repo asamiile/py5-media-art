@@ -1,7 +1,5 @@
 # spectral_synchrony
 
-![Preview](preview_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-03
 - **Theme**: mathematics, synchronization, emergence, networks, resonance.

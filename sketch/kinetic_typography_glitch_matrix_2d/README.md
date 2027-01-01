@@ -1,7 +1,5 @@
 # kinetic_typography_glitch_matrix_2d
 
-![Preview](kinetic_typography_glitch_matrix_2d_p1.png)
-
 ## Metadata
 - **Date**: 2026-06-18
 - **Theme**: A 2D animation of kinetic typography forming a chaotic, matrix-like grid of characters that ripple, 

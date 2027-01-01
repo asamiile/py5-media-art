@@ -1,7 +1,5 @@
 # radiolarian_pulse
 
-![Preview](preview.png)
-
 ## Metadata
 - **Date**: 2026-05-03
 - **Theme**: marine biology, geometry, deep sea, organic pulse.

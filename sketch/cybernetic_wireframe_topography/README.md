@@ -1,7 +1,5 @@
 # cybernetic_wireframe_topography
 
-![Preview](cybernetic_wireframe_topography_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-27
 - **Theme**: - **Date**: 2026-05-27 - **Theme**: An endless flight over a glowing, neon-wireframe landscape gener

@@ -1,7 +1,5 @@
 # kinetic_acoustic_chladni_lattice_3d
 
-![Preview](kinetic_acoustic_chladni_lattice_3d.png)
-
 ## Metadata
 - **Date**: 2026-07-24
 - **Theme**: Golden dust settles into the still places of a standing sound wave, building a lattice that slowly turns and keeps changing shape.

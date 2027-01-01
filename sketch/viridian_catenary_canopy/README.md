@@ -1,7 +1,5 @@
 # viridian_catenary_canopy
 
-![Preview](viridian_catenary_canopy_p1.png)
-
 ## Metadata
 - **Date**: 2026-11-14
 - **Genre**: Textile / Calligraphy / Procedural Craft
@@ -20,4 +18,3 @@ Suspended in a deep forest-viridian 3D space (`#103634`), 36 articulated catenar
 - **Simulation**: Vectorized 36×64 catenary surface mesh with golden-ratio poly-rhythmic wave interference and analytical surface normal cross-products in NumPy
 - **Visuals**: Two-sided translucent organza Lambertian + rim illumination batched across 12 3D `py5.QUADS` bins + `PostFX` (`bloom=0.36`, `tonemap=0.95`, `vignette=0.16`, `grain=0.022`)
 - **Animation**: 19s (1140 frames @ 60fps)
-

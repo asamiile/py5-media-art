@@ -1,7 +1,5 @@
 # spin_ice_monopoles
 
-![Preview](spin_ice_monopoles_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-10
 - **Theme**: Spin ice, geometrical frustration, emergent magnetic monopoles, crystal lattice defects.

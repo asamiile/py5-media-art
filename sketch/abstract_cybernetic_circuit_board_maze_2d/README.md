@@ -1,7 +1,5 @@
 # abstract_cybernetic_circuit_board_maze_2d
 
-![Preview](abstract_cybernetic_circuit_board_maze_2d_p1.png)
-
 ## Metadata
 - **Date**: 2026-06-21
 - **Theme**: An animated 15s sequence of a generative 2D simulation of a digital circuit board

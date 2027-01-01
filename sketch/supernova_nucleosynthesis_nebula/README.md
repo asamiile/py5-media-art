@@ -1,11 +1,5 @@
 # supernova_nucleosynthesis_nebula
 
-### Previews
-- **Original 1080p:**
-  ![Original 1080p](supernova_nucleosynthesis_nebula.png)
-- **Upgraded 4K:**
-  ![Upgraded 4K](supernova_nucleosynthesis_nebula_p2.png)
-
 ## Metadata
 - **Date**: 2026-05-11
 - **Theme**: Stellar evolution, supernova explosions, heavy element creation, nuclear physics, beautiful night sky.

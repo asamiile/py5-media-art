@@ -1,7 +1,5 @@
 # abstract_topological_moebius_strip
 
-![Preview](abstract_topological_moebius_strip_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-24
 - **Theme**: A kinetic 3D wireframe visualization of a non-orientable topological surface (the Möbius strip)

@@ -1,7 +1,5 @@
 # kinetic_metaball_plasma_2d
 
-![Preview](kinetic_metaball_plasma_2d_p1.png)
-
 ## Metadata
 - **Date**: 2026-06-30
 - **Theme**: A glowing plasma simulation using dynamic metaballs

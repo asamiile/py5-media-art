@@ -1,7 +1,5 @@
 # fluid_dynamics
 
-![Preview](preview.png)
-
 ## Metadata
 - **Date**: 2026-04-28
 - **Theme**: fluid dynamics, mathematics, physics, organic flow, turbulence.

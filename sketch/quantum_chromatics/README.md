@@ -1,7 +1,5 @@
 # quantum_chromatics
 
-![Preview](preview_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-05
 - **Theme**: Particle collisions, high-energy resonance, magnetic curvature, beautiful night sky.

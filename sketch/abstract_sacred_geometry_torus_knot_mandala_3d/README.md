@@ -1,7 +1,5 @@
 # abstract_sacred_geometry_torus_knot_mandala_3d
 
-![Preview](abstract_sacred_geometry_torus_knot_mandala_3d_p1.png)
-
 ## Metadata
 - **Date**: 2026-06-15
 - **Theme**: An animated 20s sequence of multiple intertwined 3D Torus Knots that rotate and interlock, creating 

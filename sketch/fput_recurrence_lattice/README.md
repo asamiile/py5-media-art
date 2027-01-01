@@ -1,7 +1,5 @@
 # fput_recurrence_lattice
 
-![Preview](fput_recurrence_lattice_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-18
 - **Theme**: The paradox of a non-linear lattice of coupled oscillators that, instead of thermalizing and distributing energy evenly, periodically returns to its initial low-frequency state in a majestic act of coherence.

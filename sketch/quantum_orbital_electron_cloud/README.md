@@ -1,7 +1,5 @@
 # quantum_orbital_electron_cloud
 
-![Preview](quantum_orbital_electron_cloud_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-23
 - **Theme**: A visualization of 50,000 subatomic particles forming a glowing quantum probability cloud around a c

@@ -1,7 +1,5 @@
 # dla_metropolis
 
-![Preview](preview_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-06
 - **Theme**: Organic urbanism, diffusion-limited aggregation (DLA), brutalist megastructures, beautiful night sky.

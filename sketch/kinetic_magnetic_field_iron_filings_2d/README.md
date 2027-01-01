@@ -1,7 +1,5 @@
 # kinetic_magnetic_field_iron_filings_2d
 
-![Preview](kinetic_magnetic_field_iron_filings_2d_p1.png)
-
 ## Metadata
 - **Date**: 2026-06-28
 - **Theme**: An intricate, magical simulation of 40,000 tiny iron filings constantly rotating and aligning themse

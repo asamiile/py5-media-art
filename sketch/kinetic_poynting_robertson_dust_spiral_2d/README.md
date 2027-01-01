@@ -2,8 +2,6 @@
 
 A 15-second kinetic media art piece simulating the astrophysical Poynting-Robertson radiation drag effect, mean-motion orbital resonance trapping, and solar sublimation flashes within a circumstellar protoplanetary debris disk.
 
-![Preview](kinetic_poynting_robertson_dust_spiral_2d_p1.png)
-
 ## Concept & Physics
 
 Interplanetary dust grains orbiting a luminous star experience not only outward radiation pressure, but also an azimuthal drag force caused by relativistic aberration: the **Poynting-Robertson effect**. In the rest frame of the orbiting dust grain, stellar radiation arrives slightly from the forward direction ($\theta \approx v/c$). Absorbing forward-directed photon momentum and isotropically reradiating thermal energy saps the grain's orbital angular momentum:

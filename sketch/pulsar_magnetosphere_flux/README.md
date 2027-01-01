@@ -1,7 +1,5 @@
 # pulsar_magnetosphere_flux
 
-![Preview](pulsar_magnetosphere_flux_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-10
 - **Theme**: Pulsar magnetosphere, rotating dipole, magnetic field lines, relativistic wind, beautiful night sky.

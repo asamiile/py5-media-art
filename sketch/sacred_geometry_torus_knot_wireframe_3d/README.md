@@ -1,7 +1,5 @@
 # sacred_geometry_torus_knot_wireframe_3d
 
-![Preview](sacred_geometry_torus_knot_wireframe_3d_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-28
 - **Theme**: - **Date**: 2026-05-28 - **Theme**: A mathematical representation of a sacred geometry torus knot re

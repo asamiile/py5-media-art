@@ -2,8 +2,6 @@
 
 2D quantum condensed matter simulation of **Moiré Flat Bands** and **Topological Soliton Superlattices** in twisted bilayer systems.
 
-![Preview](kinetic_moire_flat_band_superlattice_2d_p1.png)
-
 ## Concept
 
 When two hexagonal 2D crystal monolayers (such as graphene or transition metal dichalcogenides) are overlaid with a small twist angle $\theta$ (the magic angle $\theta \approx 1.08^\circ$), a macroscopic Moiré superlattice emerges with periodicity $L_M = \frac{a}{2 \sin(\theta/2)}$.

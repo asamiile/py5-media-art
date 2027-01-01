@@ -1,7 +1,5 @@
 # kinetic_moire_interference_illusion_2d
 
-![Preview](kinetic_moire_interference_illusion_2d_p1.png)
-
 ## Metadata
 - **Date**: 2026-06-13
 - **Theme**: A hypnotic, chromatic optical illusion where dense, overlapping concentric wave patterns continuousl

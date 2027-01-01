@@ -1,7 +1,5 @@
 # quantum_interference_wave_field_3d
 
-![Preview](quantum_interference_wave_field_3d_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-28
 - **Theme**: - **Date**: 2026-05-28 - **Theme**: A 3D topographical landscape representing probability waves of q

@@ -1,7 +1,5 @@
 # kinetic_magnetic_ferrofluid_spikes_2d
 
-![Preview](kinetic_magnetic_ferrofluid_spikes_2d_p1.png)
-
 ## Metadata
 - **Date**: 2026-06-30
 - **Theme**: A simulation of magnetic ferrofluid reacting to dynamic, pulsating magnetic poles

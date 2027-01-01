@@ -1,7 +1,5 @@
 # singularity_braiding
 
-![Preview](preview_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-07
 - **Theme**: Quantum field topology, cosmic strings, topological defects, beautiful night sky.

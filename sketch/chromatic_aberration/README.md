@@ -1,7 +1,5 @@
 # chromatic_aberration
 
-![Preview](preview.png)
-
 ## Metadata
 - **Date**: 2026-04-28
 - **Theme**: optics, light, physics, chromatic aberration, dispersion, prismatic color.

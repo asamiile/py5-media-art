@@ -1,7 +1,5 @@
 # abstract_bauhaus_geometric_composition_2d
 
-![Preview](abstract_bauhaus_geometric_composition_2d_p1.png)
-
 ## Metadata
 - **Date**: 2026-06-15
 - **Theme**: An animated 15s sequence of shifting Bauhaus-style geometric shapes in primary colors, scaled and ro

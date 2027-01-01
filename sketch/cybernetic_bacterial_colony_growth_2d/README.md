@@ -1,7 +1,5 @@
 # cybernetic_bacterial_colony_growth_2d
 
-![Preview](cybernetic_bacterial_colony_growth_2d.png)
-
 ## Metadata
 - **Date**: 2026-06-20
 - **Theme**: A high-density simulation of a cybernetic bacterial colony expanding outward, fighting for resources

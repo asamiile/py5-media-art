@@ -1,11 +1,5 @@
 # dielectric_breakdown_resonance
 
-### Previews
-- **Original 1080p:**
-  ![Original 1080p](dielectric_breakdown_resonance_p1.png)
-- **Upgraded 4K:**
-  ![Upgraded 4K](dielectric_breakdown_resonance_p2.png)
-
 ## Metadata
 - **Date**: 2026-05-11
 - **Theme**: Plasma physics, Lichtenberg figures, dielectric breakdown, high-voltage discharge, beautiful night sky.

@@ -1,7 +1,5 @@
 # chromatic_planck_fluctuations
 
-![Preview](chromatic_planck_fluctuations_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-09
 - **Theme**: Quantum foam, Planck length, virtual particles, vacuum energy, beautiful night sky.

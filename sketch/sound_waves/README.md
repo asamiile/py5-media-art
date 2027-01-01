@@ -1,7 +1,5 @@
 # sound_waves
 
-![Preview](preview.png)
-
 ## Metadata
 - **Date**: 2026-04-29
 - **Theme**: acoustics, sound visualization, frequency patterns, audio waves.

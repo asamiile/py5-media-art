@@ -1,7 +1,5 @@
 # generative_quantum_foam_bubbles_2d
 
-![Preview](generative_quantum_foam_bubbles_2d_p1.png)
-
 ## Metadata
 - **Date**: 2026-06-27
 - **Theme**: **Date**: 2026-06-27

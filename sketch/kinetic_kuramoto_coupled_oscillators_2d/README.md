@@ -1,7 +1,5 @@
 # kinetic_kuramoto_coupled_oscillators_2d
 
-![Preview](kinetic_kuramoto_coupled_oscillators_2d_p1.png)
-
 ## Metadata
 - **Date**: 2026-07-25
 - **Theme**: A vast swarm of bioluminescent fireflies slowly falling into hypnotic synchronization.

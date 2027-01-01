@@ -1,11 +1,5 @@
 # gravitational_wave_chirp
 
-### Previews
-- **Original 1080p:**
-  ![Original 1080p](gravitational_wave_chirp_p1.png)
-- **Upgraded 4K:**
-  ![Upgraded 4K](gravitational_wave_chirp_p2.png)
-
 ## Metadata
 - **Date**: 2026-05-12
 - **Theme**: General relativity, binary black hole merger, gravitational waves, space-time ripples.

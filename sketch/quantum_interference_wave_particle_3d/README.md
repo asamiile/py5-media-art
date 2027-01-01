@@ -1,7 +1,5 @@
 # quantum_interference_wave_particle_3d
 
-![Preview](quantum_interference_wave_particle_3d_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-29
 - **Theme**: - **Date**: 2026-05-29 - **Theme**: A visual representation of wave-particle duality

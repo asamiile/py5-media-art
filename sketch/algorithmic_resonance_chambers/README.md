@@ -1,7 +1,5 @@
 # algorithmic_resonance_chambers
 
-![Preview](algorithmic_resonance_chambers_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-29
 - **Theme**: - **Date**: 2026-05-29 - **Theme**: Abstract architectural spaces constructed of pure frequency wher

@@ -1,7 +1,5 @@
 # lissajous_knot_orbital_decay
 
-![Preview](lissajous_knot_orbital_decay_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-23
 - **Theme**: A complex 3D Lissajous knot that slowly collapses as its orbital frequencies decay into resonance, t

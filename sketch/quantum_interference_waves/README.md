@@ -1,7 +1,5 @@
 # quantum_interference_waves
 
-![Preview](quantum_interference_waves_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-23
 - **Theme**: A vast grid of glowing dots hangs in space, undulating rhythmically like the surface of a liquid

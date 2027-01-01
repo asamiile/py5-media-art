@@ -1,7 +1,5 @@
 # acoustic_cavitation_luminescence
 
-![Preview](acoustic_cavitation_luminescence_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-10
 - **Theme**: Sonoluminescence, cavitation bubbles, acoustic standing waves, star in a jar.

@@ -1,7 +1,5 @@
 # tidal_wave_propagation
 
-![Preview](tidal_wave_propagation.png)
-
 ## Metadata
 - **Date**: 2026-05-17
 - **Theme**: A dynamic visualization of seismic energy radiating outward through ocean water as expanding concent

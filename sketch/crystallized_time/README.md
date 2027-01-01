@@ -1,7 +1,5 @@
 # crystallized_time
 
-![Preview](preview.png)
-
 ## Metadata
 - **Date**: 2026-05-02
 - **Theme**: time, crystals, geometry, fragility.

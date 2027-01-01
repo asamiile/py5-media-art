@@ -1,7 +1,5 @@
 # abstract_cellular_automata_crystals_3d
 
-![Preview](abstract_cellular_automata_crystals_3d_p1.png)
-
 ## Metadata
 - **Date**: 2026-06-21
 - **Theme**: An animated 15s sequence of a 3D cellular automata system that grows and dies over time, forming geo

@@ -1,7 +1,5 @@
 # isometric_neon_rain_ripples_3d
 
-![Preview](isometric_neon_rain_ripples_3d_p1.png)
-
 ## Metadata
 - **Date**: 2026-06-14
 - **Theme**: An animated 15s sequence of neon magenta and cyan raindrops falling onto a metallic grid and creatin

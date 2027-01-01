@@ -1,7 +1,5 @@
 # abstract_strange_attractor_morph_2d
 
-![Preview](abstract_strange_attractor_morph_2d_p1.png)
-
 ## Metadata
 - **Date**: 2026-06-27
 - **Theme**: A celestial simulation where millions of glowing particles trace out the complex, chaotic pathways o

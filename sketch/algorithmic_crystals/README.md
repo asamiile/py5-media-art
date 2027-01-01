@@ -1,7 +1,5 @@
 # algorithmic_crystals
 
-![Preview](preview_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-05
 - **Theme**: Digital mineralization, recursive lattices, geometric resonance, beautiful night sky.

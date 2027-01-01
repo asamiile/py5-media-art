@@ -1,7 +1,5 @@
 # generative_neural_network_graph
 
-![Preview](generative_neural_network_graph_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-23
 - **Theme**: A 3D simulation of a massive neural network architecture, visualizing data flow and synaptic activat

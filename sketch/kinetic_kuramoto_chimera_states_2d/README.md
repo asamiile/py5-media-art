@@ -1,7 +1,5 @@
 # kinetic_kuramoto_chimera_states_2d
 
-![Preview](kinetic_kuramoto_chimera_states_2d_p1.png)
-
 ## Metadata
 - **Date**: 2026-08-30
 - **Theme**: Coexistence of order and chaos, synchronization, non-local coupled oscillators, chimera states.

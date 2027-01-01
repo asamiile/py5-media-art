@@ -1,7 +1,5 @@
 # glitch_strata
 
-![Preview](preview.png)
-
 ## Metadata
 - **Date**: 2026-05-02
 - **Theme**: digital decay, data corruption, archaeology, glitch art.

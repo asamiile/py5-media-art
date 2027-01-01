@@ -1,7 +1,5 @@
 # kinetic_cellular_automata_game_of_life_2d
 
-![Preview](kinetic_cellular_automata_game_of_life_2d.png)
-
 ## Metadata
 - **Date**: 2026-07-21
 - **Theme**: Conway's Game of Life as a living circuit: cells bloom and fade softly, and glowing lines join the ones that touch.

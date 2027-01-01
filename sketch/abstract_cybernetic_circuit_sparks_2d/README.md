@@ -1,7 +1,5 @@
 # abstract_cybernetic_circuit_sparks_2d
 
-![Preview](abstract_cybernetic_circuit_sparks_2d_p1.png)
-
 ## Metadata
 - **Date**: 2026-06-21
 - **Theme**: An animated 15s sequence of a high-speed cybernetic simulation where glowing sparks travel rapidly a

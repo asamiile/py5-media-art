@@ -1,7 +1,5 @@
 # voronoi_cells
 
-![Preview](preview_v1.png)
-
 ## Metadata
 - **Date**: 2026-04-25
 - **Theme**: geometry, organic structure, spatial partitioning.

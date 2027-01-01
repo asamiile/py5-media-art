@@ -1,7 +1,5 @@
 # generative_algorithmic_crystalline_growth_3d
 
-![Preview](generative_algorithmic_crystalline_growth_3d_p1.png)
-
 ## Metadata
 - **Date**: 2026-06-21
 - **Theme**: An animated 15s sequence of a cluster of jagged 3D crystals growing and rotating

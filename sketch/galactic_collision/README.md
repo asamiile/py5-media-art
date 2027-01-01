@@ -1,7 +1,5 @@
 # galactic_collision
 
-![Preview](preview_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-06
 - **Theme**: Galactic collision, tidal tails, galactic cannibalism, beautiful night sky.

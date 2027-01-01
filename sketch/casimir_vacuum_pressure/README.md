@@ -1,7 +1,5 @@
 # casimir_vacuum_pressure
 
-![Preview](casimir_vacuum_pressure_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-09
 - **Theme**: Casimir effect, quantum vacuum pressure, beautiful night sky.

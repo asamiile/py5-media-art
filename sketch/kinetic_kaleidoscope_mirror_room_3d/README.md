@@ -1,7 +1,5 @@
 # kinetic_kaleidoscope_mirror_room_3d
 
-![Preview](kinetic_kaleidoscope_mirror_room_3d_p1.png)
-
 ## Metadata
 - **Date**: 2026-06-14
 - **Theme**: **Date**: 2026-06-12 **Format**: Animation (15s @ 60fps) **Theme**: A mesmerizing 3D kaleidoscope ef

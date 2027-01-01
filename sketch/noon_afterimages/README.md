@@ -1,7 +1,5 @@
 # noon_afterimages
 
-![Preview](noon_afterimages.png)
-
 ## Metadata
 - **Date**: 2027-01-01
 - **Genre**: Atmospheric / Painterly / Color Field

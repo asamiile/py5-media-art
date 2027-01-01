@@ -1,7 +1,5 @@
 # generative_chaotic_strange_attractor_dust_2d
 
-![Preview](generative_chaotic_strange_attractor_dust_2d_p1.png)
-
 ## Metadata
 - **Date**: 2026-06-28
 - **Theme**: A billion glowing particles mapped over time by a Peter de Jong strange attractor, creating slowly m

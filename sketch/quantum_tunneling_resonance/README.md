@@ -1,7 +1,5 @@
 # quantum_tunneling_resonance
 
-![Preview](preview_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-07
 - **Theme**: Quantum tunneling, wave packet interference, potential barrier, beautiful night sky.

@@ -1,7 +1,5 @@
 # generative_liquid_metaballs_threshold
 
-![Preview](generative_liquid_metaballs_threshold_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-24
 - **Theme**: A simulated liquid metal physics visualization using additive blending and dynamic NumPy pixel thres

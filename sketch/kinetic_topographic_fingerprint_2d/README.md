@@ -1,7 +1,5 @@
 # kinetic_topographic_fingerprint_2d
 
-![Preview](kinetic_topographic_fingerprint_2d_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-31
 - **Theme**: Concentric lines bend like the contours of a map or the ridges of a fingerprint, folding into glowing knots as the ground moves.

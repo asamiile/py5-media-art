@@ -1,7 +1,5 @@
 # generative_magnetic_field_lines_2d
 
-![Preview](generative_magnetic_field_lines_2d_p1.png)
-
 ## Metadata
 - **Date**: 2026-06-21
 - **Theme**: An animated 15s sequence of a generative 2D simulation of intense magnetic fields

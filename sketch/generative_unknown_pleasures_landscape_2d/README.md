@@ -1,7 +1,5 @@
 # generative_unknown_pleasures_landscape_2d
 
-![Preview](generative_unknown_pleasures_landscape_2d_p1.png)
-
 ## Metadata
 - **Date**: 2026-06-28
 - **Theme**: A shifting, mountainous landscape made entirely of parallel horizontal lines, inspired by the iconic

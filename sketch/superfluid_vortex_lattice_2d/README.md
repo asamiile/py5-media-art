@@ -1,7 +1,5 @@
 # superfluid_vortex_lattice_2d
 
-![Preview](superfluid_vortex_lattice_2d_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-27
 - **Theme**: - **Date**: 2026-05-27 - **Theme**: A swirling hexagonal lattice of quantum vortices capturing the d

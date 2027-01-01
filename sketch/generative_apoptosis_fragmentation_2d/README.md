@@ -1,7 +1,5 @@
 # generative_apoptosis_fragmentation_2d
 
-![Preview](generative_apoptosis_fragmentation_2d_p1.png)
-
 ## Metadata
 - **Date**: 2026-06-20
 - **Theme**: Simulating programmed cell death (apoptosis) where a large structured cell slowly fragments into sma

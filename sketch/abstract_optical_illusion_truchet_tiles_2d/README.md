@@ -1,7 +1,5 @@
 # abstract_optical_illusion_truchet_tiles_2d
 
-![Preview](abstract_optical_illusion_truchet_tiles_2d_p1.png)
-
 ## Metadata
 - **Date**: 2026-06-28
 - **Theme**: An optical illusion of constantly shifting mazes and loops

@@ -1,7 +1,5 @@
 # generative_algorithmic_origami_tessellation_2d
 
-![Preview](generative_algorithmic_origami_tessellation_2d_p1.png)
-
 ## Metadata
 - **Date**: 2026-06-29
 - **Theme**: A continuous unfolding and folding of geometric shapes that mimic a massive, breathing origami tesse

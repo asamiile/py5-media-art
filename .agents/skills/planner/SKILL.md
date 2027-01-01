@@ -118,7 +118,7 @@ Emit exactly this block and nothing else:
 {none | PostFX | GPU field | GPU field + PostFX} — {one-line reason; see `.agents/skills/shared/shaders.md`}
 
 ### Logic Lab Reference
-{Optional. If using MCP, include source, path, title, and reason}
+{Optional. If using MCP, include source, path, title, and reason. If the core algorithm is not in logic-lab, write "Missing: {algorithm}", so that it can be added after the work is approved}
 
 ### Rationale
 {One sentence: how this breaks away from recent works across genre, composition, motion, and tonal family}

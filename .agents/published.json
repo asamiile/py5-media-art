@@ -273,6 +273,7 @@
    "orbital_data_mesh",
    "perlin_flow_ribbons_2d",
    "phononic_crystal_lens",
+   "plaster_courtyard_sun",
    "polymer_chain_langevin_dynamics",
    "primordial_polarization_swirl",
    "prismatic_recursive_glass",
@@ -2033,6 +2034,10 @@
   },
   "z_pinch_instability_flare": {
    "id": "PI6PXLYLzXc",
+   "privacy": "public"
+  },
+  "plaster_courtyard_sun": {
+   "id": "wo5t0zZPSDk",
    "privacy": "public"
   }
  }

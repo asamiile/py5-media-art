@@ -38,6 +38,8 @@ Skip this step if the user asked for `private`. Run it only for videos that pass
 uv run --group publish python scripts/publish.py release WORK [WORK ...] --comments-off
 ```
 
+Videos the user uploaded by hand are recorded with `uv run --group publish python scripts/publish.py sync`.
+
 ## 4. Report
 
 For each work: the link, public or private, and whether comments are off. List what failed and what is left to do.

@@ -7,7 +7,7 @@ Use `/create-video-artwork [image|video] [N|loop] [lite]` to automate (default: 
 1. **Branch** — `feature/works-$(date +%Y%m%d)`
 2. **Plan** — Run `uv run python scripts/check_diversity.py plan`, then Planner reads `sketch/WORKS.md` + `.agents/TASTE.md` → Creative Brief (`.agents/skills/planner/SKILL.md`)
 3. **Implement** — Artist executes brief in `sketch/{work_name}/main.py` as 100% pure visual media art with zero canvas text or infographic panels (`.agents/skills/artist/SKILL.md`)
-4. **Preview** — `uv run python scripts/check_output.py --trial {work_name}` must pass first (it draws the first 5 seconds and finds an empty picture or a white start); then `uv run python sketch/{work_name}/main.py` → saves pattern-specific previews (ensure process terminates)
+4. **Preview** — `uv run python scripts/check_output.py --trial {work_name}` must pass first (it draws the first 5 seconds and finds an empty picture or a white start); then `uv run python sketch/{work_name}/main.py` → saves `{work_name}.png` (ensure process terminates)
 5. **Review** — `scripts/check_diversity.py check {work_name}` + `scripts/check_output.py {work_name}` must pass, then the Critic compares and comments (max 2 rounds). Only faults and broken promises are rejected; expression is never graded, and the user chooses from `scripts/taste.py queue` (`.agents/skills/critic/SKILL.md`)
 6. **Document** — Add README.md, update `sketch/WORKS.md`, then run `uv run python scripts/registry.py archive`
 7. **Commit & Push**

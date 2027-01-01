@@ -1,6 +1,6 @@
 ---
 name: publish-youtube
-description: "Publishes finished works on YouTube with comments off: uploads them as private through the API, turns comments off in YouTube Studio with Chrome, then makes them public. Takes one or more work names, plus `private` to stop before the last step. Triggers: publish on YouTube, YouTubeに公開, YouTubeにアップロード"
+description: "Publishes finished works on YouTube with comments off: uploads them as private through the API, turns comments off in YouTube Studio with Chrome, then makes them public, commits the record and updates the work catalog. Takes one or more work names, plus `private` to stop before the last step. Triggers: publish on YouTube, YouTubeに公開, YouTubeにアップロード"
 allowed-tools: Bash, Read, mcp__claude-in-chrome__*
 ---
 
@@ -40,6 +40,29 @@ uv run --group publish python scripts/publish.py release WORK [WORK ...] --comme
 
 Videos the user uploaded by hand are recorded with `uv run --group publish python scripts/publish.py sync`.
 
-## 4. Report
+## 4. Commit the record
 
-For each work: the link, public or private, and whether comments are off. List what failed and what is left to do.
+The scripts noted the upload in `.agents/published.json` and updated `.agents/TASTE.md`. New works learn from these files, so they must reach `main`:
+
+```bash
+git branch --show-current   # on main: git switch -c chore/publish-$(date +%Y%m%d)
+git add .agents/published.json .agents/TASTE.md
+git commit -m "chore: record WORK as published on YouTube"
+git push -u origin HEAD
+```
+
+Commit only these two files. Stay on the work's own branch if it is not merged yet: the record then goes into the same pull request. If that branch is already merged, start a new one from `main`.
+
+## 5. Update the catalog
+
+Skip this step if the user asked for `private`, because the catalog links to the video.
+
+```bash
+uv run python scripts/catalog.py --publish
+```
+
+It makes previews only for new or changed works and replaces the `catalog` branch on GitHub. It also adds works that were made but not published on YouTube. If it fails, the publishing still stands: report it and go on.
+
+## 6. Report
+
+For each work: the link, public or private, and whether comments are off. Say whether the record was pushed and the catalog updated. List what failed and what is left to do, such as merging the branch into `main`.

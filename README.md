@@ -55,10 +55,11 @@ Open this repository in Claude Code or Antigravity and run:
 
 Options can be combined, for example `image 5 lite`. Each work is planned, written, checked, rendered, reviewed, committed to a `feature/works-YYYYMMDD` branch and uploaded to Google Drive. The steps are defined in [workflow.md](.agents/skills/shared/workflow.md).
 
-To look through the works, build a local page with a preview and description of each:
+The [work catalog](https://github.com/asamiile/py5-media-art/tree/catalog) lists every work with a preview and description. To bring it up to date:
 
 ```bash
-uv run python scripts/catalog.py   # writes catalog/, not committed
+uv run python scripts/catalog.py            # writes catalog/ on this computer
+uv run python scripts/catalog.py --publish  # also puts it on GitHub
 ```
 
 ## Publish

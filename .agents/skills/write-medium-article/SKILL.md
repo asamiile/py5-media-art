@@ -24,7 +24,7 @@ If no argument is given, ask the user which work to write about before proceedin
 - Confirm `sketch/{work_name}/` exists. Stop and report an error if it does not.
 - **Always read**: `sketch/{work_name}/main.py`
 - **Read if it exists**: `sketch/{work_name}/README.md`
-- **Read the matching entry** from `sketch/WORKS.md` (find the `## {work_name}` heading and read its Date, Theme, Technique, and Description fields).
+- **Read the matching entry** from `sketch/WORKS.md`, or from `docs/archive/works-*.md` for older works (find the `## {work_name}` heading and read its Date, Theme, Technique, and Description fields).
 - If README.md is absent, derive article content entirely from main.py analysis and the WORKS.md entry.
 
 ### 2. Generate the article

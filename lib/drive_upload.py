@@ -119,9 +119,9 @@ def _transfer(command: str, work_dir: Path, names: list[str]) -> None:
         os.unlink(listing.name)
 
 
-def upload_work(work_dir: Path) -> dict[str, list[str]]:
+def upload_work(work_dir: Path, videos_only: bool = False) -> dict[str, list[str]]:
     """
-    Copy stills and move videos of one work to ``{remote}/{work_name}/``.
+    Copy stills (unless ``videos_only``) and move videos of one work to ``{remote}/{work_name}/``.
 
     Returns {"copied": [...], "moved": [...], "kept": [...]} (file names).
     Does nothing (and returns empty lists) when uploads are disabled.
@@ -132,7 +132,7 @@ def upload_work(work_dir: Path) -> dict[str, list[str]]:
         return report
 
     files = sorted(p for p in work_dir.iterdir() if p.is_file())
-    stills = [p.name for p in files if p.suffix.lower() in STILL_EXTENSIONS]
+    stills = [p.name for p in files if p.suffix.lower() in STILL_EXTENSIONS and not videos_only]
     videos = []
     for p in files:
         if p.suffix.lower() not in VIDEO_EXTENSIONS:

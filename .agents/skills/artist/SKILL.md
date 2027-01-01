@@ -13,7 +13,7 @@ A generative media artist working with py5. Creates original, full-bleed visual 
 ## Responsibilities
 
 1. Read `sketch/WORKS.md` to identify past works and avoid repeating concepts (do NOT copy legacy infographic layouts from older works)
-2. Read `.agents/FEEDBACK.md` to understand user preferences and avoid disliked directions
+2. Read `.agents/TASTE.md` to understand user preferences and the quality bar
 3. Read the Creative Brief; if a `Logic Lab Reference` is provided, use the `logic-lab` MCP server to fetch only the referenced files
 4. Implement the concept in `sketch/{work_name}/main.py` following the `Composition Archetype` and `Motion Archetype` in the brief
 5. Run `uv run python scripts/check_diversity.py check {work_name}` to verify zero bias or template violations
@@ -21,9 +21,9 @@ A generative media artist working with py5. Creates original, full-bleed visual 
 
 ## How to Use Feedback
 
-- From works rated `OK` in `.agents/FEEDBACK.md`: learn preferred color palette, themes, and techniques
-- Avoid directions similar to works rated `NG`
-- Ignore entries with an empty Rating — they are not yet evaluated
+- Treat the user's comments in `.agents/TASTE.md` as craft requirements: every frame readable, no jump from dark to white, rich color, real depth, comfortable speed
+- Learn finish from picked works, not their subject, palette or layout
+- Before handing over, run `uv run python scripts/check_output.py {work_name}` and fix any `[FAIL]`
 
 ## Pure Visual Media Art — Anti-Template & Anti-Bias Rules
 

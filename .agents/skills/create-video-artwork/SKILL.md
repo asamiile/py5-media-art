@@ -1,21 +1,37 @@
 ---
 name: create-video-artwork
-description: "Autonomously creates a py5 media art animation (video) following the workflow in AGENTS.md. Covers branch setup, past-work research, implementation, commit, and push. Triggers: create video artwork, new animation, video sketch"
+description: "Autonomously creates py5 media art: by default one work with both a video and a still image. Options choose image only or video only, one work, a number of works or a continuous loop, and a lightweight mode. Covers branch setup, past-work research, implementation, review, commit, push, and upload. Triggers: create video artwork, create artwork, new animation, still image, batch artworks, continuous artworks, lite artwork"
+argument-hint: "[image|video] [N|loop] [lite]"
 allowed-tools: Bash, Read, Write, Edit
 ---
 
 # Create Video Artwork Skill
 
-Autonomously creates a single py5 media art animation (video) by following the canonical pipeline in `.agents/skills/shared/workflow.md`.
+The only creation command. It follows the canonical pipeline in `.agents/skills/shared/workflow.md`.
 
-## Mode Parameters
+## Options
 
-- **Format**: Animation (`15–30s @ 60fps`, `900`–`1800` frames; outputs `{work_name}.mp4` and `{work_name}.png`)
-- **Loop Mode**: Single work (1 iteration)
-- **Depth**: Standard (`Planner` → `Artist` → `Critic`, max 2 revisions)
+All are optional and may come in any order. Plain words work too ("画像のみ", "映像のみ", "3回", "止めるまで", "軽量").
+
+| Option | Values | Default |
+| --- | --- | --- |
+| **Output** | `image` = still only · `video` = video only · (omitted) = video and still | video and still |
+| **Count** | `N` = N works · `loop` = until stopped | 1 |
+| **Depth** | `lite` = inline brief and one self-critique, for slow proxy routes | Standard |
+
+```text
+/create-video-artwork              # 1 work: video + still
+/create-video-artwork image        # 1 work: still only
+/create-video-artwork video 3      # 3 works: video only
+/create-video-artwork loop         # video + still, until stopped
+/create-video-artwork image 5 lite # 5 stills, lightweight mode
+```
+
+If an argument matches none of these, say so and ask; do not guess.
 
 ## Execution
 
-1. Read `.agents/skills/shared/workflow.md`, `AGENTS.md`, `.agents/skills/shared/artwork-conventions.md`, and `.agents/skills/shared/py5-templates.md`.
-2. Execute the **Pre-Flight Setup** and one full **Per-Work Iteration Pipeline** (`plan` → `Creative Brief` → `main.py` → `check` → `render` → `Critic` → `README.md` / `WORKS.md` / `FEEDBACK.md` → `commit & push` → `upload_to_drive.py`).
-3. Never commit `.mp4` files or `frames/`; videos are moved to Google Drive by `scripts/upload_to_drive.py`.
+1. State the resolved options in one line (for example: "Output: video + still, Count: 1, Depth: Standard").
+2. Read `AGENTS.md`, `.agents/skills/shared/workflow.md`, `.agents/skills/shared/artwork-conventions.md`, and `.agents/skills/shared/py5-templates.md`.
+3. Run the **Pre-Flight Setup** once, then the **Per-Work Iteration Pipeline** once per work.
+4. Never commit `.mp4` files or `frames/`; videos are moved to Google Drive by `scripts/upload_to_drive.py`.

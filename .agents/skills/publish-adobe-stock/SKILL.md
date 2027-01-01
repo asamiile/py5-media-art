@@ -28,14 +28,14 @@ For each work, look at the still (`sketch/WORK/*.png`) and read the README's `Th
 uv run python scripts/publish.py stock KEYWORDS.json
 ```
 
-It checks the videos, leaves out stills under 4 megapixels and works already on Adobe Stock, and prints the folder (`stock/DATE-TIME/`). Long file names are cut to 30 characters; the title keeps the whole name. Do not rename the files afterwards: the CSV finds them by name.
+It checks the videos, leaves out stills under 4 megapixels and works already on Adobe Stock, and prints the folder (`stock/DATE-TIME/`). Do not rename the files afterwards: the CSV finds them by name.
 
 ## 3. Hand over
 
 Open the folder with `open FOLDER` and tell the user:
 
 1. Drag all videos and stills (not the CSV) into https://contributor.stock.adobe.com/jp/uploads and wait until they are processed
-2. Once every file is processed, upload `adobe_stock.csv` with the CSV button on the same page. In that dialog, check that category 8 is グラフィック素材 (Graphic Resources)
+2. Once every file is processed, upload `adobe_stock.csv` with the CSV button on the same page.
 3. Fill in what a CSV cannot: for all files, no recognizable people or property; for stills, file type イラスト (illustration)
 4. Look everything over and submit
 

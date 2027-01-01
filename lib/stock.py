@@ -22,8 +22,7 @@ from lib.youtube import PublishError, get_video, locate_video
 
 COLUMNS = ("Filename", "Title", "Keywords", "Category", "Releases")
 CATEGORY = 8  # "Graphic Resources" in the category list of the Upload CSV dialog
-MAX_TITLE, MIN_KEYWORDS, MAX_KEYWORDS = 70, 5, 49
-MAX_FILENAME = 30  # with the extension
+MAX_TITLE, MIN_KEYWORDS, MAX_KEYWORDS = 200, 5, 49  # limits stated in the Upload CSV dialog
 MIN_PIXELS = 4_000_000  # smaller stills are refused
 
 
@@ -38,17 +37,6 @@ def clean_keywords(name: str, text: str) -> list[str]:
     return words
 
 
-def short_name(name: str, suffix: str, out: Path) -> str:
-    """``name`` + ``suffix`` within MAX_FILENAME, different from the files already in ``out``."""
-    stem = name[: MAX_FILENAME - len(suffix)].rstrip("_")
-    number = 2
-    while (out / f"{stem}{suffix}").exists():
-        end = f"_{number}"
-        stem = name[: MAX_FILENAME - len(suffix) - len(end)].rstrip("_") + end
-        number += 1
-    return stem + suffix
-
-
 def prepare(name: str, keywords: str, out: Path, again: bool = False) -> list[dict[str, str]]:
     """Put the work's files into ``out`` and return their CSV rows."""
     if not again and is_published("adobe_stock", name):
@@ -61,7 +49,7 @@ def prepare(name: str, keywords: str, out: Path, again: bool = False) -> list[di
         problems, _ = split_intended(name, check_video(source))
         if problems:
             raise PublishError(f"{name}: not prepared, the video has a fault: {'; '.join(problems)}")
-        video = out / short_name(name, source.suffix.lower(), out)
+        video = out / f"{name}{source.suffix.lower()}"
         (shutil.move if where == "drive" else shutil.copy2)(source, video)
     files = [video]
     still = preview_path(name)
@@ -69,7 +57,7 @@ def prepare(name: str, keywords: str, out: Path, again: bool = False) -> list[di
         with Image.open(still) as image:
             large_enough = image.width * image.height >= MIN_PIXELS
         if large_enough:
-            files.append(Path(shutil.copy2(still, out / short_name(name, ".png", out))))
+            files.append(Path(shutil.copy2(still, out / f"{name}.png")))
         else:
             print(f"{name}: video only, the still is smaller than 4 megapixels")
     return [dict(zip(COLUMNS, (file.name, title, ", ".join(words), str(CATEGORY), ""))) for file in files]

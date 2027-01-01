@@ -59,12 +59,13 @@ prescription comes first, and copying the subject, palette or layout of a picked
 | 2026-09 | 9/53 | 17% |
 | 2026-10 | 0/34 | 0% |
 | 2026-11 | 24/56 | 43% |
+| 2027-01 | 1/1 | not enough evidence |
 
 ## Pick rate by genre
 
 | Group | Picked | Rate |
 | --- | --- | --- |
-| Architectural / Brutalism / Geometric | 3/3 | not enough evidence |
+| Architectural / Brutalism / Geometric | 4/4 | not enough evidence |
 | Atmospheric / Painterly / Color Field | 5/7 | not enough evidence |
 | Mathematical / Abstract Topology | 5/7 | not enough evidence |
 | Organic / Morphogenesis | 2/2 | not enough evidence |
@@ -76,7 +77,7 @@ prescription comes first, and copying the subject, palette or layout of a picked
 
 | Group | Picked | Rate |
 | --- | --- | --- |
-| 3D Sculptural / Volumetric Space (P3D) | 4/6 | not enough evidence |
+| 3D Sculptural / Volumetric Space (P3D) | 5/7 | not enough evidence |
 | Asymmetric Off-Center Tension | 3/4 | not enough evidence |
 | Emergent Network / Boundary-to-Interior Growth | 2/5 | not enough evidence |
 | Full-Bleed Continuous Field | 4/5 | not enough evidence |
@@ -91,15 +92,16 @@ prescription comes first, and copying the subject, palette or layout of a picked
 | Multi-Act Temporal Evolution | 3/5 | not enough evidence |
 | Persistent Trail Accumulation & Decay | 4/6 | not enough evidence |
 | Poly-Rhythmic Phase Interference | 5/6 | not enough evidence |
-| Spatial Camera / Depth Traversal | 6/8 | 75% |
+| Spatial Camera / Depth Traversal | 7/9 | 78% |
 
 ## Critic calibration
 
-Works with a comparison and a known outcome: 0.
+Works with a comparison and a known outcome: 1.
 Not enough evidence yet (needs 8).
 
 ## Recent picks
 
+- `plaster_courtyard_sun`
 - `kam_resonance_tori`
 - `eikonal_linen_shocks`
 - `sienna_capillary_glaze`
@@ -111,7 +113,6 @@ Not enough evidence yet (needs 8).
 - `escarpment_halftone_strata`
 - `heterodyne_amber_chorus`
 - `ochre_littoral_strata`
-- `wavelet_quantizer_array`
 
 ## Recently passed over
 

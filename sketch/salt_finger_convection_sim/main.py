@@ -47,6 +47,7 @@ def setup():
     age = np.random.rand(NUM_PARTICLES).astype(np.float32) * 100
     life = np.random.rand(NUM_PARTICLES).astype(np.float32) * 100 + 50
     kind = np.random.randint(0, 2, NUM_PARTICLES).astype(np.int32) # 0 = salt, 1 = thermal
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
 
 def draw():
     global pos, vel, age, life, kind
@@ -97,21 +98,22 @@ def draw():
         life[dead] = np.random.rand(num_dead) * 100 + 50
     
     py5.blend_mode(py5.ADD)
-    py5.stroke_weight(2)
+    py5.stroke_weight(2.8)
     
     salt_mask = kind == 0
     therm_mask = kind == 1
     
     # Salt fingers (cyan)
     if np.any(salt_mask):
-        py5.stroke(20, 200, 255, 60)
+        py5.stroke(20, 200, 255, 120)
         py5.points(pos[salt_mask])
         
     # Thermal plumes (gold)
     if np.any(therm_mask):
-        py5.stroke(255, 180, 50, 60)
+        py5.stroke(255, 180, 50, 120)
         py5.points(pos[therm_mask])
 
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
     py5.save_frame(str(FRAMES_DIR / "frame-####.png"))
 
     if py5.frame_count % 60 == 0:

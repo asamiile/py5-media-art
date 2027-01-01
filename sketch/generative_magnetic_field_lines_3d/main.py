@@ -35,6 +35,7 @@ def setup():
     
     for _ in range(num_particles):
         spawn_particle()
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
 
 def spawn_particle():
     x = py5.random(-300, 300)
@@ -46,17 +47,21 @@ def spawn_particle():
     particles.append([x, y, z, age, max_age, h])
 
 def draw():
+    if py5.frame_count <= 2:
+        py5.background(0, 0, 0)  # P2D and P3D start with two gray pictures: clear both
     py5.push_matrix()
     py5.translate(0, 0, -800)
     py5.push_style()
     py5.blend_mode(py5.BLEND)
     py5.no_stroke()
     py5.fill(0, 0, 0, 15)
+    py5.hint(py5.DISABLE_DEPTH_TEST)  # the picture is light on light, and depth from earlier frames would hide new lines
     py5.rect(-py5.width, -py5.height, py5.width * 3, py5.height * 3)
     py5.pop_style()
     py5.pop_matrix()
     
     py5.translate(py5.width/2, py5.height/2, 0)
+    py5.scale(py5.height / 1100)
     py5.rotate_y(py5.frame_count * 0.015)
     py5.rotate_x(py5.sin(py5.frame_count * 0.005) * 0.5)
     
@@ -86,7 +91,7 @@ def draw():
             
         npos = pos + force
         
-        py5.stroke(p[5], 90, 90, py5.remap(p[3], 0, p[4], 80, 0))
+        py5.stroke(p[5], 85, 100, py5.remap(p[3], 0, p[4], 90, 10))
         py5.line(pos[0], pos[1], pos[2], npos[0], npos[1], npos[2])
         
         p[0], p[1], p[2] = npos
@@ -100,6 +105,7 @@ def draw():
     while len(particles) < num_particles:
         spawn_particle()
 
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
     py5.save_frame(str(FRAMES_DIR / "frame-####.png"))
 
     if py5.frame_count % 60 == 0:

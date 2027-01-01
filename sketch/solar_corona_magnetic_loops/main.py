@@ -87,13 +87,17 @@ def setup():
     FRAMES_DIR.mkdir(exist_ok=True)
     py5.background(0)
     reset_particles(np.ones(NUM_PARTICLES, dtype=bool))
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
 
 def draw():
     global pos, vel, life
     
+    if py5.frame_count <= 2:
+        py5.background(0, 0, 0)  # P2D and P3D start with two gray pictures: clear both
     py5.blend_mode(py5.BLEND)
     py5.no_stroke()
     py5.fill(0, 0, 0, 40)
+    py5.hint(py5.DISABLE_DEPTH_TEST)  # the picture is light on light, and depth from earlier frames would hide new lines
     py5.rect(0, 0, py5.width, py5.height)
     
     py5.blend_mode(py5.ADD)
@@ -134,7 +138,7 @@ def draw():
     z2 = y1 * sin_x + z1 * cos_x
     
     # Simple perspective projection
-    scale = 800.0 / (800.0 + y2)
+    scale = 800.0 / (800.0 + y2) * SIZE[1] / 900
     
     px = x1 * scale + SIZE[0] / 2
     py = -z2 * scale + SIZE[1] / 2 + 100
@@ -144,9 +148,10 @@ def draw():
     py5.load_np_pixels()
     pixels = py5.np_pixels
     
-    p_x = px[valid].astype(int)
-    p_y = py[valid].astype(int)
-    p_life = life[valid]
+    # each particle is a soft 2x2 dot: one pixel is invisible in 4K
+    p_x = np.concatenate([np.minimum(px[valid].astype(int) + i, SIZE[0] - 1) for i in (0, 1) for _ in (0, 1)])
+    p_y = np.concatenate([np.minimum(py[valid].astype(int) + j, SIZE[1] - 1) for _ in (0, 1) for j in (0, 1)])
+    p_life = np.tile(life[valid], 4)
     
     # Crimson to Hot Orange to Gold
     # life=1: Gold (255, 200, 50)
@@ -161,9 +166,9 @@ def draw():
     curr_g = pixels[p_y, p_x, 2]
     curr_b = pixels[p_y, p_x, 3]
     
-    new_r = np.clip(curr_r.astype(np.float32) + c_r * 0.1, 0, 255).astype(np.uint8)
-    new_g = np.clip(curr_g.astype(np.float32) + c_g * 0.1, 0, 255).astype(np.uint8)
-    new_b = np.clip(curr_b.astype(np.float32) + c_b * 0.1, 0, 255).astype(np.uint8)
+    new_r = np.clip(curr_r.astype(np.float32) + c_r * 0.8, 0, 255).astype(np.uint8)
+    new_g = np.clip(curr_g.astype(np.float32) + c_g * 0.8, 0, 255).astype(np.uint8)
+    new_b = np.clip(curr_b.astype(np.float32) + c_b * 0.8, 0, 255).astype(np.uint8)
     
     pixels[p_y, p_x, 0] = 255
     pixels[p_y, p_x, 1] = new_r
@@ -172,6 +177,7 @@ def draw():
     
     py5.update_np_pixels()
     
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
     py5.save_frame(str(FRAMES_DIR / "frame-####.png"))
 
     if py5.frame_count % 60 == 0:

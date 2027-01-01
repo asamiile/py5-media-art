@@ -35,6 +35,7 @@ def draw():
     py5.push_style()
     py5.fill(10, 5, 20, 30)
     py5.no_stroke()
+    py5.hint(py5.DISABLE_DEPTH_TEST)  # the picture is light on light, and depth from earlier frames would hide new lines
     py5.rect(0, 0, py5.width, py5.height)
     py5.pop_style()
 

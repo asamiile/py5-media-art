@@ -87,12 +87,18 @@ def setup():
         py5.point(py5.random(py5.width), py5.random(py5.height))
     
     py5.blend_mode(py5.ADD)
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
 
 def draw():
     global flow
     flow.update(py5.frame_count)
     
     # Prismatic Palette: Cyan, Pink, Amber
+    py5.blend_mode(py5.BLEND)  # darken the old trails: under ADD they would grow until all is white
+    py5.no_stroke()
+    py5.fill(2, 4, 12, 16)
+    py5.rect(0, 0, py5.width, py5.height)
+    py5.blend_mode(py5.ADD)
     palette = [
         (0, 255, 255),   # Electric Cyan
         (255, 0, 255),   # Laser Pink
@@ -118,11 +124,14 @@ def draw():
         # Slight spatial shift for the "prismatic" effect
         shift_x = (i - 1) * 1.5
         
-        py5.stroke_weight(1.0)
-        for j in range(len(batch_pos)):
-            py5.stroke(c[0], c[1], c[2], alphas[j])
-            py5.point(batch_pos[j, 0] + shift_x, batch_pos[j, 1])
+        py5.stroke_weight(2.2)
+        for low in range(5, 45, 8):  # one call for each brightness level
+            level = (alphas >= low) & (alphas < low + 8 + (low == 37))
+            py5.stroke(c[0], c[1], c[2], low * 3 + 60)
+            ends = batch_pos[level] + np.array([shift_x, 0], dtype=np.float32)
+            py5.lines(np.hstack([ends - vel[start:end][level], ends]))
 
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
     maybe_save_exit_on_frame(PREVIEW_FRAME, SKETCH_DIR, filename=PREVIEW_FILENAME)
 
 py5.run_sketch()

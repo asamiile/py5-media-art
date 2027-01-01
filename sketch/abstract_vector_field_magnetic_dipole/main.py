@@ -49,10 +49,13 @@ def setup():
     
     # Initial spawn
     reset_particles(np.ones(NUM_PARTICLES, dtype=bool))
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
     
 def draw():
     global pos, vel, age
     # Motion blur instead of clearing
+    if py5.frame_count <= 2:
+        py5.background(5)  # P2D and P3D start with two gray pictures: clear both
     py5.blend_mode(py5.BLEND)
     py5.no_stroke()
     py5.fill(5, 15)
@@ -130,6 +133,7 @@ def draw():
             py5.stroke(hue[i], 80, 80, a)
             py5.line(old_pos[i, 0], old_pos[i, 1], pos[i, 0], pos[i, 1])
 
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
     py5.save_frame(str(FRAMES_DIR / "frame-####.png"))
 
     if py5.frame_count % 60 == 0:

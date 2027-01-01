@@ -29,14 +29,18 @@ def setup():
     py5.pixel_density(1)
     FRAMES_DIR.mkdir(exist_ok=True)
     py5.color_mode(py5.HSB, 360, 100, 100, 255)
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
 
 def draw():
     # Motion blur trail effect
+    if py5.frame_count <= 2:
+        py5.background(5, 5, 10)  # P2D and P3D start with two gray pictures: clear both
     py5.blend_mode(py5.BLEND)
     py5.no_stroke()
     py5.fill(5, 5, 10, 40)
     py5.push_matrix()
     py5.translate(0, 0, -500) # Draw background plane far back
+    py5.hint(py5.DISABLE_DEPTH_TEST)  # the picture is light on light, and depth from earlier frames would hide new lines
     py5.rect(-py5.width*2, -py5.height*2, py5.width*4, py5.height*4)
     py5.pop_matrix()
     
@@ -82,6 +86,7 @@ def draw():
             
         py5.end_shape()
 
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
     py5.save_frame(str(FRAMES_DIR / "frame-####.png"))
 
 

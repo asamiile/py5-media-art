@@ -80,6 +80,7 @@ def setup():
     py5.size(*SIZE, py5.P2D)
     py5.background(5, 2, 10)
     init_particles()
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
 
 def draw():
     update_physics()
@@ -102,12 +103,13 @@ def draw():
         start = i * batch_size
         end = (i + 1) * batch_size
         c = colors[start]
-        py5.stroke(c[0]*255, c[1]*255, c[2]*255, 25) # Safe alpha
-        py5.stroke_weight(1.2)
+        py5.stroke(c[0]*255, c[1]*255, c[2]*255, 95) # Safe alpha
+        py5.stroke_weight(2.4)
         py5.points(pos[start:end])
     
     py5.pop_matrix()
     
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
     py5.save_frame(str(FRAMES_DIR / "frame-####.png"))
 
     if py5.frame_count >= TOTAL_FRAMES:

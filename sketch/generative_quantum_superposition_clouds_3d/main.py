@@ -30,15 +30,19 @@ def setup():
     py5.pixel_density(1)
     py5.color_mode(py5.HSB, 360, 100, 100, 255)
     FRAMES_DIR.mkdir(exist_ok=True)
-    py5.background(5, 5, 10)
+    py5.background(240, 60, 4)
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
 
 def draw():
+    if py5.frame_count <= 2:
+        py5.background(240, 60, 4)  # P2D and P3D start with two gray pictures: clear both
     # Very slow fade to allow cloud build up but not completely infinite
     py5.blend_mode(py5.BLEND)
     py5.no_stroke()
-    py5.fill(5, 5, 10, 5)
+    py5.fill(240, 60, 4, 14)
     py5.push_matrix()
     py5.translate(0, 0, -1000)
+    py5.hint(py5.DISABLE_DEPTH_TEST)  # or it hides everything behind it
     py5.rect(-SIZE[0], -SIZE[1], SIZE[0]*3, SIZE[1]*3)
     py5.pop_matrix()
     
@@ -52,7 +56,7 @@ def draw():
     py5.rotate_x(time_val * 0.3)
     py5.rotate_z(time_val * 0.2)
     
-    py5.stroke_weight(2)
+    py5.stroke_weight(5)
     
     # Generate point cloud
     for _ in range(NUM_POINTS_PER_FRAME):
@@ -69,7 +73,7 @@ def draw():
         nz = py5.cos(phi)
         
         # Use noise to determine density/probability
-        n = py5.os_noise(nx * 2, ny * 2, nz * 2 + time_val)
+        n = py5.os_noise(nx * 2, ny * 2, nz * 2 + time_val) * 0.5 + 0.5  # os_noise goes from -1 to 1
         
         # Only draw if probability threshold met, creating cloud shapes
         if random.random() < n * n * 2: # Squaring makes it more localized
@@ -82,9 +86,10 @@ def draw():
             
             hue = (200 + n * 100 + time_val * 20) % 360
             
-            py5.stroke(hue, 80, 100, 15)
+            py5.stroke(hue, 85, 100, 90)
             py5.point(x, y, z)
 
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
     py5.save_frame(str(FRAMES_DIR / "frame-####.png"))
 
 

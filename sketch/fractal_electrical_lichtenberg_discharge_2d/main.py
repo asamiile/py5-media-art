@@ -78,7 +78,9 @@ def draw():
     # Fade background slightly for glowing trails to die down
     py5.fill(8, 6, 8, 10)
     py5.no_stroke()
+    py5.blend_mode(py5.BLEND)  # darken: under ADD this would brighten until all is white
     py5.rect(0, 0, py5.width, py5.height)
+    py5.blend_mode(py5.ADD)
     
     py5.blend_mode(py5.ADD)
     

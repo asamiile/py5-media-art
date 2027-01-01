@@ -32,7 +32,7 @@ beta = 8.0 / 3.0
 
 # Arrays for particles
 # x, y, z
-pos = np.random.uniform(-10, 10, (NUM_PARTICLES, 3)).astype(np.float32)
+pos = np.random.uniform(-25, 25, (NUM_PARTICLES, 3)).astype(np.float32)
 colors = np.zeros((NUM_PARTICLES,), dtype=np.float32)
 
 def setup():
@@ -40,12 +40,16 @@ def setup():
     py5.pixel_density(1)
     py5.color_mode(py5.HSB, 360, 100, 100, 100)
     FRAMES_DIR.mkdir(exist_ok=True)
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
     
 def draw():
     # Additive blending motion blur trick
+    if py5.frame_count <= 2:
+        py5.background(0, 0, 0)  # P2D and P3D start with two gray pictures: clear both
     py5.blend_mode(py5.BLEND)
     py5.no_stroke()
-    py5.fill(0, 0, 0, 20)
+    py5.fill(0, 0, 0, 30)
+    py5.hint(py5.DISABLE_DEPTH_TEST)  # the picture is light on light, and depth from earlier frames would hide new lines
     py5.rect(0, 0, py5.width, py5.height)
     
     py5.blend_mode(py5.ADD)
@@ -66,7 +70,7 @@ def draw():
     
     # Update colors based on speed
     speed = np.sqrt(dx**2 + dy**2 + dz**2)
-    colors = (colors + speed * 1000 + py5.frame_count) % 360
+    colors = (190 + speed * 75 + py5.frame_count * 0.3) % 360  # color by speed: random hues add up to white
     
     py5.translate(py5.width / 2, py5.height / 2, 0)
     
@@ -77,17 +81,18 @@ def draw():
     
     # The Lorenz attractor is small, scale it up to fit the screen
     # Also offset Z to center the two "butterfly wings"
-    py5.scale(15)
+    py5.scale(py5.height / 62)
     py5.translate(0, 0, -25)
     
     # Draw points
-    py5.stroke_weight(2)
+    py5.stroke_weight(4 / (py5.height / 62))  # scale() makes dots thicker too
     py5.begin_shape(py5.POINTS)
     for i in range(NUM_PARTICLES):
-        py5.stroke(colors[i], 90, 100, 40)
+        py5.stroke(colors[i], 88, 95, 34)
         py5.vertex(pos[i, 0], pos[i, 1], pos[i, 2])
     py5.end_shape()
 
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
     py5.save_frame(str(FRAMES_DIR / "frame-####.png"))
 
     if py5.frame_count % 60 == 0:

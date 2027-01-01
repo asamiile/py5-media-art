@@ -33,16 +33,21 @@ def setup():
     global points, num_points, dt
     num_points = 50000
     # Start all points close to each other
-    points = np.random.randn(num_points, 3) * 0.1
+    points = np.random.randn(num_points, 3) * 8.0  # a wide cloud: a tight one stays one dot for seconds
     points[:, 0] += 0.1
     points[:, 1] += 0.1
     points[:, 2] += 20.0
     dt = 0.008
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
 
 def draw():
     # Fading background for trails
+    if py5.frame_count <= 2:
+        py5.background(0, 0, 5)  # P2D and P3D start with two gray pictures: clear both
     py5.blend_mode(py5.BLEND)
-    py5.fill(0, 0, 5, 20)
+    py5.no_stroke()
+    py5.fill(0, 0, 5, 32)
+    py5.hint(py5.DISABLE_DEPTH_TEST)  # the picture is light on light, and depth from earlier frames would hide new lines
     py5.rect(0, 0, py5.width, py5.height)
     
     py5.blend_mode(py5.ADD)
@@ -72,25 +77,26 @@ def draw():
     py5.rotate_x(0.3 + np.sin(t*0.5)*0.2)
     py5.rotate_z(np.cos(t*0.7)*0.1)
     
-    py5.scale(18)
+    py5.scale(py5.height / 62)
     
     # Offset attractor to center
     py5.translate(0, 0, -25)
     
-    py5.stroke_weight(2)
+    py5.stroke_weight(4 / (py5.height / 62))  # scale() makes dots thicker too
     
     # Draw points
     py5.begin_shape(py5.POINTS)
     for i in range(num_points):
         # Color based on speed and z-position
         speed = np.sqrt(dx[i]**2 + dy[i]**2 + dz[i]**2)
-        hue = (180 + speed * 0.8 + z[i] * 5 + t * 50) % 360
-        py5.stroke(hue, 80, 100, 30)
+        hue = (180 + speed * 0.5 + z[i] * 2 + t * 50) % 360
+        py5.stroke(hue, 88, 95, 24)
         py5.vertex(x[i], y[i], z[i])
     py5.end_shape()
 
     py5.pop_matrix()
 
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
     py5.save_frame(str(FRAMES_DIR / "frame-####.png"))
 
 

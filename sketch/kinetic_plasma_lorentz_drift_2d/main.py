@@ -34,8 +34,9 @@ def setup():
     py5.pixel_density(1)
     FRAMES_DIR.mkdir(exist_ok=True)
     
-    global pos, vel, q, W, H
-    W, H = SIZE
+    global pos, vel, q, W, H, glow
+    W, H = SIZE[0] // 2, SIZE[1] // 2  # simulated small and enlarged, or single 4K pixels are too faint
+    glow = np.zeros((H, W, 3), dtype=np.float32)
     
     pos = np.random.uniform(0, max(W, H), (NUM_PARTICLES, 2)).astype(np.float32)
     pos[:, 0] = pos[:, 0] % W
@@ -59,8 +60,8 @@ def step_physics(t):
     # 1. Evaluate E(x, y) and B(x, y) at particle positions
     # Electric Field: E = -Grad(V). Let V be a slow undulating landscape
     # V(x, y) = sin(x*0.01 + t) * cos(y*0.01 - t*0.5)
-    Ex = -0.01 * np.cos(x*0.005 + t) * np.cos(y*0.005 - t*0.5) * 10.0
-    Ey =  0.01 * np.sin(x*0.005 + t) * np.sin(y*0.005 - t*0.5) * 10.0
+    Ex = -0.01 * np.cos(x*0.005 + t) * np.cos(y*0.005 - t*0.5) * 5000.0
+    Ey =  0.01 * np.sin(x*0.005 + t) * np.sin(y*0.005 - t*0.5) * 5000.0
     
     # Add a strong radial electric field pulling to the center so they don't all fly away
     cx, cy = W/2, H/2
@@ -108,6 +109,7 @@ def step_physics(t):
     pos[:, 1] = pos[:, 1] % H
 
 def draw():
+    global glow
     global pos, vel
     
     t = py5.frame_count * 0.02
@@ -116,39 +118,20 @@ def draw():
     for _ in range(STEPS_PER_FRAME):
         step_physics(t)
         
-    py5.load_np_pixels()
-    
-    # Motion blur / fade
-    pixels = py5.np_pixels
-    pixels[:, :, 1:] = (pixels[:, :, 1:].astype(np.uint16) * 220 // 256).astype(np.uint8)
-    
-    sx = pos[:, 0].astype(np.int32)
-    sy = pos[:, 1].astype(np.int32)
-    
-    # Ensure perfectly in bounds
-    valid = (sx >= 0) & (sx < W) & (sy >= 0) & (sy < H)
-    sx = sx[valid]
-    sy = sy[valid]
-    q_valid = q[valid]
-    
-    # Positive charges are Cyan (0, 255, 255), Negative are Magenta (255, 0, 255)
-    # Brightness based on kinetic energy
-    v_mag = np.sqrt(vel[valid, 0]**2 + vel[valid, 1]**2)
-    intensity = np.clip(v_mag * 30.0 + 50.0, 0, 255).astype(np.uint8)
-    
-    vr = np.where(q_valid < 0, intensity, 0).astype(np.uint8) # Magenta R
-    vg = np.where(q_valid > 0, intensity, 0).astype(np.uint8) # Cyan G
-    vb = intensity # Both have B
-    
-    flat_indices = sy * W + sx
-    flat_pixels = pixels.reshape(-1, 4)
-    
-    # Additive blend
-    flat_pixels[flat_indices, 1] = np.clip(flat_pixels[flat_indices, 1].astype(np.uint16) + vr, 0, 255).astype(np.uint8)
-    flat_pixels[flat_indices, 2] = np.clip(flat_pixels[flat_indices, 2].astype(np.uint16) + vg, 0, 255).astype(np.uint8)
-    flat_pixels[flat_indices, 3] = np.clip(flat_pixels[flat_indices, 3].astype(np.uint16) + vb, 0, 255).astype(np.uint8)
-    
-    py5.update_np_pixels()
+    sx = np.clip(pos[:, 0].astype(np.int32), 0, W - 1)
+    sy = np.clip(pos[:, 1].astype(np.int32), 0, H - 1)
+    light = np.clip(np.hypot(vel[:, 0], vel[:, 1]) * 4.0 + 12.0, 0, 90)
+    cells = sy * W + sx
+    plus = np.bincount(cells[q > 0], light[q > 0], W * H).reshape(H, W)
+    minus = np.bincount(cells[q < 0], light[q < 0], W * H).reshape(H, W)
+    glow *= 0.86
+    glow += np.stack([minus, plus * 0.9, (plus + minus) * 0.8], axis=2)  # magenta and cyan
+    img = py5.create_image(W, H, py5.RGB)
+    img.load_np_pixels()
+    img.np_pixels[:, :, 0] = 255
+    img.np_pixels[:, :, 1:] = np.clip(glow, 0, 255).astype(np.uint8)
+    img.update_np_pixels()
+    py5.image(img, 0, 0, py5.width, py5.height)
 
     py5.save_frame(str(FRAMES_DIR / "frame-####.png"))
 

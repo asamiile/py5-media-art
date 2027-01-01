@@ -30,13 +30,14 @@ def setup():
     FRAMES_DIR.mkdir(exist_ok=True)
     py5.background(0)
     py5.blend_mode(py5.ADD)
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
 
 def draw_branch(len, depth, max_depth, t):
     if depth == 0:
         return
         
     hue = (150 + depth * 20 + t * 50) % 360
-    py5.stroke(hue, 80, 90, 80)
+    py5.stroke(hue, 80, 90, 55)
     
     # Pulse thickness and length
     weight = max(1, depth * 1.5 + py5.sin(t * 3 + depth) * 2)
@@ -47,8 +48,8 @@ def draw_branch(len, depth, max_depth, t):
     
     py5.translate(0, -current_len, 0)
     
-    sway_x = py5.os_noise(depth * 0.1, t) * py5.PI / 4 - py5.PI / 8
-    sway_z = py5.os_noise(depth * 0.1 + 100, t) * py5.PI / 4 - py5.PI / 8
+    sway_x = py5.os_noise(depth * 0.1, t) * py5.PI / 8
+    sway_z = py5.os_noise(depth * 0.1 + 100, t) * py5.PI / 8
     
     for angle in [py5.PI / 4, -py5.PI / 4]:
         py5.push_matrix()
@@ -59,9 +60,13 @@ def draw_branch(len, depth, max_depth, t):
         py5.pop_matrix()
 
 def draw():
+    if py5.frame_count <= 2:
+        py5.background(0)  # P2D and P3D start with two gray pictures: clear both
     py5.blend_mode(py5.BLEND)
     py5.no_stroke()
     py5.fill(0, 30)
+    py5.hint(py5.DISABLE_DEPTH_TEST)  # the picture is light on light, and depth from earlier frames would hide new lines
+    py5.camera()  # the camera of the last frame would leave part of the picture uncovered
     py5.rect(0, 0, py5.width, py5.height)
     
     py5.blend_mode(py5.ADD)
@@ -69,8 +74,8 @@ def draw():
     t = py5.frame_count * 0.02
     
     py5.camera(
-        py5.width/2 + py5.cos(t) * 1200, py5.height/2 - 600 + py5.sin(t*0.5)*200, py5.height/2 + py5.sin(t) * 1200,
-        py5.width/2, py5.height/2 - 400, 0,
+        py5.width/2 + py5.cos(t) * 1200, py5.height/2 - 100 + py5.sin(t*0.5)*200, py5.height/2 + py5.sin(t) * 1200,
+        py5.width/2, py5.height/2 + 100, 0,
         0, 1, 0
     )
     
@@ -88,6 +93,7 @@ def draw():
     if py5.frame_count % 60 == 0:
         py5.load_np_pixels()
 
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
     py5.save_frame(str(FRAMES_DIR / "frame-####.png"))
 
     if py5.frame_count % 60 == 0:

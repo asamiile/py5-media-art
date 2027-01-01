@@ -65,7 +65,7 @@ nz = bx * ty - by * tx
 
 # offsets for the tube
 angles = np.random.uniform(0, 2 * np.pi, NUM_POINTS)
-radii = np.random.uniform(0, 80, NUM_POINTS)
+radii = np.random.uniform(0, 26, NUM_POINTS)
 
 def setup():
     py5.size(*SIZE, py5.P3D)
@@ -73,15 +73,18 @@ def setup():
     FRAMES_DIR.mkdir(exist_ok=True)
     py5.color_mode(py5.HSB, 360, 100, 100, 100)
     py5.background(0)
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
 
 def draw():
     # Motion blur using semi-transparent background
+    if py5.frame_count <= 2:
+        py5.background(0, 0, 0)  # P2D and P3D start with two gray pictures: clear both
     py5.push_matrix()
-    py5.reset_matrix()
     py5.no_lights()
     py5.blend_mode(py5.BLEND)
-    py5.fill(0, 0, 0, 20)  # Moderate fade
+    py5.fill(0, 0, 0, 30)  # Moderate fade
     py5.no_stroke()
+    py5.hint(py5.DISABLE_DEPTH_TEST)  # the picture is light on light, and depth from earlier frames would hide new lines
     py5.rect(0, 0, py5.width, py5.height)
     py5.pop_matrix()
 
@@ -89,16 +92,17 @@ def draw():
     
     time = py5.frame_count * 0.015
     
+    py5.scale(py5.height / 1050)
     py5.rotate_x(time * 0.5)
     py5.rotate_y(time * 0.7)
     py5.rotate_z(time * 0.3)
     
     py5.blend_mode(py5.ADD)
-    py5.stroke_weight(3)
+    py5.stroke_weight(2)
     
     # Calculate noise-based displacement
     # To keep it fast, we add a simple global sine displacement + noise on radii
-    dynamic_radii = radii + 40 * np.sin(t_vals * 15 + time * 5)
+    dynamic_radii = radii + 12 * np.sin(t_vals * 15 + time * 5)
     
     # Apply orthonormal basis to get 3D tube coordinates
     ox = nx * np.cos(angles) + bx * np.sin(angles)
@@ -113,13 +117,14 @@ def draw():
     for i in range(NUM_POINTS):
         # Color based on position in the knot (t_vals) and depth
         h = (t_vals[i] * 60 + time * 50 + final_z[i] * 0.2) % 360
-        s = 80
+        s = 92
         b = 90
         
-        py5.stroke(h, s, b, 70)
+        py5.stroke(h, s, b, 30)
         py5.vertex(final_x[i], final_y[i], final_z[i])
     py5.end_shape()
 
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
     py5.save_frame(str(FRAMES_DIR / "frame-####.png"))
 
     if py5.frame_count % 60 == 0:

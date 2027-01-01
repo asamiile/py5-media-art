@@ -23,7 +23,7 @@ PREVIEW_SIZE, OUTPUT_SIZE, SIZE = get_sizes()
 # Simulation constants
 RES = 20  # 20^3 = 8,000 nodes
 NUM_STARS = 10_000
-SPACING = 30.0
+SPACING = 42.0
 
 # State
 nodes_base = None
@@ -111,11 +111,11 @@ def draw():
             if i > 3: h = 45  # Gold for max strain
             
             s = 70 + i * 5
-            b = 40 + i * 12
-            alpha = 30 + i * 15
+            b = 70 + i * 7
+            alpha = 60 + i * 10
             
             py5.stroke(h, s, b, alpha)
-            py5.stroke_weight(1.0 + i * 0.5)
+            py5.stroke_weight(8 + i * 3)
             py5.points(nodes_curr[mask])
 
     # Save frame

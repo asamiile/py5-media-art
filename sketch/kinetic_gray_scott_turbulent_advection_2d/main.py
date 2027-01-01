@@ -173,7 +173,7 @@ def draw():
     img = py5.create_image(GRID_W, GRID_H, py5.ARGB)
     img.load_np_pixels()
     img.np_pixels[:] = packed
-    img.update_pixels()
+    img.update_np_pixels()
     
     # Render upscaled image
     py5.image(img, 0, 0, *SIZE)

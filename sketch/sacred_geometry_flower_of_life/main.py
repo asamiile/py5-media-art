@@ -60,7 +60,9 @@ def draw():
     py5.blend_mode(py5.BLEND)
     py5.no_stroke()
     py5.fill(5, 5, 15, 30)
+    py5.hint(py5.DISABLE_DEPTH_TEST)  # or it hides everything behind it
     py5.rect(0, 0, py5.width, py5.height)
+    py5.hint(py5.ENABLE_DEPTH_TEST)
     
     py5.blend_mode(py5.ADD)
     py5.no_fill()

@@ -33,7 +33,7 @@ def setup():
     py5.no_fill()
 
 def draw():
-    py5.background(0, 0, 0, 15)
+    py5.background(0, 0, 0)
     py5.translate(py5.width / 2, py5.height / 2)
     
     t = py5.frame_count / FPS
@@ -55,12 +55,12 @@ def draw():
     lat_steps = 60
     lon_steps = 60
     
-    py5.stroke_weight(2)
+    py5.stroke_weight(4)
     
     for i in range(lat_steps + 1):
         lat = py5.remap(i, 0, lat_steps, 0, py5.PI)
         
-        py5.begin_shape(py5.LINE_STRIP)
+        py5.begin_shape()
         for j in range(lon_steps + 1):
             lon = py5.remap(j, 0, lon_steps, 0, py5.TWO_PI)
             
@@ -91,7 +91,7 @@ def draw():
             
             # Color
             hue = (200 + y_rot_x * 0.2 + t * 50) % 360
-            py5.stroke(hue, 80, 80, 40)
+            py5.stroke(hue, 75, 95, 75)
             
             # Project
             py5.vertex(x_rot_y, y_rot_x)

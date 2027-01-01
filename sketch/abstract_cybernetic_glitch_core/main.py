@@ -41,7 +41,6 @@ def setup():
 def draw():
     # Subtle blur instead of pure ADD
     py5.push_matrix()
-    py5.reset_matrix()
     py5.no_lights()
     py5.fill(0, 0, 0, 15)  # semi-transparent black for motion blur
     py5.no_stroke()

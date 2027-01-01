@@ -59,6 +59,7 @@ def setup():
     py5.color_mode(py5.HSB, 360, 100, 100, 100)
     FRAMES_DIR.mkdir(exist_ok=True)
     py5.background(10)
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
     
 def draw():
     global px, py_pos, vx, vy
@@ -67,6 +68,7 @@ def draw():
     py5.blend_mode(py5.BLEND)
     py5.no_stroke()
     py5.fill(5, 10)
+    py5.hint(py5.DISABLE_DEPTH_TEST)  # or it hides everything behind it
     py5.rect(0, 0, py5.width, py5.height)
     
     py5.blend_mode(py5.ADD)
@@ -117,6 +119,7 @@ def draw():
     py5.stroke(hue, 90, 100, 30)
     py5.points(coords)
 
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
     py5.save_frame(str(FRAMES_DIR / "frame-####.png"))
 
     if py5.frame_count % 60 == 0:

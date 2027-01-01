@@ -30,7 +30,6 @@ def setup():
     py5.size(*SIZE, py5.P3D)
     py5.pixel_density(1)
     py5.background(0)
-    py5.blend_mode(py5.ADD)
     FRAMES_DIR.mkdir(exist_ok=True)
     
     # Initialize 3000 moss spore particles
@@ -52,7 +51,12 @@ def setup():
 
 def draw():
     # We do not clear background to leave trails (moss growth)
+    if py5.frame_count <= 2:
+        py5.background(0)  # P2D and P3D start with two gray pictures: clear both
+    py5.hint(py5.DISABLE_DEPTH_TEST)  # the picture is light on light, and depth from earlier frames would hide new lines
+    py5.blend_mode(py5.ADD)
     py5.translate(py5.width / 2, py5.height / 2, 0)
+    py5.scale(py5.height / 900)
     
     # Slow rotation
     py5.rotate_y(py5.frame_count * 0.002)
@@ -96,7 +100,7 @@ def draw():
             b = 0.15 # Low brightness, additive blending will accumulate
             
             py5.stroke(h, s, b, 0.4)
-            py5.stroke_weight(2)
+            py5.stroke_weight(1.5)
             
             py5.begin_shape(py5.LINES)
             py5.vertex(old_pos[0], old_pos[1], old_pos[2])
@@ -114,6 +118,7 @@ def draw():
                     'hue': p['hue'] + random.uniform(-0.05, 0.05)
                 })
 
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
     py5.save_frame(str(FRAMES_DIR / "frame-####.png"))
 
 

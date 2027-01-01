@@ -47,7 +47,7 @@ class Particle:
         angle = py5.os_noise(self.x * 0.002, self.y * 0.002, time_val * 0.5 + self.time_offset) * py5.TWO_PI * 4
         
         # Velocity
-        speed = 5
+        speed = 9
         self.x += py5.cos(angle) * speed
         self.y += py5.sin(angle) * speed
         
@@ -60,7 +60,7 @@ class Particle:
 
     def draw(self, time_val):
         hue = (self.base_hue + time_val * 20) % 360
-        py5.stroke(hue, 80, 100, 15) # Very low alpha for silk effect
+        py5.stroke(hue, 70, 100, 120) # Very low alpha for silk effect
         py5.line(self.px, self.py, self.x, self.y)
 
 particles = []
@@ -73,15 +73,18 @@ def setup():
     
     for _ in range(NUM_PARTICLES):
         particles.append(Particle())
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
 
 def draw():
     # Gradual fade for motion trails instead of clear
     py5.no_stroke()
-    py5.fill(0, 0, 5, 10)
+    py5.fill(235, 70, 5, 14)
+    py5.blend_mode(py5.BLEND)  # darken: under ADD this would brighten until all is white
     py5.rect(0, 0, SIZE[0], SIZE[1])
+    py5.blend_mode(py5.ADD)
     
     py5.blend_mode(py5.ADD)
-    py5.stroke_weight(2)
+    py5.stroke_weight(4)
     
     time_val = py5.frame_count * 0.01
     
@@ -91,6 +94,7 @@ def draw():
 
     py5.blend_mode(py5.BLEND)
 
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
     py5.save_frame(str(FRAMES_DIR / "frame-####.png"))
 
 

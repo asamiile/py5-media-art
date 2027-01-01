@@ -36,7 +36,7 @@ class Star:
 
 stars = []
 grid_size = 20
-spacing = 40
+spacing = 105
 
 def setup():
     py5.size(*SIZE, py5.P3D)
@@ -65,23 +65,23 @@ def draw():
     
     # Pulsating gravity wells
     time_factor = py5.frame_count * 0.05
-    well1_x = math.sin(time_factor) * 300
-    well1_y = math.cos(time_factor * 1.3) * 300
-    well1_z = math.sin(time_factor * 0.8) * 300
+    well1_x = math.sin(time_factor) * 800
+    well1_y = math.cos(time_factor * 1.3) * 800
+    well1_z = math.sin(time_factor * 0.8) * 800
     
-    well2_x = math.cos(time_factor * 1.1) * 300
-    well2_y = math.sin(time_factor * 0.9) * 300
-    well2_z = math.cos(time_factor * 1.5) * 300
+    well2_x = math.cos(time_factor * 1.1) * 800
+    well2_y = math.sin(time_factor * 0.9) * 800
+    well2_z = math.cos(time_factor * 1.5) * 800
     
-    py5.stroke_weight(2)
+    py5.stroke_weight(13)
     
     for s in stars:
         # Calculate pull from wells
         d1 = math.sqrt((s.ox - well1_x)**2 + (s.oy - well1_y)**2 + (s.oz - well1_z)**2)
         d2 = math.sqrt((s.ox - well2_x)**2 + (s.oy - well2_y)**2 + (s.oz - well2_z)**2)
         
-        pull1 = 5000 / (d1 + 10)
-        pull2 = 5000 / (d2 + 10)
+        pull1 = 45000 / (d1 + 10)
+        pull2 = 45000 / (d2 + 10)
         
         dx1 = (well1_x - s.ox) / (d1 + 1) * pull1
         dy1 = (well1_y - s.oy) / (d1 + 1) * pull1
@@ -97,7 +97,7 @@ def draw():
         
         # Color based on displacement
         disp = math.sqrt((s.x - s.ox)**2 + (s.y - s.oy)**2 + (s.z - s.oz)**2)
-        alpha = py5.remap(disp, 0, 100, 50, 255)
+        alpha = py5.remap(min(disp, 320), 0, 320, 90, 255)
         
         sat = 100 if s.hue != 0 else 0
         py5.stroke(s.hue, sat, 100, alpha)

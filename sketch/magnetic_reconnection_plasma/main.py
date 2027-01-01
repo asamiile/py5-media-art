@@ -47,6 +47,7 @@ def setup():
     
     reset_particles(np.ones(NUM_PARTICLES, dtype=bool))
     py5.background(5, 0, 10)
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
 
 def get_magnetic_field(x, y, t):
     # Normalized coordinates
@@ -85,6 +86,8 @@ def get_magnetic_field(x, y, t):
 def draw():
     global pos, vel, age
     
+    if py5.frame_count <= 2:
+        py5.background(5, 0, 10)  # P2D and P3D start with two gray pictures: clear both
     py5.blend_mode(py5.BLEND)
     py5.no_stroke()
     py5.fill(5, 0, 10, 20)
@@ -146,9 +149,9 @@ def draw():
     curr_b = pixels[py_coords, px, 3]
     
     # Add and clip
-    new_r = np.clip(curr_r.astype(np.float32) + r_add * 0.1, 0, 255).astype(np.uint8)
-    new_g = np.clip(curr_g.astype(np.float32) + g_add * 0.1, 0, 255).astype(np.uint8)
-    new_b = np.clip(curr_b.astype(np.float32) + b_add * 0.1, 0, 255).astype(np.uint8)
+    new_r = np.clip(curr_r.astype(np.float32) + r_add * 0.75, 0, 255).astype(np.uint8)
+    new_g = np.clip(curr_g.astype(np.float32) + g_add * 0.75, 0, 255).astype(np.uint8)
+    new_b = np.clip(curr_b.astype(np.float32) + b_add * 0.75, 0, 255).astype(np.uint8)
     
     pixels[py_coords, px, 0] = 255
     pixels[py_coords, px, 1] = new_r
@@ -157,6 +160,7 @@ def draw():
     
     py5.update_np_pixels()
     
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
     py5.save_frame(str(FRAMES_DIR / "frame-####.png"))
 
     if py5.frame_count % 60 == 0:

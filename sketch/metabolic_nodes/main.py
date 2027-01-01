@@ -37,9 +37,9 @@ class Node:
         
         py5.color_mode(py5.HSB, 360, 100, 100, 100)
         hue = py5.remap(self.pulse, 0, 1, 190, 280) # Cyan to Amethyst
-        py5.fill(hue, 60, 100, 10 + self.pulse * 40)
+        py5.fill(hue, 60, 100, 70 + self.pulse * 30)
         py5.no_stroke()
-        py5.sphere(5 + self.pulse * 10)
+        py5.sphere(13 + self.pulse * 24)
         
         py5.color_mode(py5.RGB, 255, 255, 255, 255)
         py5.pop_matrix()
@@ -66,7 +66,7 @@ class Pulse:
         py5.translate(*p)
         py5.fill(0, 255, 255, 200)
         py5.no_stroke()
-        py5.sphere(3)
+        py5.sphere(9)
         py5.pop_matrix()
 
 nodes = []
@@ -113,7 +113,7 @@ def draw():
         py5.push_matrix()
         py5.translate(sx, sy, sz)
         py5.fill(255, s_alpha)
-        py5.box(2)
+        py5.box(5)
         py5.pop_matrix()
 
     # 3. Update/Draw Pulses
@@ -134,8 +134,8 @@ def draw():
     for n in nodes:
         n.draw(t)
         for target in n.connections:
-            py5.stroke(255, 50)
-            py5.stroke_weight(0.5)
+            py5.stroke(110, 190, 255, 120)
+            py5.stroke_weight(1.8)
             py5.line(*n.pos, *target.pos)
 
     # 5. Capture

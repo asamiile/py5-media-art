@@ -46,11 +46,10 @@ def draw():
     
     # Motion Blur
     py5.push_style()
-    py5.fill(0, 0, 0, 30)
+    py5.fill(0, 0, 0, 14)
     py5.no_stroke()
-    py5.hint(py5.DISABLE_DEPTH_TEST)
+    py5.hint(py5.DISABLE_DEPTH_TEST)  # the picture is light on light, and depth from earlier frames would hide new lines
     py5.rect(0, 0, py5.width, py5.height)
-    py5.hint(py5.ENABLE_DEPTH_TEST)
     py5.pop_style()
 
     t = py5.frame_count * 0.015
@@ -58,12 +57,13 @@ def draw():
     py5.push_matrix()
     py5.translate(py5.width / 2, py5.height / 2, -200)
     # Isometric camera setup
+    py5.scale(py5.height / 1250)
     py5.rotate_x(py5.asin(1 / py5.sqrt(3)))
     py5.rotate_y(py5.QUARTER_PI + t * 0.2)
     
     py5.blend_mode(py5.ADD)
     
-    py5.stroke_weight(2)
+    py5.stroke_weight(6)
     
     grid_snap = 20.0
     

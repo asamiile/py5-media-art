@@ -49,6 +49,8 @@ class DataDrop:
             self.reset()
             
     def draw(self):
+        if py5.frame_count <= 2:
+            py5.background(0, 0, 0)  # P2D and P3D start with two gray pictures: clear both
         py5.stroke(self.hue, 80, 100)
         py5.stroke_weight(self.weight)
         py5.line(self.x, self.y, self.x, self.y - self.length)
@@ -68,6 +70,7 @@ def setup():
     
     for _ in range(150):
         drops.append(DataDrop())
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
 
 def draw():
     # Motion blur / trailing
@@ -82,6 +85,7 @@ def draw():
         d.update()
         d.draw()
 
+    py5.blend_mode(py5.BLEND)  # or the next frame adds this whole picture to itself, until all is white
     py5.save_frame(str(FRAMES_DIR / "frame-####.png"))
 
 

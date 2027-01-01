@@ -1,6 +1,6 @@
 # tidal_wave_propagation
 
-![Preview](tidal_wave_propagation_p1.png)
+![Preview](tidal_wave_propagation.png)
 
 ## Metadata
 - **Date**: 2026-05-17

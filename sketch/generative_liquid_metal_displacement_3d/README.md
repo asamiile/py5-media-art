@@ -1,6 +1,6 @@
 # generative_liquid_metal_displacement_3d
 
-![Preview](generative_liquid_metal_displacement_3d_p1.png)
+![Preview](generative_liquid_metal_displacement_3d.png)
 
 ## Metadata
 - **Date**: 2026-06-21

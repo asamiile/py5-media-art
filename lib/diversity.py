@@ -202,6 +202,9 @@ class WorkEntry:
     concept: str = ""
     techniques: str = ""
     palette: str = ""
+    genre: str = ""
+    composition: str = ""
+    motion: str = ""
 
 
 @dataclass
@@ -238,12 +241,21 @@ def parse_works_md(works_md_path: Path = WORKS_MD_PATH, limit: int = 60) -> list
                 entry.techniques = line.split(":", 1)[1].strip()
             elif line.startswith("- **Palette**:"):
                 entry.palette = line.split(":", 1)[1].strip()
+            elif line.startswith("- **Genre**:"):
+                entry.genre = line.split(":", 1)[1].strip()
+            elif line.startswith("- **Composition Archetype**:"):
+                entry.composition = line.split(":", 1)[1].strip()
+            elif line.startswith("- **Motion Archetype**:"):
+                entry.motion = line.split(":", 1)[1].strip()
         entries.append(entry)
     return entries
 
 
 def infer_genre(entry: WorkEntry) -> str:
-    """Infer which of the 7 Genre Taxonomy categories a work belongs to."""
+    """The genre recorded in WORKS.md, or a guess from the code and text for older works."""
+    if entry.genre in {name for name, _ in GENRE_TAXONOMY}:
+        return entry.genre
+
     sketch_main = SKETCH_ROOT / entry.name / "main.py"
     if sketch_main.exists():
         head = "\n".join(sketch_main.read_text(encoding="utf-8", errors="replace").splitlines()[:15])
@@ -292,6 +304,11 @@ def extract_subject_tokens(name: str) -> set[str]:
     """Extract meaningful domain tokens from a snake_case work name."""
     parts = [p.lower() for p in name.split("_") if p]
     return {p for p in parts if p not in STOPWORDS and len(p) >= 4}
+
+
+def choose_rotating(options: list[tuple[str, str]], recent: list[str]) -> tuple[str, str]:
+    """Pick a random option that none of the recent works used."""
+    return random.choice([o for o in options if o[0] not in recent] or options)
 
 
 def generate_plan_prescription(recent_count: int = 20) -> str:
@@ -356,8 +373,8 @@ def generate_plan_prescription(recent_count: int = 20) -> str:
     for e in entries[:30]:
         banned_tokens.update(extract_subject_tokens(e.name))
 
-    comp_choice = random.choice(COMPOSITION_ARCHETYPES)
-    motion_choice = random.choice(MOTION_ARCHETYPES)
+    comp_choice = choose_rotating(COMPOSITION_ARCHETYPES, [e.composition for e in recent[:3]])
+    motion_choice = choose_rotating(MOTION_ARCHETYPES, [e.motion for e in recent[:3]])
     tonal_choice = random.choice(TONAL_FAMILIES)
     rec_duration = random.randint(15, 26)
     rec_frames = rec_duration * 60

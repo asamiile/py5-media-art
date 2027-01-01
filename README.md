@@ -76,7 +76,7 @@ flowchart TD
 | Review | Compares the work with published ones; revises it up to 2 times (1 with `lite`), then approves or shelves it | `critic` skill |
 | Document | Writes the work's README, registers it, and archives old entries to `docs/archive/` | `scripts/registry.py archive` |
 | Commit and upload | Pushes to `feature/works-YYYYMMDD`, then sends the outputs to Google Drive | `scripts/upload_to_drive.py` |
-| Contribute | If the work needed a reusable algorithm that [logic-lab](https://github.com/asamiile/logic-lab) lacks, adds it there with a README, test and manifest entry. The files stay uncommitted for you to review | `contribute-logic-lab` skill |
+| Contribute | If the work needed a reusable algorithm that [logic-lab](https://github.com/asamiile/logic-lab) lacks, opens a pull request there with an example, README, test and manifest entry | `contribute-logic-lab` skill |
 
 Everything up to the upload is automatic. Choosing works stays with you. Publishing the chosen ones on YouTube is one command, `/publish-youtube` (see "Publish on YouTube"); Adobe Stock is done by hand or with Claude Desktop.
 

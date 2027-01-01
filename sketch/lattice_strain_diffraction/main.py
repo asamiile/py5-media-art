@@ -17,7 +17,7 @@ FRAMES_DIR = SKETCH_DIR / "frames"
 DURATION_SEC = 10
 FPS = 60
 TOTAL_FRAMES = DURATION_SEC * FPS
-PREVIEW_FILENAME = preview_filename(pattern=1)
+PREVIEW_FILENAME = f"{SKETCH_DIR.name}.png"
 PREVIEW_SIZE, OUTPUT_SIZE, SIZE = get_sizes()
 
 # Simulation constants
@@ -32,6 +32,7 @@ stars = None
 
 def setup():
     py5.size(*SIZE, py5.P3D)
+    py5.pixel_density(1)
     py5.background(0)
     FRAMES_DIR.mkdir(exist_ok=True)
     
@@ -127,7 +128,7 @@ def draw():
             "ffmpeg", "-y", "-r", str(FPS),
             "-i", str(FRAMES_DIR / "frame-%04d.png"),
             "-vcodec", "libx264", "-crf", "28", "-pix_fmt", "yuv420p",
-            str(SKETCH_DIR / "output.mp4"),
+            str(SKETCH_DIR / f"{SKETCH_DIR.name}.mp4"),
         ], check=True)
         mid_frame = TOTAL_FRAMES // 2
         subprocess.run([

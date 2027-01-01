@@ -1,14 +1,12 @@
 """
-Publish works on YouTube (see lib/youtube.py) and prepare them for Adobe Stock (lib/stock.py).
+Publish works on YouTube (see lib/youtube.py). Setup: "Publish on YouTube" in README.md.
 
   uv run --group publish python scripts/publish.py login                     # once: sign in to YouTube
   uv run --group publish python scripts/publish.py youtube WORK [...] --dry-run  # show what would be sent
   uv run --group publish python scripts/publish.py youtube WORK [...]        # upload, only you can see it
   uv run --group publish python scripts/publish.py release WORK [...] --comments-off  # make it public
   uv run --group publish python scripts/publish.py sync                      # record what is public on the channel
-  uv run python scripts/publish.py stock KEYWORDS.json                       # files and CSV for Adobe Stock, in stock/
 
-KEYWORDS.json holds the works and their keywords: {"work_name": "keyword one, keyword two, ..."}.
 Uploads start private because the API cannot turn comments off: that is done in YouTube Studio
 before the release (.agents/skills/publish-youtube/SKILL.md).
 """
@@ -16,10 +14,8 @@ before the release (.agents/skills/publish-youtube/SKILL.md).
 from __future__ import annotations
 
 import argparse
-import json
 import sys
 import tempfile
-from datetime import datetime
 from pathlib import Path
 
 sys.path.append(str(Path(__file__).resolve().parents[1]))
@@ -64,27 +60,6 @@ def release(client, name: str) -> None:
     print(f"{name}: public, https://youtu.be/{earlier['id']}")
 
 
-def stock(keywords: Path, again: bool) -> int:
-    from lib.stock import prepare, write_csv
-
-    out = yt.PROJECT_ROOT / "stock" / datetime.now().strftime("%Y%m%d-%H%M%S")
-    out.mkdir(parents=True)
-    rows, failed = [], []
-    for name, words in json.loads(keywords.read_text(encoding="utf-8")).items():
-        try:
-            rows += prepare(name, words, out, again)
-        except yt.PublishError as exc:
-            failed.append(str(exc))
-    if rows:
-        write_csv(rows, out / "adobe_stock.csv")
-        print(f"{len(rows)} files and adobe_stock.csv: {out}")
-    else:
-        out.rmdir()
-    if failed:
-        print("\nNot completed:\n- " + "\n- ".join(failed))
-    return 1 if failed else 0
-
-
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -101,12 +76,7 @@ def main() -> int:
     comments = rel.add_mutually_exclusive_group(required=True)
     comments.add_argument("--comments-off", action="store_true", help="confirm that comments were turned off in YouTube Studio")
     comments.add_argument("--comments-on", action="store_true", help="release with comments allowed")
-    st = sub.add_parser("stock")
-    st.add_argument("keywords", type=Path, help="JSON file: work name -> comma-separated keywords")
-    st.add_argument("--again", action="store_true", help="prepare although the work is already on Adobe Stock")
     args = parser.parse_args()
-    if args.command == "stock":
-        return stock(args.keywords, args.again)
     if getattr(args, "concept", "") and len(args.works) > 1:
         parser.error("--concept needs exactly one work")
 

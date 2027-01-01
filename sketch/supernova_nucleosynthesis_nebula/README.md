@@ -2,7 +2,7 @@
 
 ### Previews
 - **Original 1080p:**
-  ![Original 1080p](supernova_nucleosynthesis_nebula_p1.png)
+  ![Original 1080p](supernova_nucleosynthesis_nebula.png)
 - **Upgraded 4K:**
   ![Upgraded 4K](supernova_nucleosynthesis_nebula_p2.png)
 

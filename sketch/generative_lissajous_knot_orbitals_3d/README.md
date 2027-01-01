@@ -1,6 +1,6 @@
 # generative_lissajous_knot_orbitals_3d
 
-![Preview](generative_lissajous_knot_orbitals_3d_p1.png)
+![Preview](generative_lissajous_knot_orbitals_3d.png)
 
 ## Metadata
 - **Date**: 2026-06-18

@@ -1,6 +1,6 @@
 # neon_cyber_botanical_vines_3d
 
-![Preview](neon_cyber_botanical_vines_3d_p1.png)
+![Preview](neon_cyber_botanical_vines_3d.png)
 
 ## Metadata
 - **Date**: 2026-06-07

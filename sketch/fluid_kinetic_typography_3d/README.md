@@ -1,6 +1,6 @@
 # fluid_kinetic_typography_3d
 
-![Preview](fluid_kinetic_typography_3d_p1.png)
+![Preview](fluid_kinetic_typography_3d.png)
 
 ## Metadata
 - **Date**: 2026-05-29

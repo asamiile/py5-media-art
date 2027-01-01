@@ -1,6 +1,6 @@
 # cybernetic_bacterial_colony_growth_2d
 
-![Preview](cybernetic_bacterial_colony_growth_2d_p1.png)
+![Preview](cybernetic_bacterial_colony_growth_2d.png)
 
 ## Metadata
 - **Date**: 2026-06-20

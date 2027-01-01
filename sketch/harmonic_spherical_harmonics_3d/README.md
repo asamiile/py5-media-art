@@ -1,6 +1,6 @@
 # harmonic_spherical_harmonics_3d
 
-![Preview](harmonic_spherical_harmonics_3d_p1.png)
+![Preview](harmonic_spherical_harmonics_3d.png)
 
 ## Metadata
 - **Date**: 2026-06-07

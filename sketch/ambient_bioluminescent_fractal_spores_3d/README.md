@@ -1,7 +1,5 @@
 # ambient_bioluminescent_fractal_spores_3d
 
-![Preview](ambient_bioluminescent_fractal_spores_3d_p1.png)
-
 ## Metadata
 - **Date**: 2026-06-20
 - **Theme**: Thousands of tiny bioluminescent spores drifting through a 3D cavern, governed by a fractal flow fie

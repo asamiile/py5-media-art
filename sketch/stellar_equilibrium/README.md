@@ -1,7 +1,5 @@
 # stellar_equilibrium
 
-![Preview](preview_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-04
 - **Theme**: Cosmic energy, physical tension, solar majesty, beautiful night sky.

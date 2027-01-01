@@ -1,7 +1,5 @@
 # ethereal_volumetric_fog_light_beams_3d
 
-![Preview](ethereal_volumetric_fog_light_beams_3d_p1.png)
-
 ## Metadata
 - **Date**: 2026-06-18
 - **Theme**: - **Date**: 2026-06-18 - **Theme**: Glowing orbs illuminating a dense, volumetric fog in 3D space

@@ -1,7 +1,5 @@
 # cyber_rain_caustics
 
-![Preview](cyber_rain_caustics_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-27
 - **Theme**: - **Date**: 2026-05-27 - **Theme**: A stylized top-down view of glowing, neon-colored rain hitting a

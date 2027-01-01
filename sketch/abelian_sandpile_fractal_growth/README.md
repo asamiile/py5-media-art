@@ -1,7 +1,5 @@
 # abelian_sandpile_fractal_growth
 
-![Preview](abelian_sandpile_fractal_growth.png)
-
 ## Metadata
 - **Date**: 2026-06-08
 - **Theme**: The Abelian Sandpile Model is one of the simplest known systems that spontaneously self-organises in

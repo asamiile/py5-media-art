@@ -1,7 +1,5 @@
 # geometric_interference_bloom_3d
 
-![Preview](geometric_interference_bloom_3d_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-25
 - **Theme**: **Date**: 2026-05-25 **Theme**: A microscopic view of an artificial geometric bloom

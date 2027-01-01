@@ -1,7 +1,5 @@
 # vacuum_fluctuations
 
-![Preview](preview_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-05
 - **Theme**: Quantum physics, virtual particles, zero-point energy, beautiful night sky.

@@ -1,7 +1,5 @@
 # stellar_nursery
 
-![Preview](preview.png)
-
 ## Metadata
 - **Date**: 2026-04-26
 - **Theme**: space, astronomy, star formation, emission nebula, cosmos.

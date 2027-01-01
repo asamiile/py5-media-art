@@ -1,7 +1,5 @@
 # chromatic_drift
 
-![Preview](preview.png)
-
 ## Metadata
 - **Date**: 2026-05-02
 - **Theme**: synesthesia, optics, memory, pure abstraction.

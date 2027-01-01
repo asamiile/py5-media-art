@@ -1,7 +1,5 @@
 # kinetic_topographic_gray_scott_3d
 
-![Preview](kinetic_topographic_gray_scott_3d_p1.png)
-
 ## Metadata
 - **Date**: 2026-08-14
 - **Theme**: A living topological landscape of neon lines, breathing and mutating as chemical reaction waves ripple across its peaks and valleys.

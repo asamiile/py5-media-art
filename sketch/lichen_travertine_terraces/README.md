@@ -1,7 +1,5 @@
 # lichen_travertine_terraces
 
-![Preview](lichen_travertine_terraces_p1.png)
-
 ## Metadata
 - **Date**: 2026-11-14
 - **Genre**: Organic / Morphogenesis
@@ -20,4 +18,3 @@ Sweeping diagonally across the entire 3840×2160 canvas, 15 stepped travertine r
 - **Simulation**: Multi-octave fBm + scalloped cusp step quantization and micro-crenulation modulation in GLSL + 32×84 vectorized rimstone ribbon contours in NumPy
 - **Visuals**: Full-bleed diagonal strata (`load_shader` + `draw_fullscreen`), translucent mineral/lichen contour ribbons (`py5.QUADS`), and `PostFX` (`bloom=0.28`, `tonemap=0.94`, `vignette=0.14`, `grain=0.022`)
 - **Animation**: 20s (1200 frames @ 60fps)
-

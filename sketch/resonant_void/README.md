@@ -1,7 +1,5 @@
 # resonant_void
 
-![Preview](preview_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-04
 - **Theme**: Cosmic resonance, gravitational waves, shimmering energy, beautiful night sky.

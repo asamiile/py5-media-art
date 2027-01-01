@@ -1,7 +1,5 @@
 # strange_attractor_manifold
 
-![Preview](strange_attractor_manifold_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-10
 - **Theme**: Chaos theory, strange attractors (Lorenz, Rössler, Thomas), topological manifolds, deterministic chaos, dynamic systems.

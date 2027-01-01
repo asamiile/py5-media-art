@@ -1,7 +1,5 @@
 # city_rain
 
-![Preview](preview.png)
-
 ## Metadata
 - **Date**: 2026-04-26
 - **Theme**: urban, night, atmosphere, rain, reflection, neon.

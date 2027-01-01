@@ -1,7 +1,5 @@
 # hawking_radiation_singularity
 
-![Preview](preview_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-07
 - **Theme**: Black hole evaporation, virtual particle pairs, Hawking radiation, event horizon entropy, beautiful night sky.

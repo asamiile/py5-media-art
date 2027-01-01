@@ -1,7 +1,5 @@
 # generative_liquid_neon_glitch_topography_2d
 
-![Preview](generative_liquid_neon_glitch_topography_2d_p1.png)
-
 ## Metadata
 - **Date**: 2026-06-24
 - **Theme**: A 2D topographical landscape made of liquid neon that glitches out, with sharp geometric displacemen

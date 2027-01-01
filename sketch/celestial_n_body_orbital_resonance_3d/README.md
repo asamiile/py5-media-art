@@ -1,7 +1,5 @@
 # celestial_n_body_orbital_resonance_3d
 
-![Preview](celestial_n_body_orbital_resonance_3d_p1.png)
-
 ## Metadata
 - **Date**: 2026-06-14
 - **Theme**: An animated 15s sequence showing glowing cyan and amber particle paths looping around three massive 

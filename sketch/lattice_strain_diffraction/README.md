@@ -1,7 +1,5 @@
 # lattice_strain_diffraction
 
-![Preview](lattice_strain_diffraction.png)
-
 ## Metadata
 - **Date**: 2026-05-07
 - **Theme**: Crystal lattices, mechanical strain, diffraction patterns, beautiful night sky.

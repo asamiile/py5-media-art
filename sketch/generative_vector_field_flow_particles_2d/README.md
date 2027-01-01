@@ -1,7 +1,5 @@
 # generative_vector_field_flow_particles_2d
 
-![Preview](generative_vector_field_flow_particles_2d_p1.png)
-
 ## Metadata
 - **Date**: 2026-06-18
 - **Theme**: A mesmerizing 2D animation of thousands of particles flowing gracefully through a dynamic vector fie

@@ -1,7 +1,5 @@
 # digital_wireframe_sand_dunes_3d
 
-![Preview](digital_wireframe_sand_dunes_3d_p1.png)
-
 ## Metadata
 - **Date**: 2026-06-07
 - **Theme**: A minimalist landscape of rolling sand dunes made entirely of glowing digital wireframes that shift 

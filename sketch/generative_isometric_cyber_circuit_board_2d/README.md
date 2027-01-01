@@ -1,7 +1,5 @@
 # generative_isometric_cyber_circuit_board_2d
 
-![Preview](generative_isometric_cyber_circuit_board_2d_p1.png)
-
 ## Metadata
 - **Date**: 2026-06-28
 - **Theme**: An isometric view of a massive, glowing futuristic motherboard where neon data packets race along co

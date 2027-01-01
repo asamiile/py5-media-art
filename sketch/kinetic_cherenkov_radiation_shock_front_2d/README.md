@@ -2,8 +2,6 @@
 
 2D electrodynamic and relativistic quantum simulation of **Cherenkov Radiation** and superluminal shock wavefronts in a dielectric medium.
 
-![Preview](kinetic_cherenkov_radiation_shock_front_2d_p1.png)
-
 ## Concept
 
 When a high-energy relativistic charged particle traverses a dielectric medium (such as water) at a velocity $v$ exceeding the local phase velocity of light ($v > c/n$), it ruptures the optical barrier, emitting an electromagnetic shock wave cone known as **Cherenkov Radiation**—the iconic, eerie electric blue glow observed in nuclear reactor cooling pools.

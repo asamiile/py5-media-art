@@ -1,7 +1,5 @@
 # cherenkov_radiation_cone
 
-![Preview](cherenkov_radiation_cone_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-10
 - **Theme**: Cherenkov radiation, particle accelerators, sonic boom of light, nuclear reactors.

@@ -1,7 +1,5 @@
 # kinetic_logistic_cobweb_chaos_3d
 
-![Preview](kinetic_logistic_cobweb_chaos_3d_p1.png)
-
 ## Metadata
 - **Date**: 2026-08-02
 - **Theme**: The period-doubling route to chaos in the logistic map.

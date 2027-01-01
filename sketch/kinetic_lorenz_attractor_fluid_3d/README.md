@@ -1,7 +1,5 @@
 # kinetic_lorenz_attractor_fluid_3d
 
-![Preview](kinetic_lorenz_attractor_fluid_3d.png)
-
 ## Metadata
 - **Date**: 2026-07-24
 - **Theme**: Hundreds of thousands of points flow through the wings of the Lorenz attractor like a glowing fluid, from deep blue through white to red.

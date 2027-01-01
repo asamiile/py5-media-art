@@ -2,8 +2,6 @@
 
 A 4K kinetic visualization of active matter self-organization using the Vicsek flocking model, demonstrating the phase transition from chaotic particle motion to coordinated sweeping swarms.
 
-![Preview](kinetic_vicsek_flocking_transition_2d_p1.png)
-
 ## Concept
 
 The Vicsek model is a simple physicist's model of self-propelled particles showing a flocking phase transition. Particles move at a constant speed, aligning their direction of motion with the average heading of their local neighbors within a radius $R$, subject to added noise:

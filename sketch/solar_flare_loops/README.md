@@ -1,7 +1,5 @@
 # solar_flare_loops
 
-![Preview](preview_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-05
 - **Theme**: Solar flare loops, magnetic arcs, plasma dynamics, beautiful night sky.

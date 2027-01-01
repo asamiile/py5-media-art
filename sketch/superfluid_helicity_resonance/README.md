@@ -1,7 +1,5 @@
 # superfluid_helicity_resonance
 
-![Preview](superfluid_helicity_resonance_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-10
 - **Theme**: Superfluidity, vortex helicity, Kelvin waves, quantum turbulence, beautiful night sky.

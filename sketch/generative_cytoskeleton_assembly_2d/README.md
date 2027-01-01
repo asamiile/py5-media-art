@@ -1,7 +1,5 @@
 # generative_cytoskeleton_assembly_2d
 
-![Preview](generative_cytoskeleton_assembly_2d_p1.png)
-
 ## Metadata
 - **Date**: 2026-06-20
 - **Theme**: Visualizing the dynamic assembly and disassembly of a cellular cytoskeleton (microtubules and actin 

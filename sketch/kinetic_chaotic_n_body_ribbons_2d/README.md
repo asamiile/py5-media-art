@@ -1,7 +1,5 @@
 # kinetic_chaotic_n_body_ribbons_2d
 
-![Preview](kinetic_chaotic_n_body_ribbons_2d_p1.png)
-
 ## Metadata
 - **Date**: 2026-08-14
 - **Theme**: Faint trails of cosmic dust caught in the shifting gravity wells of multiple unseen stars, drawing complex orbital webs that stretch and break.

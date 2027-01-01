@@ -1,7 +1,5 @@
 # synthetic_viral_capsid_geodesic_3d
 
-![Preview](synthetic_viral_capsid_geodesic_3d.png)
-
 ## Metadata
 - **Date**: 2026-05-31
 - **Theme**: A faceted shell like the coat of a virus swells and buckles as it turns, its triangles glowing from red to amber.

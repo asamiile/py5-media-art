@@ -1,7 +1,5 @@
 # noise_field_flow
 
-![Preview](noise_field_flow_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-17
 - **Theme**: A mesmerizing visualization of particles flowing along invisible currents defined by turbulent Perli

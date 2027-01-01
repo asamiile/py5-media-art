@@ -1,7 +1,5 @@
 # kinetic_flow_field_perlin_noise_2d
 
-![Preview](kinetic_flow_field_perlin_noise_2d_p1.png)
-
 ## Metadata
 - **Date**: 2026-06-28
 - **Theme**: A massive generative flow field moving 500,000 glowing particles simultaneously

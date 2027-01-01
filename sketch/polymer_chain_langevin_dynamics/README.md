@@ -1,7 +1,5 @@
 # polymer_chain_langevin_dynamics
 
-![Preview](polymer_chain_langevin_dynamics_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-17
 - **Theme**: Microscopic polymer chains floating in a heat bath, folding and unfolding randomly under thermal noi

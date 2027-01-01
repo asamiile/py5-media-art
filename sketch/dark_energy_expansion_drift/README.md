@@ -1,7 +1,5 @@
 # dark_energy_expansion_drift
 
-![Preview](dark_energy_expansion_drift_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-09
 - **Theme**: Dark energy, quintessence, accelerated expansion, cosmological constant, beautiful night sky.

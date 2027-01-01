@@ -1,7 +1,5 @@
 # kinetic_math_spherical_harmonics_3d
 
-![Preview](kinetic_math_spherical_harmonics_3d.png)
-
 ## Metadata
 - **Theme**: A glowing sphere of points swells and folds through the shapes of spherical harmonics as it slowly turns.
 - **Technique**: Spherical harmonics

@@ -1,7 +1,5 @@
 # generative_quantum_superposition_clouds_3d
 
-![Preview](generative_quantum_superposition_clouds_3d.png)
-
 ## Metadata
 - **Date**: 2026-06-21
 - **Theme**: An animated 15s sequence of a dense, cloudy structure built from millions of tiny overlapping points

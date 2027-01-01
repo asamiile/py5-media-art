@@ -1,7 +1,5 @@
 # woven_fabric
 
-![Preview](preview.png)
-
 ## Metadata
 - **Date**: 2026-04-26
 - **Theme**: textile, crafts, mathematics, pattern, Jacquard weaving.

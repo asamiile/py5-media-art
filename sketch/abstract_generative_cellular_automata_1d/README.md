@@ -1,7 +1,5 @@
 # abstract_generative_cellular_automata_1d
 
-![Preview](abstract_generative_cellular_automata_1d_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-24
 - **Theme**: A breathtaking digital tapestry weaves itself in real-time

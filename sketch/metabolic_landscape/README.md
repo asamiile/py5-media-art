@@ -1,7 +1,5 @@
 # metabolic_landscape
 
-![Preview](preview_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-05
 - **Theme**: Living geography, organic terrain, pulsating resonance, beautiful night sky.

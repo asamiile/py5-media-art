@@ -1,7 +1,5 @@
 # entropic_monolith
 
-![Preview](preview_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-04
 - **Theme**: Digital entropy, decaying geometry, crystalline collapse, monolithic silence.

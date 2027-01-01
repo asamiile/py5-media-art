@@ -1,7 +1,5 @@
 # generative_luminous_noise_ribbons_2d
 
-![Preview](generative_luminous_noise_ribbons_2d_p1.png)
-
 ## Metadata
 - **Date**: 2026-06-28
 - **Theme**: Five hundred thin lines of light follow slow currents over a dark blue ground and build up into soft, smoky veils.

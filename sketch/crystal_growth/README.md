@@ -1,7 +1,5 @@
 # crystal_growth
 
-![Preview](preview.png)
-
 ## Metadata
 - **Date**: 2026-04-26
 - **Theme**: geology, crystallography, emergence, mineral, cave.

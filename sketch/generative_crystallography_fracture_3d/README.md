@@ -1,7 +1,5 @@
 # generative_crystallography_fracture_3d
 
-![Preview](generative_crystallography_fracture_3d_p1.png)
-
 ## Metadata
 - **Date**: 2026-06-20
 - **Theme**: An abstract 3D simulation of a growing crystal that suddenly fractures into hundreds of sharp shards

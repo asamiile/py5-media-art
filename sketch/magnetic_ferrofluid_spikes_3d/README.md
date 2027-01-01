@@ -1,7 +1,5 @@
 # magnetic_ferrofluid_spikes_3d
 
-![Preview](magnetic_ferrofluid_spikes_3d_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-29
 - **Theme**: - **Date**: 2026-05-29 - **Theme**: A dense cluster of liquid magnetic ferrofluid that rapidly forms

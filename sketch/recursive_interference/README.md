@@ -1,7 +1,5 @@
 # recursive_interference
 
-![Preview](preview_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-04
 - **Theme**: Recursive physics, multi-scale interference, digital optics, complex resonance.

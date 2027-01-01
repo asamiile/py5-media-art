@@ -1,7 +1,5 @@
 # neon_wireframe_torus_knot
 
-![Preview](neon_wireframe_torus_knot_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-23
 - **Theme**: A mesmerizing 3D mathematical structure sweeping out a glowing neon tube along a (3,7) Torus Knot

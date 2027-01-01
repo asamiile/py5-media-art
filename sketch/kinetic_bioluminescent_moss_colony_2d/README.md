@@ -1,7 +1,5 @@
 # kinetic_bioluminescent_moss_colony_2d
 
-![Preview](kinetic_bioluminescent_moss_colony_2d_p1.png)
-
 ## Metadata
 - **Date**: 2026-08-02
 - **Theme**: Stochastic Biological Growth & Decay

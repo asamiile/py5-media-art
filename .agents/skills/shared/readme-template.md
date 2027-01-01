@@ -5,15 +5,13 @@ Use this template for all new py5 media art sketch `README.md` files.
 ```markdown
 # {work_name}
 
-![Preview]({work_name}.png)
-
 ## Metadata
 - **Date**: {YYYY-MM-DD}
 - **Genre**: {Genre bucket from diversity rotation}
 - **Composition Archetype**: {Spatial layout archetype}
 - **Motion Archetype**: {Temporal evolution curve, or Still}
 - **Tonal Family**: {Full-canvas tonal/palette family}
-- **Theme**: {Theme name}
+- **Theme**: {One plain sentence on what the viewer sees; shown in the catalog and on YouTube}
 - **Technique**: {Primary algorithms/techniques used}
 - **Logic Lab Reference**: {Link or path to reference, if any}
 

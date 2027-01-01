@@ -1,7 +1,5 @@
 # spectral_coral
 
-![Preview](preview_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-05
 - **Theme**: Synthetic marine life, metabolic light, crystalline coral, beautiful night sky.

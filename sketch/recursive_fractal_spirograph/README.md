@@ -1,7 +1,5 @@
 # recursive_fractal_spirograph
 
-![Preview](recursive_fractal_spirograph_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-23
 - **Theme**: A brilliantly glowing ribbon of rainbow light dances wildly in the center of a black abyss

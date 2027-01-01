@@ -1,7 +1,5 @@
 # generative_terrain_topography
 
-![Preview](generative_terrain_topography_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-23
 - **Theme**: A procedurally generated, infinite wireframe landscape representing a glowing topographic map

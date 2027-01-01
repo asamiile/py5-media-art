@@ -1,7 +1,5 @@
 # kinetic_brians_brain_cellular_automaton_2d
 
-![Preview](kinetic_brians_brain_cellular_automaton_2d.png)
-
 ## Metadata
 - **Date**: 2026-07-08
 - **Theme**: Red sparks race across a dark grid, leave fading trails and set off new sparks where they meet, like signals crossing a brain.

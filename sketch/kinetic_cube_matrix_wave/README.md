@@ -1,7 +1,5 @@
 # kinetic_cube_matrix_wave
 
-![Preview](kinetic_cube_matrix_wave_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-27
 - **Theme**: - **Date**: 2026-05-27 - **Theme**: An isometric view of a massive field of 3D cubes

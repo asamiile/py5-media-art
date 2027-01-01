@@ -1,7 +1,5 @@
 # magnetotactic_compass_swarm
 
-![Preview](magnetotactic_compass_swarm_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-13
 - **Theme**: Magnetotactic bacteria quietly reorienting as an invisible magnetic field turns through a microscope slide.

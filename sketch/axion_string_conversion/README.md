@@ -1,7 +1,5 @@
 # axion_string_conversion
 
-![Preview](axion_string_conversion_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-10
 - **Theme**: Cosmic strings, axion-photon conversion, Primakoff effect, high-energy physics, beautiful night sky.

@@ -1,7 +1,5 @@
 # lorenz_attractor_particle_flow
 
-![Preview](lorenz_attractor_particle_flow_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-23
 - **Theme**: A massive fluid-like particle flow charting the chaotic paths of the 3D Lorenz Strange Attractor

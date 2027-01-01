@@ -1,7 +1,5 @@
 # kinetic_orbital_spirograph_mandala_2d
 
-![Preview](kinetic_orbital_spirograph_mandala_2d_p1.png)
-
 ## Metadata
 - **Date**: 2026-06-28
 - **Theme**: Two hundred rainbow curves cross near the center, drawing a flower that opens, turns and leaves a faint trail.

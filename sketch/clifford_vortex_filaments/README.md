@@ -1,7 +1,5 @@
 # clifford_vortex_filaments
 
-![Preview](preview_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-08
 - **Theme**: Chaos theory, non-linear dynamics, attractor manifolds, turbulent flow, beautiful night sky.

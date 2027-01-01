@@ -1,7 +1,5 @@
 # cinnabar_ink_fronts
 
-![Preview](cinnabar_ink_fronts_p1.png)
-
 ## Metadata
 - **Date**: 2026-11-14
 - **Genre**: Atmospheric / Painterly / Color Field
@@ -20,4 +18,3 @@ Across the full-bleed 3840×2160 frame, four asymmetric ink-wash fronts nucleate
 - **Simulation**: 2D curl-noise domain-warped boundary front advection in GLSL + vectorized NumPy capillary ribbon geometry (`56` tapered ribbons × `48` nodes)
 - **Visuals**: Full-bleed GPU color-field shader (`load_shader` + `draw_fullscreen`), translucent sumi/cinnabar ribbon strips (`py5.QUADS`), and `PostFX` (`bloom=0.45`, `tonemap=0.95`, `vignette=0.18`, `grain=0.025`)
 - **Animation**: 15s (900 frames @ 60fps)
-

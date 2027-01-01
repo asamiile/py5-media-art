@@ -1,7 +1,5 @@
 # fractal_brownian_motion_terrain
 
-![Preview](fractal_brownian_motion_terrain_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-23
 - **Theme**: A retro-futuristic 3D wireframe terrain driven by Perlin noise, creating the illusion of infinite fl

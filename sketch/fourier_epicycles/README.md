@@ -1,7 +1,5 @@
 # fourier_epicycles
 
-![Preview](preview_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-03 (Polished)
 - **Theme**: mathematics, Fourier analysis, Iridescent Cosmos, spectral harmonics.

@@ -1,7 +1,5 @@
 # boid_murmuration_fluid
 
-![Preview](boid_murmuration_fluid_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-17
 - **Theme**: **Theme**: The breathtaking, emergent intelligence of a massive murmuration flowing and turning like

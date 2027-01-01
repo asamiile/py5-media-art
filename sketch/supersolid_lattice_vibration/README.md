@@ -1,11 +1,5 @@
 # supersolid_lattice_vibration
 
-### Previews
-- **Original 1080p:**
-  ![Original 1080p](supersolid_lattice_vibration_p1.png)
-- **Upgraded 4K:**
-  ![Upgraded 4K](supersolid_lattice_vibration_p2.png)
-
 ## Metadata
 - **Date**: 2026-05-12
 - **Theme**: Quantum matter, supersolids, spontaneous translational symmetry breaking, phonon-roton modes.

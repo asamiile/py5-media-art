@@ -1,7 +1,5 @@
 # supersymmetric_manifold_v2
 
-![Preview](preview_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-05
 - **Theme**: High-dimensional resonance, spectral motion, supersymmetric breath, beautiful night sky.

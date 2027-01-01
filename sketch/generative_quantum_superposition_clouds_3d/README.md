@@ -1,6 +1,6 @@
 # generative_quantum_superposition_clouds_3d
 
-![Preview](generative_quantum_superposition_clouds_3d_p1.png)
+![Preview](generative_quantum_superposition_clouds_3d.png)
 
 ## Metadata
 - **Date**: 2026-06-21

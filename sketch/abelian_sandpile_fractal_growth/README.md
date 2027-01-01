@@ -1,6 +1,6 @@
 # abelian_sandpile_fractal_growth
 
-![Preview](abelian_sandpile_fractal_growth_p1.png)
+![Preview](abelian_sandpile_fractal_growth.png)
 
 ## Metadata
 - **Date**: 2026-06-08

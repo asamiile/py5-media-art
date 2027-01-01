@@ -1,6 +1,6 @@
 # kinetic_chromatic_aberration_vortex_2d
 
-![Preview](kinetic_chromatic_aberration_vortex_2d_p1.png)
+![Preview](kinetic_chromatic_aberration_vortex_2d.png)
 
 ## Metadata
 - **Date**: 2026-07-01

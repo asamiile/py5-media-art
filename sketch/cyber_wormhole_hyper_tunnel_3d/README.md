@@ -1,6 +1,6 @@
 # cyber_wormhole_hyper_tunnel_3d
 
-![Preview](cyber_wormhole_hyper_tunnel_3d_p1.png)
+![Preview](cyber_wormhole_hyper_tunnel_3d.png)
 
 ## Metadata
 - **Date**: 2026-06-07

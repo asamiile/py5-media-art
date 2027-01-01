@@ -20,7 +20,7 @@ FRAMES_DIR = SKETCH_DIR / "frames"
 DURATION_SEC = 15  # 15 seconds for reasonable render time
 FPS = 60
 TOTAL_FRAMES = DURATION_SEC * FPS
-PREVIEW_FILENAME = f"{WORK_NAME}_p1.png"
+PREVIEW_FILENAME = f"{WORK_NAME}.png"
 PREVIEW_SIZE, OUTPUT_SIZE, _ = get_sizes()
 SIZE = OUTPUT_SIZE
 

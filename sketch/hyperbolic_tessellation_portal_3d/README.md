@@ -4,15 +4,7 @@
 
 ## Metadata
 - **Date**: 2026-06-03
-- **Theme**: Generative Art
-- **Technique**: Unknown
-- **Logic Lab Reference**: 
-
-## Concept
-No concept description provided.
+- **Theme**: Crimson and gold tiles spiral into a dark center without end, pulling the viewer forward through the tunnel.
 
 ## Technical Details
-- **Renderer**: Unknown
-- **Simulation**: Unknown
-- **Visuals**: Unknown
 - **Animation**: Contains animation details

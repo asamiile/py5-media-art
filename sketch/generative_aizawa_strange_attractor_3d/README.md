@@ -4,15 +4,4 @@
 
 ## Metadata
 - **Date**: 2026-06-10
-- **Theme**: Generative Art
-- **Technique**: Unknown
-- **Logic Lab Reference**: 
-
-## Concept
-No concept description provided.
-
-## Technical Details
-- **Renderer**: Unknown
-- **Simulation**: Unknown
-- **Visuals**: Unknown
-- **Animation**: Unknown
+- **Theme**: One endless line traces the Aizawa attractor, a sphere pierced by a narrow axis, while pulses of light travel along it.

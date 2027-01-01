@@ -4,15 +4,7 @@
 
 ## Metadata
 - **Date**: 2026-06-28
-- **Theme**: Generative Art
-- **Technique**: Unknown
-- **Logic Lab Reference**: 
-
-## Concept
-No concept description provided.
+- **Theme**: Two hundred rainbow curves cross near the center, drawing a flower that opens, turns and leaves a faint trail.
 
 ## Technical Details
-- **Renderer**: Unknown
-- **Simulation**: Unknown
-- **Visuals**: Unknown
 - **Animation**: - **Resolution**: 1920x1080 - **Framerate**: 60 FPS - **Format**: MP4 (H.264, yuv420p) - **Duration**: 15 seconds

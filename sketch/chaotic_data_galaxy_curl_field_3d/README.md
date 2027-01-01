@@ -2,15 +2,4 @@
 
 ## Metadata
 - **Date**: 2026-06-07
-- **Theme**: Generative Art
-- **Technique**: Unknown
-- **Logic Lab Reference**: 
-
-## Concept
-No concept description provided.
-
-## Technical Details
-- **Renderer**: Unknown
-- **Simulation**: Unknown
-- **Visuals**: Unknown
-- **Animation**: Unknown
+- **Theme**: Thousands of short trails in orange, pink and ice blue are swept through space, forming a restless galaxy that never settles.

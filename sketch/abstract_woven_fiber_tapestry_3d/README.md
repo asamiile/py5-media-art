@@ -4,15 +4,7 @@
 
 ## Metadata
 - **Date**: 2026-06-16
-- **Theme**: Generative Art
-- **Technique**: Unknown
-- **Logic Lab Reference**: 
-
-## Concept
-No concept description provided.
+- **Theme**: Hundreds of fine threads stretched across a turning ring weave and unweave a soft burst of rainbow fibers.
 
 ## Technical Details
-- **Renderer**: Unknown
-- **Simulation**: Unknown
-- **Visuals**: Unknown
 - **Animation**: ![Preview](abstract_woven_fiber_tapestry_3d_p1.png)

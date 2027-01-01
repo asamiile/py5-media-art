@@ -1,6 +1,6 @@
 ---
 name: contribute-logic-lab
-description: "Adds a reusable algorithm from a finished work to the logic-lab repository, so that later works can find it through the logic-lab MCP server. Writes the example, README, test and manifest entry, runs the checks, and leaves the files uncommitted for the user to review. Takes a work name. Triggers: add to logic-lab, contribute algorithm, logic-labに追加"
+description: "Adds a reusable algorithm from a finished work to the logic-lab repository, so that later works can find it through the logic-lab MCP server. Writes the example, README, test and manifest entry, runs the checks, and opens a pull request for the user to review. Takes a work name. Triggers: add to logic-lab, contribute algorithm, logic-labに追加"
 allowed-tools: Bash, Read, Write, Edit, mcp__logic-lab__get_manifest, mcp__logic-lab__search_algorithms
 ---
 
@@ -15,13 +15,20 @@ Location: `LOGIC_LAB_DIR` from the environment or `.env`, or `../logic-lab` next
 Add an algorithm only if all of these hold. Most works add nothing, and that is a normal result.
 
 - The work was approved and uses the algorithm at its core
-- **Missing**: no entry in `.agents/art_manifest.json` covers it (search by algorithm name, by other names for it, and by purpose), and no uncommitted folder there does
+- **Missing**: no entry in `.agents/art_manifest.json` on `origin/main` covers it (search by algorithm name, by other names for it, and by purpose), and no open pull request does (`gh pr list` in logic-lab)
 - **Reusable**: it can be named and explained without mentioning the work, and would serve works that look different
 - **Not just a setting**: a new palette, parameter choice or mix of algorithms already listed does not count
 
 At most one per work.
 
 ## 2. Write
+
+Work in a separate worktree on a new branch, so that the user's checkout stays untouched:
+
+```bash
+git -C {logic-lab} fetch origin
+git -C {logic-lab} worktree add -b feature/{algorithm-name} {temporary folder}/logic-lab-{algorithm-name} origin/main
+```
 
 Read `AGENTS.md` and `CONTRIBUTING.md` in logic-lab first; they win over this file. Then create:
 
@@ -41,18 +48,27 @@ tests/test_{algorithm_name}.py
 ## 3. Register and check
 
 ```bash
-cd ../logic-lab   # or LOGIC_LAB_DIR
+cd {worktree}
 uv run python .agents/update_art_manifest.py --write
-uv run pytest tests/test_{algorithm_name}.py tests/test_mcp_server.py tests/test_update_art_manifest.py -q
+uv run pytest tests/test_{algorithm_name}.py tests/test_mcp_server.py tests/test_update_art_manifest.py -q --no-cov
+uv run ruff check src/ tests/ && uv run black --check src/ tests/
 ```
 
 Then rewrite the generated manifest entry so that it can be found: real `concepts` (with other names for the algorithm), a specific `visual_use`, and `good_for`. Run the example once and look at a frame. If the script added entries for files you did not create, remove those entries.
 
-If a check still fails after one fix, delete only the files you created and your manifest entry, and report it. A failure here never blocks or undoes the artwork.
+If a check still fails after one fix, remove the worktree and its branch, and report it. A failure here never blocks or undoes the artwork.
 
-## 4. Hand over
+## 4. Open a pull request
 
-Logic Lab's rules forbid agents to run `git add`, `git commit` or any other git write there. Leave the files uncommitted, and do not touch changes that were there before.
+Stage only your own files, by path, and open a pull request to `main`. Never push to `main` and never merge: the user does that, and merging a `feat` triggers a release.
+
+```bash
+git add .agents/art_manifest.json src/logic_lab/{domain}/{algorithm_name} tests/test_{algorithm_name}.py
+git commit -m "feat: add {algorithm name}"
+git push -u origin feature/{algorithm-name}
+gh pr create --base main --title "feat: add {algorithm name}" --body "{what it does, what was missing, how it was tested}"
+git -C {logic-lab} worktree remove {worktree}
+```
 
 - In the work's README, set **Logic Lab Reference** to `{domain}/{algorithm_name} (added from this work)`
-- Report the algorithm, the files, the check results, and a commit message to use: `feat: add {algorithm name}`
+- Report the algorithm, the check results and the pull request link

@@ -19,7 +19,7 @@ FRAMES_DIR = SKETCH_DIR / "frames"
 DURATION_SEC = 15
 FPS = 60
 TOTAL_FRAMES = DURATION_SEC * FPS
-PREVIEW_FILENAME = f"{WORK_NAME}_p1.png"
+PREVIEW_FILENAME = f"{WORK_NAME}.png"
 PREVIEW_SIZE, OUTPUT_SIZE, _ = get_sizes()
 SIZE = OUTPUT_SIZE
 
@@ -49,6 +49,7 @@ def step_gol(grid):
 def setup():
     py5.size(*SIZE)
     py5.pixel_density(1)
+    py5.background(10, 15, 30)  # otherwise the first second fades out from py5's default gray
     FRAMES_DIR.mkdir(exist_ok=True)
     
 def draw():

@@ -1,6 +1,6 @@
 # synthetic_viral_capsid_geodesic_3d
 
-![Preview](synthetic_viral_capsid_geodesic_3d_p1.png)
+![Preview](synthetic_viral_capsid_geodesic_3d.png)
 
 ## Metadata
 - **Date**: 2026-05-31

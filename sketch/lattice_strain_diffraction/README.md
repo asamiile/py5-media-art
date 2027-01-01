@@ -1,6 +1,6 @@
 # lattice_strain_diffraction
 
-![Preview](preview_p1.png)
+![Preview](lattice_strain_diffraction.png)
 
 ## Metadata
 - **Date**: 2026-05-07

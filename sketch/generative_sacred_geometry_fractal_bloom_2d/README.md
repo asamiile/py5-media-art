@@ -1,6 +1,6 @@
 # generative_sacred_geometry_fractal_bloom_2d
 
-![Preview](generative_sacred_geometry_fractal_bloom_2d_p1.png)
+![Preview](generative_sacred_geometry_fractal_bloom_2d.png)
 
 ## Metadata
 - **Date**: 2026-06-26

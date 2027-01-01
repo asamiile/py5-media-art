@@ -4,15 +4,7 @@
 
 ## Metadata
 - **Date**: 2026-06-03
-- **Theme**: Generative Art
-- **Technique**: Unknown
-- **Logic Lab Reference**: 
-
-## Concept
-No concept description provided.
+- **Theme**: Violet and rose crystals shoot out of a glowing core, shrink back and grow again in other directions.
 
 ## Technical Details
-- **Renderer**: Unknown
-- **Simulation**: Unknown
-- **Visuals**: Unknown
 - **Animation**: Contains animation details

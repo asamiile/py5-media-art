@@ -4,15 +4,4 @@
 
 ## Metadata
 - **Date**: 2026-06-10
-- **Theme**: Generative Art
-- **Technique**: Unknown
-- **Logic Lab Reference**: 
-
-## Concept
-No concept description provided.
-
-## Technical Details
-- **Renderer**: Unknown
-- **Simulation**: Unknown
-- **Visuals**: Unknown
-- **Animation**: Unknown
+- **Theme**: Three swarms of particles in cyan, magenta and yellow follow currents of different sizes and mix where their paths cross.

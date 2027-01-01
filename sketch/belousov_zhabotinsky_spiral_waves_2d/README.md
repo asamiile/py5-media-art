@@ -2,15 +2,4 @@
 
 ## Metadata
 - **Date**: 2026-06-10
-- **Theme**: Generative Art
-- **Technique**: Unknown
-- **Logic Lab Reference**: 
-
-## Concept
-No concept description provided.
-
-## Technical Details
-- **Renderer**: Unknown
-- **Simulation**: Unknown
-- **Visuals**: Unknown
-- **Animation**: Unknown
+- **Theme**: Three substances feed on one another across a grid, turning random noise into a shifting, colorful chemical pattern.

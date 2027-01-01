@@ -4,15 +4,4 @@
 
 ## Metadata
 - **Date**: 2026-06-07
-- **Theme**: Generative Art
-- **Technique**: Unknown
-- **Logic Lab Reference**: 
-
-## Concept
-No concept description provided.
-
-## Technical Details
-- **Renderer**: Unknown
-- **Simulation**: Unknown
-- **Visuals**: Unknown
-- **Animation**: Unknown
+- **Theme**: Splinters of colored glass burst out of a bright core and fall back into it, over and over, in every color of the spectrum.

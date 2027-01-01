@@ -200,6 +200,8 @@ def build(out: Path, names: list[str] | None = None, workers: int = 6, render: b
     on_drive = drive_files()
     works = {e.name: e for e in reversed(all_works()) if names is None or e.name in names}
     items = {name: describe(entry, on_drive.get(name, {})) for name, entry in works.items()}
+    # The registry also remembers works that were removed; only published ones of those stay in the catalog.
+    items = {name: item for name, item in items.items() if item["folder"] or item["published"]}
 
     todo = []
     for name, item in items.items():

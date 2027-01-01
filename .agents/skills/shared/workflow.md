@@ -79,7 +79,7 @@ uv run python scripts/check_output.py {work_name}
 - **Standard Depth**: Follow `.agents/skills/critic/SKILL.md`. Run `uv run python scripts/check_diversity.py check {work_name}`, inspect the generated preview image (`{work_name}.png`) and code, score all 5 axes, and return `APPROVE` or `REVISE` (up to 2 revisions).
 - **Lite Depth**: Perform one concise self-critique using the 5 axes in `.agents/skills/critic/SKILL.md` (up to 1 revision if needed), including the exemplar comparison.
 - **Record the verdict** of the final round with `uv run python scripts/taste.py log` (command in `critic/SKILL.md`).
-- **Shelve weak works**: if the work is still `REVISE` after the last allowed revision, log it as `shelve`, delete the `sketch/{work_name}/` directory created in this iteration, skip Steps 7 and 8, and go on to Step 9. Never register, commit or upload a work that was not approved.
+- **Shelve weak works**: if the work is still `REVISE` after the last allowed revision, log it as `shelve`, delete the `sketch/{work_name}/` directory created in this iteration, skip Steps 7 to 9, and go on to Step 10. Never register, commit or upload a work that was not approved.
 
 ### 7. Documentation & Registry Update
 - Create `sketch/{work_name}/README.md` using `.agents/skills/shared/readme-template.md`.
@@ -95,6 +95,12 @@ uv run python scripts/check_output.py {work_name}
   uv run python scripts/upload_to_drive.py --videos-only {work_name}  # Output: video
   ```
 
-### 9. Next Iteration
+### 9. Contribute to Logic Lab (only when something is missing there)
+- **Standard Depth**: follow `.agents/skills/contribute-logic-lab/SKILL.md`. If the work's core algorithm is reusable and logic-lab lacks it, add it there, uncommitted, for the user to review. Most works add nothing.
+- **Lite Depth**: skip, but name the candidate in the final report.
+- If a README line changed here, commit and push it with the work. A failure in this step never undoes the work.
+- List every addition, and the ones waiting for the user's commit, in the final report.
+
+### 10. Next Iteration
 - Stop after the requested **Count**. Otherwise start Step 1 for the next work without waiting for user confirmation.
 - **Lite Depth**: wait 60–90 seconds first (proxy rate limits).

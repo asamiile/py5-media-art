@@ -25,6 +25,12 @@ PREVIEW_SIZE, OUTPUT_SIZE, SIZE = get_sizes()
 GRID_WIDTH = 200
 GRID_HEIGHT = 120
 
+def quake(radius, lift):
+    """A cone of raised water in the middle."""
+    y, x = np.mgrid[:GRID_HEIGHT, :GRID_WIDTH]
+    dist = np.hypot(x - GRID_WIDTH // 2, y - GRID_HEIGHT // 2)
+    return (lift * np.clip(1.0 - dist / radius, 0, None)).astype(np.float32)
+
 def setup():
     py5.size(*SIZE)
     py5.pixel_density(1)
@@ -34,39 +40,23 @@ def setup():
 
     height = np.zeros((GRID_HEIGHT, GRID_WIDTH), dtype=np.float32)
     velocity = np.zeros((GRID_HEIGHT, GRID_WIDTH), dtype=np.float32)
-    damping = 0.975
+    damping = 0.997
 
-    center_y, center_x = GRID_HEIGHT // 2, GRID_WIDTH // 2
-    radius = 5
-    for y in range(max(0, center_y - radius), min(GRID_HEIGHT, center_y + radius + 1)):
-        for x in range(max(0, center_x - radius), min(GRID_WIDTH, center_x + radius + 1)):
-            dist = np.sqrt((x - center_x)**2 + (y - center_y)**2)
-            if dist <= radius:
-                height[y, x] = 2.0 * (1.0 - dist / radius)
+    height += quake(5, 2.0)
 
 def draw():
     global height, velocity
 
     t = py5.frame_count / FPS
 
-    new_height = height.copy()
+    laplacian = (height[:-2, 1:-1] + height[2:, 1:-1] + height[1:-1, :-2] + height[1:-1, 2:]
+                 - 4 * height[1:-1, 1:-1])
+    velocity[1:-1, 1:-1] = (velocity[1:-1, 1:-1] + laplacian * 0.15) * damping
+    new_height = height + velocity
 
-    for y in range(1, GRID_HEIGHT - 1):
-        for x in range(1, GRID_WIDTH - 1):
-            laplacian = (height[y-1, x] + height[y+1, x] + height[y, x-1] + height[y, x+1] - 4 * height[y, x])
-            acceleration = laplacian * 0.15
-            velocity[y, x] = (velocity[y, x] + acceleration) * damping
-            new_height[y, x] = height[y, x] + velocity[y, x]
-
-    if py5.frame_count % 120 == 0 and py5.frame_count < TOTAL_FRAMES * 0.6:
-        center_y = GRID_HEIGHT // 2
-        center_x = GRID_WIDTH // 2
-        radius = 3
-        for y in range(max(0, center_y - radius), min(GRID_HEIGHT, center_y + radius + 1)):
-            for x in range(max(0, center_x - radius), min(GRID_WIDTH, center_x + radius + 1)):
-                dist = np.sqrt((x - center_x)**2 + (y - center_y)**2)
-                if dist <= radius:
-                    new_height[y, x] += 0.5 * (1.0 - dist / radius)
+    # A new quake every 2 seconds, strong enough for its ring to reach the edges
+    if py5.frame_count % 120 == 0 and py5.frame_count < TOTAL_FRAMES * 0.9:
+        new_height += quake(8, 2.0)
 
     height = new_height
 

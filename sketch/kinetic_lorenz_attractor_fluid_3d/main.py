@@ -35,6 +35,7 @@ beta = 8.0 / 3.0
 def setup():
     py5.size(*SIZE)
     py5.pixel_density(1)
+    py5.background(0)  # otherwise the first second fades out from py5's default gray
     FRAMES_DIR.mkdir(exist_ok=True)
     
     global pos, colormap

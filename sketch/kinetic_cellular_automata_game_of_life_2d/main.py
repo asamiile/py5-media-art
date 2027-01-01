@@ -49,6 +49,7 @@ def step_gol(grid):
 def setup():
     py5.size(*SIZE)
     py5.pixel_density(1)
+    py5.background(10, 15, 30)  # otherwise the first second fades out from py5's default gray
     FRAMES_DIR.mkdir(exist_ok=True)
     
 def draw():

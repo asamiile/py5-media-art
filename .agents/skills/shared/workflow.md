@@ -109,7 +109,7 @@ uv run python scripts/check_output.py {work_name}
 - Run `uv run python scripts/registry.py archive` (moves entries beyond the newest 40 to `docs/archive/`) and `uv run python scripts/check_output.py {work_name}` (must be `[PASS]`).
 
 ### 8. Commit, Push & Upload
-- Stage only the allowed files (`git add sketch/{work_name}/main.py sketch/{work_name}/README.md sketch/{work_name}/{work_name}*.png sketch/WORKS.md .agents/TASTE.md .agents/published.json .agents/critic_log.jsonl docs/archive`, plus `sketch/{work_name}/*.glsl` if the work has shaders). Never stage `.mp4` files or `frames/`.
+- Stage only the allowed files (`git add sketch/{work_name}/main.py sketch/{work_name}/README.md sketch/{work_name}/{work_name}.png sketch/WORKS.md .agents/TASTE.md .agents/published.json .agents/critic_log.jsonl docs/archive`, plus `sketch/{work_name}/*.glsl` if the work has shaders). Never stage `.mp4` files or `frames/`.
 - Commit (`feat: add {work_name} sketch`) and push to the `feature/works-YYYYMMDD` branch.
 - Upload outputs to Google Drive (stills copied, videos moved):
   ```bash

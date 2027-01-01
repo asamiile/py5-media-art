@@ -37,7 +37,7 @@ Autonomously polishes an existing py5 media art sketch named in the arguments (w
 5. **Programmatic Check, Preview & Self-Critique**
    - Run `uv run python scripts/check_diversity.py check {work_name}_v{n}` and resolve any violations.
    - Run `uv run python sketch/{work_name}_v{n}/main.py` to generate `{work_name}_v{n}.png` (and `{work_name}_v{n}.mp4` if animated).
-   - **Self-Critique Loop**: Evaluate the result against the **Refinement Plan** and **Critic axes** (`.agents/skills/critic/SKILL.md`).
+   - **Self-Critique Loop**: Evaluate the result against the **Refinement Plan** and the questions of the Critic (`.agents/skills/critic/SKILL.md`).
    - If the result doesn't fully address the feedback, perform one iteration of code adjustment.
 
 6. **Update Documentation & Registry**

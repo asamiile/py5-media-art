@@ -58,7 +58,7 @@ def main() -> int:
             print(f"[PASS] Diversity & anti-bias check succeeded for '{args.work_name}'.")
             if report.warnings:
                 for w in report.warnings:
-                    print(f"  [WARN] {w}")
+                    print(f"  [HINT] {w}")
             return 0
         else:
             print(f"[FAIL] Diversity & anti-bias check failed for '{args.work_name}':")

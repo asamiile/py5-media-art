@@ -7,7 +7,8 @@ Learn from the works the user publishes (see lib/taste.py).
   uv run python scripts/taste.py add adobe_stock --file titles.txt  # the same, one title per line (unknown titles are ignored)
   uv run python scripts/taste.py profile                    # rebuild .agents/TASTE.md
   uv run python scripts/taste.py exemplars --genre "..." --exclude WORK  # previews for the Critic to compare with
-  uv run python scripts/taste.py log WORK --wins 2 --of 3 --total 41 --verdict approve --reason "..."
+  uv run python scripts/taste.py log WORK --wins 2 --of 3 --verdict keep --reason "..."  # experiment: --wins 0 --of 0
+  uv run python scripts/taste.py queue                      # works waiting for the user's choice, in the order to look at them
 """
 
 from __future__ import annotations
@@ -20,7 +21,7 @@ from pathlib import Path
 
 sys.path.append(str(Path(__file__).resolve().parents[1]))
 
-from lib.taste import GENRES, TASTE_MD, add_published, build_profile, days_since_check, exemplars, log_prediction, match_titles, preview_path
+from lib.taste import GENRES, TASTE_MD, add_published, build_profile, days_since_check, exemplars, log_prediction, match_titles, preview_path, viewing_order
 
 PLAYLIST = "https://www.youtube.com/playlist?list=PL5Uiqt5oXo0HR6D_6HbPiDWkYEQUHo1UD"
 STOCK_REMINDER_DAYS = 14  # Adobe Stock refuses scripts, so it is read through the browser
@@ -52,12 +53,12 @@ def main() -> int:
     ex = sub.add_parser("exemplars")
     ex.add_argument("--genre", default="", choices=["", *GENRES])
     ex.add_argument("--exclude", default="")
+    sub.add_parser("queue")
     log = sub.add_parser("log")
     log.add_argument("work")
     log.add_argument("--wins", type=int, required=True)
     log.add_argument("--of", type=int, required=True)
-    log.add_argument("--total", type=int, required=True)
-    log.add_argument("--verdict", choices=["approve", "shelve"], required=True)
+    log.add_argument("--verdict", choices=["keep", "broken"], required=True)
     log.add_argument("--reason", required=True)
     args = parser.parse_args()
 
@@ -67,8 +68,13 @@ def main() -> int:
             for entry in entries:
                 print(f"{group}\t{preview_path(entry.name)}")
         return 0
+    if args.command == "queue":
+        for number, row in enumerate(viewing_order(), 1):
+            place = f"{row['wins']}/{row['of']}" if row["of"] else "experiment"
+            print(f"{number}. {row['work']} [{place}] {row['reason']}")
+        return 0
     if args.command == "log":
-        log_prediction(args.work, args.wins, args.of, args.total, args.verdict, args.reason)
+        log_prediction(args.work, args.wins, args.of, args.verdict, args.reason)
         return 0
     if args.command == "sync":
         age, stock_age = days_since_check("youtube"), days_since_check("adobe_stock")

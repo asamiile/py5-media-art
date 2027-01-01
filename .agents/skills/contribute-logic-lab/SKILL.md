@@ -14,7 +14,7 @@ Location: `LOGIC_LAB_DIR` from the environment or `.env`, or `../logic-lab` next
 
 Add an algorithm only if all of these hold. Most works add nothing, and that is a normal result.
 
-- The work was approved and uses the algorithm at its core
+- The work was kept (no fault or broken promise left) and uses the algorithm at its core
 - **Missing**: no entry in `.agents/art_manifest.json` on `origin/main` covers it (search by algorithm name, by other names for it, and by purpose), and no open pull request does (`gh pr list` in logic-lab)
 - **Reusable**: it can be named and explained without mentioning the work, and would serve works that look different
 - **Not just a setting**: a new palette, parameter choice or mix of algorithms already listed does not count

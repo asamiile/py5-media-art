@@ -15,9 +15,9 @@ Tuning:  PY5_UPLOAD_TRANSFERS (parallel uploads, default 8),
 Read from the environment or the repository's ``.env``.
 Setup:   see README.md ("Google Drive upload").
 
-Certificates: rclone asks macOS whether to trust Google's certificate, and that fails inside some agent apps
-("certificate is not trusted"). So rclone gets the system's certificate file instead, unless RCLONE_CA_CERT is
-set. The certificate is still verified.
+Certificates: Antigravity sends the traffic of its commands through its own proxy on this computer, which has
+its own certificate and names it in SSL_CERT_FILE. rclone ignores that variable on macOS, so it is passed on as
+RCLONE_CA_CERT. Without SSL_CERT_FILE nothing changes. Certificates are always verified.
 """
 
 from __future__ import annotations
@@ -32,9 +32,8 @@ STILL_EXTENSIONS = {".png", ".jpg", ".jpeg"}
 VIDEO_EXTENSIONS = {".mp4", ".mov", ".webm"}
 
 # For every rclone this process starts, also those of the modules that import this one.
-CA_FILE = Path("/etc/ssl/cert.pem")
-if CA_FILE.exists():
-    os.environ.setdefault("RCLONE_CA_CERT", str(CA_FILE))
+if os.environ.get("SSL_CERT_FILE"):
+    os.environ.setdefault("RCLONE_CA_CERT", os.environ["SSL_CERT_FILE"])
 
 
 def _load_env() -> dict[str, str]:

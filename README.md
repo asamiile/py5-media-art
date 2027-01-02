@@ -15,16 +15,20 @@ flowchart TD
     make --> check["Check and compare"]
     check --> save["Commit, save to Drive"]
     save --> choose{"Publish it?"}
-    choose -- yes --> publish(["/publish-youtube"])
+    choose -- YouTube --> publish(["/publish-youtube"])
+    choose -- Adobe Stock --> stock(["/publish-adobe-stock"])
     publish --> youtube["Upload to YouTube"]
+    stock --> files["Prepare files and CSV"]
     youtube --> record["Commit the record"]
+    files --> record
+    files --> submit["Upload and submit by hand"]
     record --> catalog["Update the catalog"]
     catalog --> merge(["Merge into main"])
     choose -- no --> merge
     record -. "next works learn from it" .-> learn
 
     classDef you fill:#ffe8a3,stroke:#b8860b,color:#222
-    class create,choose,publish,merge you
+    class create,choose,publish,stock,submit,merge you
 ```
 
 Yellow steps are yours; the rest runs on its own.
@@ -82,7 +86,7 @@ Open this repository in Claude Code or Antigravity and run:
 
 Options can be combined, for example `image 5 lite`. Each work is planned, written, checked, rendered, reviewed, committed to a `feature/works-YYYYMMDD` branch and uploaded to Google Drive. The steps are defined in [workflow.md](.agents/skills/shared/workflow.md).
 
-The [work catalog](https://github.com/asamiile/py5-media-art/tree/catalog) lists every work with a preview and description. `/publish-youtube` updates it. To do it by hand:
+The [work catalog](https://github.com/asamiile/py5-media-art/tree/catalog) lists every work with a preview and description. `/publish-youtube` and `/publish-adobe-stock` update it. To do it by hand:
 
 ```bash
 uv run python scripts/catalog.py            # writes catalog/ on this computer
@@ -98,16 +102,16 @@ uv run python scripts/catalog.py --publish  # also puts it on GitHub
 /publish-youtube {work_name} [...] private  # stop before making it public
 ```
 
-**Adobe Stock**: prepares the files with a CSV (title, keywords, category) in `stock/`, then uploads and fills them in with Claude in Chrome. Sign in to [Adobe Stock](https://contributor.stock.adobe.com/jp/uploads) in Chrome first.
+**Adobe Stock**: prepares the video, the still and a CSV with title, keywords and category in `stock/`, commits the record of it and updates the catalog. You upload by hand, because Adobe Stock has no upload API.
 
 ```
 /publish-adobe-stock {work_name} [...]
 ```
 
-Two steps are yours:
-
-1. Drag in the files over 10 MB, which is most videos: Claude in Chrome cannot upload them. Claude opens the folder and names them
-2. Look everything over, then submit it or tell Claude to. Claude records the works as published
+1. Drag the videos and stills (not the CSV) into the [upload page](https://contributor.stock.adobe.com/jp/uploads) and wait until all of them are processed
+2. Upload `adobe_stock.csv` with the CSV button on that page
+3. Set what the CSV cannot: no recognizable people or property, and file type illustration for stills
+4. Check and submit
 
 New works learn from what was published. Nothing has to be rated by hand.
 

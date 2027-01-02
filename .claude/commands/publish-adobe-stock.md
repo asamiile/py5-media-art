@@ -2,8 +2,8 @@ Execute `.agents/skills/publish-adobe-stock/SKILL.md` for the works in `$ARGUMEN
 
 1. Look at each work and write its keywords
 2. Prepare the files and the CSV via `uv run python scripts/publish.py stock KEYWORDS.json`
-3. Upload the files up to 10 MB with Claude in Chrome, and ask the user to drag in the larger ones
-4. Upload the CSV, fill in what it cannot, and save
-5. Submit only when the user says so, then record the works
+3. Record the prepared works via `uv run python scripts/taste.py add adobe_stock WORK ...`, commit and push the record on a branch
+4. Update the catalog via `uv run python scripts/catalog.py --publish`
+5. Open the folder and tell the user how to upload
 
 If no work is named, ask which ones. Never choose them yourself.

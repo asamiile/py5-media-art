@@ -111,11 +111,12 @@ uv run python scripts/check_output.py {work_name}
 ### 8. Commit, Push & Upload
 - Stage only the allowed files (`git add sketch/{work_name}/main.py sketch/{work_name}/README.md sketch/WORKS.md .agents/TASTE.md .agents/published.json .agents/critic_log.jsonl docs/archive`, plus `sketch/{work_name}/*.glsl` if the work has shaders). Pictures, videos and `frames/` are ignored by git: they live on Google Drive.
 - Commit (`feat: add {work_name} sketch`) and push to the `feature/works-YYYYMMDD` branch.
-- Upload outputs to Google Drive (stills copied, videos moved):
+- Upload outputs to Google Drive (stills copied, videos moved). `--pending` also sends earlier works again whose upload failed:
   ```bash
-  uv run python scripts/upload_to_drive.py {work_name}                # Output: video + still, or image
-  uv run python scripts/upload_to_drive.py --videos-only {work_name}  # Output: video
+  uv run python scripts/upload_to_drive.py --pending {work_name}                # Output: video + still, or image
+  uv run python scripts/upload_to_drive.py --pending --videos-only {work_name}  # Output: video
   ```
+  If it exits 1, go on with the next work, but name the files that are not on Drive, and the error, at the top of the final report.
 
 ### 9. Contribute to Logic Lab (only when something is missing there)
 - **Standard Depth**: follow `.agents/skills/contribute-logic-lab/SKILL.md`. If the work's core algorithm is reusable and logic-lab lacks it, add it there in a pull request, which logic-lab reviews and merges automatically. Most works add nothing.

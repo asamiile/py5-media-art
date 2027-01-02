@@ -97,6 +97,8 @@ uv run python scripts/catalog.py --publish  # also puts it on GitHub
 
 **YouTube**: uploads the video as private, turns comments off, then makes it public. It also commits the record of it and updates the catalog. The title comes from the work name and the description from `Theme` in the work's README.
 
+Run it in Claude Code, where it is tested. It needs [Claude in Chrome](https://claude.com/chrome) to turn comments off, so it does not work in Antigravity.
+
 ```
 /publish-youtube {work_name} [...]          # publish
 /publish-youtube {work_name} [...] private  # stop before making it public

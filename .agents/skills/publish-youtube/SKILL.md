@@ -10,6 +10,10 @@ The YouTube API cannot turn comments off, and uploads through it ignore the chan
 
 Publish only works the user named in this request. Never pick works yourself.
 
+## 0. Check the browser first
+
+Tested in Claude Code with Claude in Chrome. Before any upload, load the `mcp__claude-in-chrome__*` tools and call `tabs_context_mcp` with `createIfEmpty: true`. If the tools are missing or Chrome does not answer, stop here: upload nothing, and tell the user to run `/publish-youtube` in Claude Code with Claude in Chrome connected. Other agent apps (Antigravity) cannot do step 2, and would leave private videos behind. Do not use another browser connection instead.
+
 ## 1. Upload as private
 
 ```bash
@@ -23,6 +27,7 @@ Read the descriptions in the dry run first. If one is wrong or hard to follow, u
 
 1. Open `https://studio.youtube.com/channel/UC6eG0VvnL8hMNnq4jsSTyvw/videos/upload` in a new tab
 2. Tick only the uploaded videos. New ones are at the top, marked 非公開 (private). Take a screenshot: the number selected must equal the number of works, and every ticked title must be one of them
+   Ticking the first one moves the list down, so take a new screenshot before ticking the next
 3. 編集 → コメント → set コメント to **オフ**. Change nothing else
 4. 動画を更新 → tick the acknowledgement → 動画を更新. Wait until the "updating" bar is gone
 5. Check each video: open `https://studio.youtube.com/video/VIDEO_ID/edit`, click 詳細設定を表示, and find the button named "コメント オフ"

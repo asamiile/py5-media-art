@@ -1,7 +1,5 @@
 # neon_cyber_botanical_vines_3d
 
-![Preview](neon_cyber_botanical_vines_3d.png)
-
 ## Metadata
 - **Date**: 2026-06-07
 - **Theme**: An intricate, mechanical 3D vine structure that grows and weaves itself around a central vertical co

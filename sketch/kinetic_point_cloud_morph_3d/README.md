@@ -1,7 +1,5 @@
 # kinetic_point_cloud_morph_3d
 
-![Preview](kinetic_point_cloud_morph_3d_p1.png)
-
 ## Metadata
 - **Date**: 2026-08-02
 - **Theme**: Transition of celestial forms inside a dark space void.

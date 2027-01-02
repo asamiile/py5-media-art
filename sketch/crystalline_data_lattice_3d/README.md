@@ -1,7 +1,5 @@
 # crystalline_data_lattice_3d
 
-![Preview](crystalline_data_lattice_3d_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-29
 - **Theme**: - **Date**: 2026-05-29 - **Theme**: An immense structure of transparent, sharp crystal shards growin

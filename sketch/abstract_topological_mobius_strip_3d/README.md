@@ -1,18 +1,5 @@
 # abstract_topological_mobius_strip_3d
 
-![Preview](abstract_topological_mobius_strip_3d_p1.png)
-
 ## Metadata
 - **Date**: 2026-06-07
-- **Theme**: Generative Art
-- **Technique**: Unknown
-- **Logic Lab Reference**: 
-
-## Concept
-No concept description provided.
-
-## Technical Details
-- **Renderer**: Unknown
-- **Simulation**: Unknown
-- **Visuals**: Unknown
-- **Animation**: Unknown
+- **Theme**: Bands of blue light run along a strip with a single side, a turning Möbius loop without beginning or end.

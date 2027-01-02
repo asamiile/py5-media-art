@@ -1,7 +1,5 @@
 # plaster_courtyard_sun
 
-![Preview](plaster_courtyard_sun.png)
-
 ## Metadata
 - **Date**: 2027-01-01
 - **Genre**: Architectural / Brutalism / Geometric

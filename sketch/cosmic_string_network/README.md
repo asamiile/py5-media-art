@@ -1,7 +1,5 @@
 # cosmic_string_network
 
-![Preview](preview_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-07
 - **Theme**: Topological defects, cosmic strings, loops, primordial universe, beautiful night sky.

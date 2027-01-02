@@ -1,11 +1,5 @@
 # cosmic_ray_cascade_resonance
 
-### Previews
-- **Original 1080p:**
-  ![Original 1080p](cosmic_ray_cascade_resonance_p1.png)
-- **Upgraded 4K:**
-  ![Upgraded 4K](cosmic_ray_cascade_resonance_p2.png)
-
 ## Metadata
 - **Date**: 2026-05-11
 - **Theme**: High-energy astrophysics, cosmic ray air showers, particle physics, beautiful night sky.

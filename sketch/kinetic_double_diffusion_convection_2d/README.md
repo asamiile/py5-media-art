@@ -1,7 +1,5 @@
 # kinetic_double_diffusion_convection_2d
 
-![Preview](kinetic_double_diffusion_convection_2d_p1.png)
-
 ## Metadata
 - **Date**: 2026-08-14
 - **Theme**: Thermal convection currents exchanging heat in a dark sea, forming vertical interlacing fingers of rising warmth and sinking cold.

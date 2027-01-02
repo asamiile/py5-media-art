@@ -1,7 +1,5 @@
 # differential_expansion
 
-![Preview](preview_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-05
 - **Theme**: Organic morphogenesis, brain-like folding, cellular growth, beautiful night sky.

@@ -1,7 +1,5 @@
 # kinetic_anisotropic_perona_malik_diffusion_2d
 
-![Preview](kinetic_anisotropic_perona_malik_diffusion_2d_p1.png)
-
 ## Metadata
 - **Date**: 2026-08-10
 - **Theme**: Solidification of thoughts under pressure — fluid organic noise flows that slowly freeze and segment into sharp, crystalline cells.

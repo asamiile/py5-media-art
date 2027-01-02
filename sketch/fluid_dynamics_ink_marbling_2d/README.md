@@ -1,7 +1,5 @@
 # fluid_dynamics_ink_marbling_2d
 
-![Preview](fluid_dynamics_ink_marbling_2d_p1.png)
-
 ## Metadata
 - **Date**: 2026-06-15
 - **Theme**: An ethereal 20s simulation of ink marbling on water, where virtual drops of ink are dropped and swir

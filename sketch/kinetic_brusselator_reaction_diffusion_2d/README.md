@@ -2,8 +2,6 @@
 
 A 4K generative media art animation visualizing the dynamic self-organization of the **Brusselator reaction-diffusion model** coupled with divergence-free tracer particle flow.
 
-![Preview](kinetic_brusselator_reaction_diffusion_2d_p1.png)
-
 ## Concept
 
 The Brusselator is a classical theoretical model of an autocatalytic chemical reaction. We simulate the coupled nonlinear partial differential equations (PDEs) on a 2D grid:

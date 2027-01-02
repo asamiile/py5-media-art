@@ -1,7 +1,5 @@
 # stellar_nursery_dust
 
-![Preview](preview_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-05
 - **Theme**: Stellar nursery, gravitational collapse, protostars, beautiful night sky.

@@ -1,7 +1,5 @@
 # curl_noise_particle_flow_3d
 
-![Preview](curl_noise_particle_flow_3d.png)
-
 ## Metadata
 - **Date**: 2026-05-27
 - **Theme**: - **Date**: 2026-05-27 - **Theme**: A dense swarm of glowing particles flowing through a 3D curl noi

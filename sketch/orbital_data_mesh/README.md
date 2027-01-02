@@ -1,7 +1,5 @@
 # orbital_data_mesh
 
-![Preview](preview_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-06
 - **Theme**: Orbital infrastructure, global connectivity, high-tech urbanism, beautiful night sky.

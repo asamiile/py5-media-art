@@ -1,7 +1,5 @@
 # kinetic_bedhead_attractor_2d
 
-![Preview](kinetic_bedhead_attractor_2d_p1.png)
-
 ## Metadata
 - **Date**: 2026-07-25
 - **Theme**: A swirling vortex of threads resembling complex magnetic field lines or wild hair.

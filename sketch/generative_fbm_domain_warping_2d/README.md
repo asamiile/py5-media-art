@@ -1,7 +1,5 @@
 # generative_fbm_domain_warping_2d
 
-![Preview](generative_fbm_domain_warping_2d_p1.png)
-
 ## Metadata
 - **Date**: 2026-06-25
 - **Theme**: - **Theme**: Liquid neon currents shaped by layered fractal noise, representing an abstract topograp

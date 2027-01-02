@@ -1,7 +1,5 @@
 # quantum_zeno_decoherence
 
-![Preview](quantum_zeno_decoherence_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-16
 - **Theme**: A 15-second 4K/60fps animation exploring the Quantum Zeno effect—where constant observation freezes 

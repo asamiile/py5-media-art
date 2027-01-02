@@ -1,7 +1,5 @@
 # generative_optical_flow_particles_2d
 
-![Preview](generative_optical_flow_particles_2d_p1.png)
-
 ## Metadata
 - **Date**: 2026-06-25
 - **Theme**: An animated sequence of thousands of semi-transparent neon particles flowing across the screen drive

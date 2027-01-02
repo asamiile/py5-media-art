@@ -1,7 +1,5 @@
 # perlin_flow_ribbons_2d
 
-![Preview](perlin_flow_ribbons_2d_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-27
 - **Theme**: - **Date**: 2026-05-27 - **Theme**: A mesmerizing flow field of vibrant ribbons that swirl and tangl

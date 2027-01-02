@@ -1,7 +1,5 @@
 # entropic_dyson_swarm
 
-![Preview](preview_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-06
 - **Theme**: Megastructures, Dyson swarm, solar energy, orbital entropy, beautiful night sky.

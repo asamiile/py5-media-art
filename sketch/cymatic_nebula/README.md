@@ -1,7 +1,5 @@
 # cymatic_nebula
 
-![Preview](preview_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-05
 - **Theme**: Cymatics, acoustic trapping, celestial resonance, beautiful night sky.

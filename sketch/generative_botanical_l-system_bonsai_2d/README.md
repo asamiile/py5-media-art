@@ -1,7 +1,5 @@
 # generative_botanical_l-system_bonsai_2d
 
-![Preview](generative_botanical_l-system_bonsai_2d_p1.png)
-
 ## Metadata
 - **Date**: 2026-06-21
 - **Theme**: An animated 15s sequence of a generative L-System drawing a complex bonsai tree over time

@@ -1,7 +1,5 @@
 # generative_phyllotaxis_sunflower_spiral_2d
 
-![Preview](generative_phyllotaxis_sunflower_spiral_2d_p1.png)
-
 ## Metadata
 - **Date**: 2026-06-28
 - **Theme**: A mesmerizing geometric spiral based on the golden ratio (phyllotaxis)

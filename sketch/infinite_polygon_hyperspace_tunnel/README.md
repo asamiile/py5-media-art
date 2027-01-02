@@ -1,7 +1,5 @@
 # infinite_polygon_hyperspace_tunnel
 
-![Preview](infinite_polygon_hyperspace_tunnel_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-27
 - **Theme**: - **Date**: 2026-05-27 - **Theme**: An infinite, hypnotic tunnel flight through a twisting corridor 

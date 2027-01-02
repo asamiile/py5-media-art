@@ -1,7 +1,5 @@
 # abstract_math_strange_attractor_clifford_2d
 
-![Preview](abstract_math_strange_attractor_clifford_2d_p1.png)
-
 ## Metadata
 - **Date**: 2026-06-28
 - **Theme**: We draw an incredibly detailed Strange Attractor (specifically, the Clifford Attractor) which gradua

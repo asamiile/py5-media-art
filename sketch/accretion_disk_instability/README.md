@@ -1,7 +1,5 @@
 # accretion_disk_instability
 
-![Preview](accretion_disk_instability_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-09
 - **Theme**: Black hole accretion, disk turbulence, Magneto-Rotational Instability (MRI), polar jets, beautiful night sky.

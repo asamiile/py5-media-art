@@ -1,7 +1,5 @@
 # abstract_math_lissajous_interference_web_2d
 
-![Preview](abstract_math_lissajous_interference_web_2d_p1.png)
-
 ## Metadata
 - **Date**: 2026-06-28
 - **Theme**: Incredibly complex, dense webs of Lissajous curves that slowly rotate, stretch, and interfere with e

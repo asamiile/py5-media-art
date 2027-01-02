@@ -1,7 +1,5 @@
 # bitplane_moire_polyptych
 
-![Preview](bitplane_moire_polyptych_p1.png)
-
 ## Metadata
 - **Date**: 2026-11-14
 - **Genre**: Signal / Glitch / Digital Artifacts
@@ -20,4 +18,3 @@ Across 100% of the 3840×2160 frame, an asymmetric 8×5 polyptych matrix with ne
 - **Simulation**: Per-pixel 6-bit integer XOR interferometry + dual-grating wave multiplication in GLSL + 96 quantized constructivist shutter bars in NumPy
 - **Visuals**: Full-bleed polyptych matrix (`load_shader` + `draw_fullscreen`), crisp geometric shutter quads (`py5.QUADS`), and `PostFX` (`aberration=0.0024`, `bloom=0.22`, `grain=0.022`)
 - **Animation**: 17s (1020 frames @ 60fps)
-

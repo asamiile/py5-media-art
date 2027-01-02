@@ -1,7 +1,5 @@
 # generative_sacred_geometry_fractal_bloom_2d
 
-![Preview](generative_sacred_geometry_fractal_bloom_2d.png)
-
 ## Metadata
 - **Date**: 2026-06-26
 - **Theme**: An animated 15-30s sequence of a pulsing, recursive fractal bloom based on sacred geometry

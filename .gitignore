@@ -15,7 +15,10 @@ wheels/
 # Animation frame sequences
 sketch/*/frames/
 
-# Media outputs
+# Media outputs (kept on Google Drive, not in git)
+sketch/**/*.png
+sketch/**/*.jpg
+sketch/**/*.jpeg
 *.mp4
 *.mov
 *.webm

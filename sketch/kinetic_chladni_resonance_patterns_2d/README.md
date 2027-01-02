@@ -1,7 +1,5 @@
 # kinetic_chladni_resonance_patterns_2d
 
-![Preview](kinetic_chladni_resonance_patterns_2d_p1.png)
-
 ## Metadata
 - **Date**: 2026-06-13
 - **Theme**: A simulation of Chladni resonance patterns where particles collect on nodal lines of a vibrating pla

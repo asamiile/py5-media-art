@@ -1,7 +1,5 @@
 # abstract_particle_spring_physics_mesh
 
-![Preview](abstract_particle_spring_physics_mesh_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-24
 - **Theme**: A digital soft-body physics simulation of a highly elastic wireframe fabric being deformed by invisi

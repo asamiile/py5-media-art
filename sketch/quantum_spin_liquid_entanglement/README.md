@@ -1,7 +1,5 @@
 # quantum_spin_liquid_entanglement
 
-![Preview](quantum_spin_liquid_entanglement_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-16
 - **Theme**: - **Theme**: Quantum Spin Liquids (QSLs) and Resonating Valence Bonds (RVB)

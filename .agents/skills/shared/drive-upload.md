@@ -1,13 +1,13 @@
 # Google Drive Upload
 
-Videos are large (the repository once held ~40 GB of MP4s), so finished outputs live on Google Drive, not on the local disk.
+Finished pictures and videos live on Google Drive, not in git: the stills alone were 99% of the repository, and the videos once took ~40 GB.
 
 ## Flow
 
 ```text
-render stills + video → review → commit stills (git) → upload
-                                                         ├─ stills (*.png, *.jpg): copied  (stay in the repository)
-                                                         └─ videos (*.mp4, *.mov, *.webm): moved (local copy deleted)
+render stills + video → review → commit code + README → upload
+                                                           ├─ stills (*.png, *.jpg): copied  (the local copy stays, ignored by git)
+                                                           └─ videos (*.mp4, *.mov, *.webm): moved (local copy deleted)
 ```
 
 Destination: `<PY5_UPLOAD_REMOTE>/<work_name>/` — one Drive folder per work, mirroring `sketch/<work_name>/`.
@@ -27,6 +27,6 @@ uv run python scripts/upload_to_drive.py --enabled            # exit 0 when uplo
 - Implementation: `lib/drive_upload.py` (rclone). rclone verifies each upload by checksum and deletes the local video only after success. Videos that `ffprobe` cannot read stay local.
 - Settings come from `.env` (gitignored; template in `.env.example`): `PY5_UPLOAD_REMOTE` (e.g. `gdrive:Media/py5-media-art`), `PY5_UPLOAD=0` to disable. Do not hardcode the Drive path in code.
 - Tuning: `PY5_UPLOAD_TRANSFERS` (parallel uploads, default 8), `PY5_UPLOAD_CHUNK_SIZE` (Drive upload chunk, default 64M; memory use is about transfers × chunk size).
-- When uploads are not configured (no `.env`, rclone missing, remote unknown), the command prints a notice and exits 1. Report it and continue — this is not a workflow failure; videos simply stay local.
+- When uploads are not configured (no `.env`, rclone missing, remote unknown), the command prints a notice and exits 1. Report it and continue — this is not a workflow failure; the outputs simply stay local, and nowhere else: say so.
 - Re-running an upload is safe: unchanged files are skipped, changed files are overwritten.
 - Never delete files on Drive.

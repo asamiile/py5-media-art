@@ -2,8 +2,6 @@
 
 A 15-second kinetic media art piece simulating the Dynamical Casimir Effect (DCE): the generation of real, entangled photon pairs from zero-point quantum vacuum fluctuations via a relativistic oscillating boundary mirror.
 
-![Preview](kinetic_dynamical_casimir_vacuum_radiation_2d_p1.png)
-
 ## Concept & Physics
 
 In quantum field theory, the vacuum ground state $|0\rangle$ is not empty space, but a seething sea of virtual particle-antiphoton pairs continuously fluctuating into and out of existence. In 1970, Gerald Moore predicted that if an uncharged conducting boundary (mirror) is accelerated at relativistic velocities ($v \sim c$), the non-adiabatic modulation of electromagnetic boundary conditions prevents virtual photon pairs from recombining.

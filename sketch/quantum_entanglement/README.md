@@ -1,7 +1,5 @@
 # quantum_entanglement
 
-![Preview](preview_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-04
 - **Theme**: Quantum physics, entanglement, non-locality, symmetrical energy, beautiful night sky.

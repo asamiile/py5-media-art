@@ -1,7 +1,5 @@
 # elastic_residue
 
-![Preview](preview_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-04
 - **Theme**: Material memory, physical tension, lingering traces, soft-body abstraction.

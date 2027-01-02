@@ -1,7 +1,5 @@
 # primordial_polarization_swirl
 
-![Preview](primordial_polarization_swirl_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-09
 - **Theme**: B-mode polarization, primordial gravitational waves, CMB, beautiful night sky.

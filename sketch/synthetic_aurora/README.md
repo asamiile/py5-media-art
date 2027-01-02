@@ -1,7 +1,5 @@
 # synthetic_aurora
 
-![Preview](preview_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-04
 - **Theme**: Atmospheric phenomena, digital beauty, spectral currents, beautiful night sky.

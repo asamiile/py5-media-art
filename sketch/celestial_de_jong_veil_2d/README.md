@@ -1,7 +1,5 @@
 # celestial_de_jong_veil_2d
 
-![Preview](celestial_de_jong_veil_2d_p1.png)
-
 ## Metadata
 - **Date**: 2026-06-11
 - **Theme**: **Date**: 2026-06-11 **Theme**: A wispy, celestial glowing veil of billions of microscopic stars, fo

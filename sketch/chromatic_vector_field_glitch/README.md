@@ -1,7 +1,5 @@
 # chromatic_vector_field_glitch
 
-![Preview](chromatic_vector_field_glitch_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-23
 - **Theme**: A swirling, dynamic vector field driven by Perlin noise, traversed by thousands of glowing particles, which experiences intense noise spikes that datamosh the buffer.

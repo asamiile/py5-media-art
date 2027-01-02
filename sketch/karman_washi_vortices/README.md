@@ -1,7 +1,5 @@
 # karman_washi_vortices
 
-![Preview](karman_washi_vortices_p1.png)
-
 ## Metadata
 - **Date**: 2026-11-14
 - **Genre**: Physical / Micro-Kinetic
@@ -20,4 +18,3 @@ Anchored near the upper-left golden-ratio focal zone of a pale celadon-sage wash
 - **Simulation**: Analytical potential-flow doublet + 14-vortex Lamb-Oseen Biot-Savart superposition in NumPy
 - **Visuals**: Persistent translucent paper-wash accumulation (`fill(232, 237, 230, 9)`) + 360 tapered 22-node ribbon meshes batched via `py5.QUADS` / `py5.vertices`
 - **Animation**: 18s (1080 frames @ 60fps)
-

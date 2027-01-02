@@ -1,11 +1,5 @@
 # asymptotic_giant_branch_pulsation
 
-### Previews
-- **Original 1080p:**
-  ![Original 1080p](asymptotic_giant_branch_pulsation_p1.png)
-- **Upgraded 4K:**
-  ![Upgraded 4K](asymptotic_giant_branch_pulsation_p2.png)
-
 ## Metadata
 - **Date**: 2026-05-11
 - **Theme**: Stellar evolution, AGB stars, thermal pulses, planetary nebula precursor, stardust.

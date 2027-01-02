@@ -1,7 +1,5 @@
 # pulsating_crystal_lattice_heart_3d
 
-![Preview](pulsating_crystal_lattice_heart_3d_p1.png)
-
 ## Metadata
 - **Date**: 2026-06-07
 - **Theme**: A mesmerizing 3D lattice of interconnected geometric nodes that rhythmically expand and contract, pu

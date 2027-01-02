@@ -1,7 +1,5 @@
 # stellar_megastructure
 
-![Preview](preview_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-06
 - **Theme**: Megastructures, stellar engineering, recursive architecture, beautiful night sky.

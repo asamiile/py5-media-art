@@ -2,15 +2,4 @@
 
 ## Metadata
 - **Date**: 2026-05-29
-- **Theme**: Unknown
-- **Technique**: Unknown
-- **Logic Lab Reference**: 
-
-## Concept
-No concept description provided.
-
-## Technical Details
-- **Renderer**: Unknown
-- **Simulation**: Unknown
-- **Visuals**: Unknown
-- **Animation**: Unknown
+- **Theme**: Wireframe prisms drift and tumble in the dark, their edges split into red, green and blue as if seen through thick glass.

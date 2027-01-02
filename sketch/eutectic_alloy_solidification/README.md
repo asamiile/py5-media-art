@@ -1,7 +1,5 @@
 # eutectic_alloy_solidification
 
-![Preview](eutectic_alloy_solidification_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-13
 - **Theme**: A cooling alloy remembering pressure and impurity as pale eutectic lamellae freeze through a dark molten film.

@@ -1,7 +1,5 @@
 # kinetic_viscoelastic_splat_2d
 
-![Preview](kinetic_viscoelastic_splat_2d_p1.png)
-
 ## Metadata
 - **Date**: 2026-08-14
 - **Theme**: A soft, bioluminescent droplet of liquid light falling through the void, flattening and bouncing as it collides with an unseen floor, pulsating with elastic tension.

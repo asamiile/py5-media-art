@@ -1,7 +1,5 @@
 # kinetic_may_leonard_predatory_spirals_2d
 
-![Preview](kinetic_may_leonard_predatory_spirals_2d_p1.png)
-
 ## Metadata
 - **Date**: 2026-08-17
 - **Theme**: Three bioluminescent species locked in a cyclic, predatory dance, forming beautiful spirals and waves of dominance.

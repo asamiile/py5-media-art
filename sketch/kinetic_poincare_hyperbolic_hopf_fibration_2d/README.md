@@ -2,8 +2,6 @@
 
 Autonomous Generative py5 Media Art Animation (720 frames @ 60 FPS, 12.0s seamless loop, 4K Master).
 
-![kinetic_poincare_hyperbolic_hopf_fibration_2d](kinetic_poincare_hyperbolic_hopf_fibration_2d_p1.png)
-
 ## Concept
 
 In non-Euclidean hyperbolic geometry, the Poincaré disk projection maps an infinite hyperbolic space onto the interior of a finite unit circle, where straight lines (geodesics) manifest as circular arcs meeting the boundary circle orthogonally at right angles. Concurrently, the Hopf fibration maps the four-dimensional 3-sphere $S^3$ onto the 2-sphere $S^2$, projecting families of non-intersecting linked great circles (Villarceau circles) onto nested Clifford tori.

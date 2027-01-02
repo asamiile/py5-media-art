@@ -1,18 +1,5 @@
 # sacred_geometry_mandala_morph_2d
 
-![Preview](sacred_geometry_mandala_morph_2d.png)
-
 ## Metadata
 - **Date**: 2026-05-28
-- **Theme**: Unknown
-- **Technique**: Unknown
-- **Logic Lab Reference**: 
-
-## Concept
-No concept description provided.
-
-## Technical Details
-- **Renderer**: Unknown
-- **Simulation**: Unknown
-- **Visuals**: Unknown
-- **Animation**: Unknown
+- **Theme**: Rings of glowing petals turn against each other and slowly change shape and color around a bright star.

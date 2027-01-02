@@ -17,7 +17,7 @@ FRAMES_DIR = SKETCH_DIR / "frames"
 DURATION_SEC = 15
 FPS = 60
 TOTAL_FRAMES = DURATION_SEC * FPS
-PREVIEW_FILENAME = f"{WORK_NAME}_p2.png"
+PREVIEW_FILENAME = f"{WORK_NAME}.png"
 PREVIEW_SIZE, OUTPUT_SIZE, _ = get_sizes()
 SIZE = OUTPUT_SIZE  # Force 4K resolution (3840x2160)
 
@@ -56,7 +56,7 @@ class SupernovaSystem:
     def update(self, frame):
         self.particles += self.vels
         self.vels *= 0.992
-        self.lifetimes *= 0.995
+        self.lifetimes *= 0.9968  # still above the 0.05 cut-off at the last frame
         
         t = frame * 0.03
         noise = np.stack([
@@ -157,9 +157,6 @@ def draw():
         subprocess.run(["ffmpeg", "-y", "-r", str(FPS), "-i", str(FRAMES_DIR / "frame-%04d.png"),
                         "-vcodec", "libx264", "-pix_fmt", "yuv420p", "-crf", "22",
                         str(SKETCH_DIR / f"{WORK_NAME}.mp4")], check=True)
-        
-        # Mirror output
-        subprocess.run(["cp", str(SKETCH_DIR / f"{WORK_NAME}.mp4"), str(SKETCH_DIR / "output.mp4")], check=True)
         
         mid = str(FRAMES_DIR / f"frame-{TOTAL_FRAMES // 2:04d}.png")
         subprocess.run(["cp", mid, str(SKETCH_DIR / PREVIEW_FILENAME)], check=True)

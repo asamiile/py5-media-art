@@ -1,7 +1,5 @@
 # kinetic_fluid_vortex_advection_2d
 
-![Preview](kinetic_fluid_vortex_advection_2d_p1.png)
-
 ## Metadata
 - **Date**: 2026-08-09
 - **Theme**: Glowing ink currents dancing in a deep abyss, caught in a swirling vortex structure.

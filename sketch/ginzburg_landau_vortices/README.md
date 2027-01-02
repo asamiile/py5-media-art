@@ -1,7 +1,5 @@
 # ginzburg_landau_vortices
 
-![Preview](ginzburg_landau_vortices_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-09
 - **Theme**: Ginzburg-Landau theory, topological defects, vortex-antivortex turbulence, superconductivity.

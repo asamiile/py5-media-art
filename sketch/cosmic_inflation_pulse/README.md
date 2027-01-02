@@ -1,7 +1,5 @@
 # cosmic_inflation_pulse
 
-![Preview](preview_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-07
 - **Theme**: Big Bang, cosmic inflation, exponential expansion, cooling of the universe, large-scale structure seeding, beautiful night sky.

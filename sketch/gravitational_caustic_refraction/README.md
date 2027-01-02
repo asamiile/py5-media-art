@@ -1,7 +1,5 @@
 # gravitational_caustic_refraction
 
-![Preview](gravitational_caustic_refraction_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-09
 - **Theme**: Gravitational lensing, light caustics, General Relativity, beautiful night sky.

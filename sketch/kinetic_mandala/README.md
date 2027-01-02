@@ -1,7 +1,5 @@
 # kinetic_mandala
 
-![Preview](preview_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-03
 - **Theme**: sacred geometry, rhythm, symmetry, meditation, kinetic art.

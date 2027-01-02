@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | **Output** | video + still (default) | Animation (`15–30s @ 60fps`): `{work_name}.mp4`, with its preview frame as the still `{work_name}.png` |
 | | `image` | Still only: `{work_name}.png`, no animation |
-| | `video` | Animation; `{work_name}.png` is kept in the repository only as the thumbnail for review and the registry, and is not uploaded |
+| | `video` | Animation; `{work_name}.png` stays on this computer as the thumbnail for review, and is not uploaded |
 | **Count** | 1 (default), `N`, `loop` | Number of iterations; `loop` repeats until stopped |
 | **Depth** | Standard (default) | Planner → Artist → Critic, max 2 revisions |
 | | `lite` | Inline brief and one concise self-critique, max 1 revision, no subagents |
@@ -92,7 +92,7 @@ uv run python sketch/{work_name}/main.py
 - **Still works**: Verify `sketch/{work_name}/{work_name}.png` (and any `_p2.png`, etc.) exists and is non-blank.
 - **Animation works**: Verify `sketch/{work_name}/{work_name}.mp4` and `sketch/{work_name}/{work_name}.png` exist and `frames/` is cleaned up.
 
-Then check the output for blank frames, a white start and sudden flashes, and fix any `[FAIL]` (the README line is checked again in Step 7):
+Then check the output for blank frames, a white start, sudden flashes and a picture larger than 4K, and fix any `[FAIL]` (the README line is checked again in Step 7):
 ```bash
 uv run python scripts/check_output.py {work_name}
 ```
@@ -109,7 +109,7 @@ uv run python scripts/check_output.py {work_name}
 - Run `uv run python scripts/registry.py archive` (moves entries beyond the newest 40 to `docs/archive/`) and `uv run python scripts/check_output.py {work_name}` (must be `[PASS]`).
 
 ### 8. Commit, Push & Upload
-- Stage only the allowed files (`git add sketch/{work_name}/main.py sketch/{work_name}/README.md sketch/{work_name}/{work_name}.png sketch/WORKS.md .agents/TASTE.md .agents/published.json .agents/critic_log.jsonl docs/archive`, plus `sketch/{work_name}/*.glsl` if the work has shaders). Never stage `.mp4` files or `frames/`.
+- Stage only the allowed files (`git add sketch/{work_name}/main.py sketch/{work_name}/README.md sketch/WORKS.md .agents/TASTE.md .agents/published.json .agents/critic_log.jsonl docs/archive`, plus `sketch/{work_name}/*.glsl` if the work has shaders). Pictures, videos and `frames/` are ignored by git: they live on Google Drive.
 - Commit (`feat: add {work_name} sketch`) and push to the `feature/works-YYYYMMDD` branch.
 - Upload outputs to Google Drive (stills copied, videos moved):
   ```bash

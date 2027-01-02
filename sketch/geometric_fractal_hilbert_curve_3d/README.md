@@ -1,7 +1,5 @@
 # geometric_fractal_hilbert_curve_3d
 
-![Preview](geometric_fractal_hilbert_curve_3d_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-24
 - **Theme**: A visualization of a massive 3D fractal space-filling curve

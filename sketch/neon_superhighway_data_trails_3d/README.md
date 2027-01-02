@@ -1,7 +1,5 @@
 # neon_superhighway_data_trails_3d
 
-![Preview](neon_superhighway_data_trails_3d_p1.png)
-
 ## Metadata
 - **Date**: 2026-06-07
 - **Theme**: A futuristic glowing neon superhighway stretching into infinity, with fast-moving data packets leavi

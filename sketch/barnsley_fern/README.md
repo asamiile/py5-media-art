@@ -1,7 +1,5 @@
 # barnsley_fern
 
-![Preview](preview.png)
-
 ## Metadata
 - **Date**: 2026-04-26
 - **Theme**: nature, botany, fractal, self-similarity, IFS.

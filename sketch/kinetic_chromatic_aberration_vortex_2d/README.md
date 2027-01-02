@@ -1,7 +1,5 @@
 # kinetic_chromatic_aberration_vortex_2d
 
-![Preview](kinetic_chromatic_aberration_vortex_2d.png)
-
 ## Metadata
 - **Date**: 2026-07-01
 - **Theme**: An abstract procedural animation depicting a swirling vortex of geometric shapes getting pulled into

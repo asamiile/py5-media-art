@@ -1,7 +1,5 @@
 # stochastic_lissajous_web_3d
 
-![Preview](stochastic_lissajous_web_3d_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-28
 - **Theme**: - **Date**: 2026-05-28 - **Theme**: An intricate, glowing web formed by thousands of overlapping 3D 

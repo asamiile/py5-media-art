@@ -1,7 +1,5 @@
 # cybernetic_hurricane_shard_vortex_3d
 
-![Preview](cybernetic_hurricane_shard_vortex_3d_p1.png)
-
 ## Metadata
 - **Date**: 2026-06-11
 - **Theme**: An animated 15s sequence of a massive cybernetic hurricane funnel composed of glowing geometric shar

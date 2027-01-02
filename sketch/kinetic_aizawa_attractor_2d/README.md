@@ -1,7 +1,5 @@
 # kinetic_aizawa_attractor_2d
 
-![Preview](kinetic_aizawa_attractor_2d_p1.png)
-
 ## Metadata
 - **Date**: 2026-08-02
 - **Theme**: A million-particle strange attractor collapsing into a cosmic singularity.

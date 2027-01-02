@@ -1,7 +1,5 @@
 # kinetic_analog_oscilloscope_interference_2d
 
-![Preview](kinetic_analog_oscilloscope_interference_2d_p1.png)
-
 ## Metadata
 - **Date**: 2026-06-19
 - **Theme**: The chaotic hum of a vintage oscilloscope rendering unstable high-frequency signals

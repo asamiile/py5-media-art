@@ -1,7 +1,5 @@
 # stochastic_flow_field_ribbons_3d
 
-![Preview](stochastic_flow_field_ribbons_3d_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-28
 - **Theme**: - **Date**: 2026-05-28 - **Theme**: A dense 3D flow field driven by Perlin noise, visualized not by 

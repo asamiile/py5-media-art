@@ -1,7 +1,5 @@
 # fluid_mosaic
 
-![Preview](preview.png)
-
 ## Metadata
 - **Date**: 2026-05-02
 - **Theme**: molecular biology, cell membrane, fluidity, life.

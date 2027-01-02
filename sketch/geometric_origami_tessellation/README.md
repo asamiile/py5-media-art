@@ -1,7 +1,5 @@
 # geometric_origami_tessellation
 
-![Preview](geometric_origami_tessellation_p1.png)
-
 ## Metadata
 - **Date**: 2026-05-23
 - **Theme**: A real-time 3D simulation of geometric origami tessellations, inspired by the Miura-ori fold

@@ -2,8 +2,6 @@
 
 A 4K kinetic quantum mechanics simulation solving the 2D Time-Dependent Schrödinger Equation (TDSE) to visualize the Aharonov-Bohm effect, showcasing quantum phase shifts and topological wave scattering around a shielded magnetic flux tube.
 
-![Preview](kinetic_aharonov_bohm_quantum_2d_p1.png)
-
 ## Concept
 
 The Aharonov-Bohm effect is a fundamental quantum phenomenon illustrating that magnetic vector potential $\mathbf{A}$, rather than just the magnetic field $\mathbf{B}$, is physically observable. In this setup, a central cylinder shields a localized magnetic flux, meaning $\mathbf{B} = 0$ outside the cylinder, but $\mathbf{A} \neq 0$:

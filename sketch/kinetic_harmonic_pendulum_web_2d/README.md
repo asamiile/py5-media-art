@@ -1,7 +1,5 @@
 # kinetic_harmonic_pendulum_web_2d
 
-![Preview](kinetic_harmonic_pendulum_web_2d_p1.png)
-
 ## Metadata
 - **Date**: 2026-06-28
 - **Theme**: Simulates multiple interconnected pendulums swinging in harmonic motion, tracing continuous silky tr

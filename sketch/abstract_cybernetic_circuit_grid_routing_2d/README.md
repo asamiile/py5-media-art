@@ -1,7 +1,5 @@
 # abstract_cybernetic_circuit_grid_routing_2d
 
-![Preview](abstract_cybernetic_circuit_grid_routing_2d_p1.png)
-
 ## Metadata
 - **Date**: 2026-06-21
 - **Theme**: An animated 15s sequence of a high-tech cybernetic circuit board where neon energy pulses travel alo

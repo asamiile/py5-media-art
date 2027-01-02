@@ -55,6 +55,7 @@
    "bioluminescent_tension_web_3d",
    "bioluminescent_volumetric_beams",
    "bitplane_moire_polyptych",
+   "bobbin_lace_braid",
    "boid_murmuration_fluid",
    "boids_flocking_swirl",
    "bose_einstein_condensate_vortices",
@@ -73,6 +74,7 @@
    "chromatic_vector_field_glitch",
    "cinnabar_ink_fronts",
    "clifford_vortex_filaments",
+   "codec_slip_plates",
    "cosmic_inflation_pulse",
    "cosmic_ray_cascade_resonance",
    "cosmic_string_network",
@@ -327,6 +329,7 @@
    "strange_attractor_manifold",
    "string_theory_manifold",
    "sumi_kuroshio_plumes",
+   "sundial_louver_echo",
    "superfluid_helicity_resonance",
    "superfluid_vortex_lattice_2d",
    "superfluid_vortices",
@@ -2045,15 +2048,15 @@
   },
   "codec_slip_plates": {
    "id": "B9REwrA43VE",
-   "privacy": "private"
+   "privacy": "public"
   },
   "bobbin_lace_braid": {
    "id": "MEvTvJzsg7s",
-   "privacy": "private"
+   "privacy": "public"
   },
   "sundial_louver_echo": {
    "id": "nNAL96TO8ig",
-   "privacy": "private"
+   "privacy": "public"
   }
  }
 }

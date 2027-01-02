@@ -16,6 +16,7 @@ Destination: `<PY5_UPLOAD_REMOTE>/<work_name>/` — one Drive folder per work, m
 
 ```bash
 uv run python scripts/upload_to_drive.py {work_name}          # after commit & push
+uv run python scripts/upload_to_drive.py --pending            # committed works whose upload failed (can be combined with a name)
 uv run python scripts/upload_to_drive.py --fetch {work_name}  # download a work's videos back (e.g. export-mobile)
 uv run python scripts/upload_to_drive.py --all                # move every video still left in sketch/
 uv run python scripts/upload_to_drive.py --enabled            # exit 0 when uploads are configured
@@ -28,5 +29,7 @@ uv run python scripts/upload_to_drive.py --enabled            # exit 0 when uplo
 - Settings come from `.env` (gitignored; template in `.env.example`): `PY5_UPLOAD_REMOTE` (e.g. `gdrive:Media/py5-media-art`), `PY5_UPLOAD=0` to disable. Do not hardcode the Drive path in code.
 - Tuning: `PY5_UPLOAD_TRANSFERS` (parallel uploads, default 8), `PY5_UPLOAD_CHUNK_SIZE` (Drive upload chunk, default 64M; memory use is about transfers × chunk size).
 - When uploads are not configured (no `.env`, rclone missing, remote unknown), the command prints a notice and exits 1. Report it and continue — this is not a workflow failure; the outputs simply stay local, and nowhere else: say so.
+- A failed upload exits 1 and lists the files that are only on this computer. The next work sends them again (`--pending`).
+- `certificate is not trusted` or `signed by unknown authority`: the agent app sends traffic through its own proxy with its own certificate (Antigravity does). `lib/drive_upload.py` passes the file it names in `SSL_CERT_FILE` on to rclone. If the error stays, run the upload in a normal terminal. Never turn the check off (`--no-check-certificate`).
 - Re-running an upload is safe: unchanged files are skipped, changed files are overwritten.
 - Never delete files on Drive.

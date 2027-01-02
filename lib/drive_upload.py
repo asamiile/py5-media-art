@@ -14,6 +14,10 @@ Tuning:  PY5_UPLOAD_TRANSFERS (parallel uploads, default 8),
          PY5_UPLOAD_CHUNK_SIZE (Drive upload chunk, default 64M)
 Read from the environment or the repository's ``.env``.
 Setup:   see README.md ("Google Drive upload").
+
+Certificates: Antigravity sends the traffic of its commands through its own proxy on this computer, which has
+its own certificate and names it in SSL_CERT_FILE. rclone ignores that variable on macOS, so it is passed on as
+RCLONE_CA_CERT. Without SSL_CERT_FILE nothing changes. Certificates are always verified.
 """
 
 from __future__ import annotations
@@ -26,6 +30,10 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 STILL_EXTENSIONS = {".png", ".jpg", ".jpeg"}
 VIDEO_EXTENSIONS = {".mp4", ".mov", ".webm"}
+
+# For every rclone this process starts, also those of the modules that import this one.
+if os.environ.get("SSL_CERT_FILE"):
+    os.environ.setdefault("RCLONE_CA_CERT", os.environ["SSL_CERT_FILE"])
 
 
 def _load_env() -> dict[str, str]:
@@ -103,18 +111,19 @@ def _transfer_options() -> list[str]:
     ]
 
 
-def _transfer(command: str, work_dir: Path, names: list[str]) -> None:
+def _transfer(command: str, work_dir: Path, names: list[str]) -> bool:
+    """True if everything arrived."""
     if not names:
-        return
+        return True
     with tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False) as listing:
         listing.write("\n".join(names) + "\n")
     try:
-        _rclone([
+        return _rclone([
             command, str(work_dir), f"{remote()}/{work_dir.name}",
             "--files-from-raw", listing.name,
             *_transfer_options(),
             "--retries", "3", "--stats-one-line", "--stats", "30s", "-v",
-        ])
+        ]).returncode == 0
     finally:
         os.unlink(listing.name)
 
@@ -123,7 +132,7 @@ def upload_work(work_dir: Path, videos_only: bool = False) -> dict[str, list[str
     """
     Copy stills (unless ``videos_only``) and move videos of one work to ``{remote}/{work_name}/``.
 
-    Returns {"copied": [...], "moved": [...], "kept": [...]} (file names).
+    Returns {"copied": [...], "moved": [...], "kept": [...]} (file names); "kept" did not reach Drive.
     Does nothing (and returns empty lists) when uploads are disabled.
     """
     work_dir = Path(work_dir)
@@ -144,13 +153,12 @@ def upload_work(work_dir: Path, videos_only: bool = False) -> dict[str, list[str
             print(f"[Drive Upload] Kept {p.name}: ffprobe could not read it")
 
     print(f"[Drive Upload] {work_dir.name} -> {remote()}/{work_dir.name}")
-    _transfer("copy", work_dir, stills)
-    report["copied"] = stills
+    report["copied" if _transfer("copy", work_dir, stills) else "kept"] += stills
     _transfer("move", work_dir, videos)
     for name in videos:
         (report["kept"] if (work_dir / name).exists() else report["moved"]).append(name)
     if report["kept"]:
-        print(f"[Drive Upload] Left in {work_dir}: {', '.join(report['kept'])}")
+        print(f"[Drive Upload] Not uploaded, still in {work_dir}: {', '.join(report['kept'])}")
     return report
 
 

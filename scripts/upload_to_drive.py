@@ -5,6 +5,7 @@ Send work outputs to Google Drive (see lib/drive_upload.py).
   uv run python scripts/upload_to_drive.py <work_name> --pending  # also committed works whose upload failed before
   uv run python scripts/upload_to_drive.py --all               # every work that still has a local video
   uv run python scripts/upload_to_drive.py --fetch <work_name> # download a work's videos back
+  uv run python scripts/upload_to_drive.py --fetch-still <work_name>  # download a work's still back
   uv run python scripts/upload_to_drive.py --videos-only <work_name>  # leave the stills out
   uv run python scripts/upload_to_drive.py --enabled           # exit 0 when uploads are configured
 """
@@ -19,7 +20,7 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 sys.path.append(str(PROJECT_ROOT))
 
-from lib.drive_upload import VIDEO_EXTENSIONS, fetch_videos, is_enabled, remote, upload_work
+from lib.drive_upload import VIDEO_EXTENSIONS, fetch_still, fetch_videos, is_enabled, remote, upload_work
 
 SKETCH_ROOT = PROJECT_ROOT / "sketch"
 
@@ -52,6 +53,7 @@ def main() -> int:
     parser.add_argument("--pending", action="store_true", help="also committed works that still have a local video")
     parser.add_argument("--videos-only", action="store_true", help="do not copy stills")
     parser.add_argument("--fetch", action="store_true", help="download videos of the given works from Drive")
+    parser.add_argument("--fetch-still", action="store_true", help="download the still of the given works from Drive")
     parser.add_argument("--enabled", action="store_true", help="only report whether uploads are configured")
     args = parser.parse_args()
 
@@ -61,6 +63,10 @@ def main() -> int:
         print("Drive upload is off: set PY5_UPLOAD_REMOTE in .env and configure rclone (see README.md).")
         return 1
 
+    if args.fetch_still:
+        for name in args.works:
+            print(f"{name}: {fetch_still(work_dir(name)) or 'no still on Drive'}")
+        return 0
     if args.fetch:
         for name in args.works:
             print(f"{name}: {', '.join(fetch_videos(work_dir(name))) or 'no videos on Drive'}")

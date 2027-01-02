@@ -59,40 +59,40 @@ prescription comes first, and copying the subject, palette or layout of a picked
 | 2026-09 | 9/53 | 17% |
 | 2026-10 | 0/34 | 0% |
 | 2026-11 | 24/56 | 43% |
-| 2027-01 | 1/1 | not enough evidence |
+| 2027-01 | 4/7 | not enough evidence |
 
 ## Pick rate by genre
 
 | Group | Picked | Rate |
 | --- | --- | --- |
-| Architectural / Brutalism / Geometric | 4/4 | not enough evidence |
-| Atmospheric / Painterly / Color Field | 5/7 | not enough evidence |
+| Architectural / Brutalism / Geometric | 5/5 | not enough evidence |
+| Atmospheric / Painterly / Color Field | 5/8 | 62% |
 | Mathematical / Abstract Topology | 5/7 | not enough evidence |
-| Organic / Morphogenesis | 2/2 | not enough evidence |
-| Physical / Micro-Kinetic | 3/4 | not enough evidence |
-| Signal / Glitch / Digital Artifacts | 4/5 | not enough evidence |
-| Textile / Calligraphy / Procedural Craft | 2/4 | not enough evidence |
+| Organic / Morphogenesis | 2/3 | not enough evidence |
+| Physical / Micro-Kinetic | 3/5 | not enough evidence |
+| Signal / Glitch / Digital Artifacts | 5/6 | not enough evidence |
+| Textile / Calligraphy / Procedural Craft | 3/5 | not enough evidence |
 
 ## Pick rate by composition archetype
 
 | Group | Picked | Rate |
 | --- | --- | --- |
 | 3D Sculptural / Volumetric Space (P3D) | 5/7 | not enough evidence |
-| Asymmetric Off-Center Tension | 3/4 | not enough evidence |
+| Asymmetric Off-Center Tension | 3/5 | not enough evidence |
 | Emergent Network / Boundary-to-Interior Growth | 2/5 | not enough evidence |
-| Full-Bleed Continuous Field | 4/5 | not enough evidence |
-| Full-Canvas Polyptych / Rhythmic Matrix | 5/5 | not enough evidence |
-| Stratified Horizon / Diagonal Sweep | 6/7 | not enough evidence |
+| Full-Bleed Continuous Field | 6/8 | 75% |
+| Full-Canvas Polyptych / Rhythmic Matrix | 6/6 | not enough evidence |
+| Stratified Horizon / Diagonal Sweep | 6/8 | 75% |
 
 ## Pick rate by motion archetype
 
 | Group | Picked | Rate |
 | --- | --- | --- |
-| Directional Advection & Traveling Wavefronts | 6/7 | not enough evidence |
-| Multi-Act Temporal Evolution | 3/5 | not enough evidence |
-| Persistent Trail Accumulation & Decay | 4/6 | not enough evidence |
-| Poly-Rhythmic Phase Interference | 5/6 | not enough evidence |
-| Spatial Camera / Depth Traversal | 7/9 | 78% |
+| Directional Advection & Traveling Wavefronts | 7/8 | 88% |
+| Multi-Act Temporal Evolution | 3/6 | not enough evidence |
+| Persistent Trail Accumulation & Decay | 5/8 | 62% |
+| Poly-Rhythmic Phase Interference | 6/7 | not enough evidence |
+| Spatial Camera / Depth Traversal | 7/10 | 70% |
 
 ## Critic calibration
 
@@ -101,6 +101,9 @@ Not enough evidence yet (needs 8).
 
 ## Recent picks
 
+- `sundial_louver_echo`
+- `bobbin_lace_braid`
+- `codec_slip_plates`
 - `plaster_courtyard_sun`
 - `kam_resonance_tori`
 - `eikonal_linen_shocks`
@@ -110,19 +113,16 @@ Not enough evidence yet (needs 8).
 - `kasuri_shuttle_wavefronts`
 - `sumi_kuroshio_plumes`
 - `prussian_legendre_strata`
-- `escarpment_halftone_strata`
-- `heterodyne_amber_chorus`
-- `ochre_littoral_strata`
 
 ## Recently passed over
 
 Not picked although a newer work was. Not a rejection, only a weaker signal.
 
+- `bryozoan_mantle_frills`
+- `magnetite_ridge_swell`
+- `noon_afterimages`
 - `kumihimo_triaxial_weave`
 - `cobalt_foliation_shear`
 - `dendrite_rime_veins`
 - `raster_extrusion_corridor`
 - `sashiko_terracotta_drift`
-- `sepiolite_separatrix_web`
-- `celadon_soliton_estuary`
-- `cymatic_salt_nodals`

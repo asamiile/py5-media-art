@@ -18,6 +18,7 @@ Destination: `<PY5_UPLOAD_REMOTE>/<work_name>/` — one Drive folder per work, m
 uv run python scripts/upload_to_drive.py {work_name}          # after commit & push
 uv run python scripts/upload_to_drive.py --pending            # committed works whose upload failed (can be combined with a name)
 uv run python scripts/upload_to_drive.py --fetch {work_name}  # download a work's videos back (e.g. export-mobile)
+uv run python scripts/upload_to_drive.py --fetch-still {work_name}  # download a work's still back
 uv run python scripts/upload_to_drive.py --all                # move every video still left in sketch/
 uv run python scripts/upload_to_drive.py --enabled            # exit 0 when uploads are configured
 ```

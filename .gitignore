@@ -26,6 +26,9 @@ sketch/**/*.jpeg
 # Medium article drafts
 medium/
 
+# Files to upload to Adobe Stock (scripts/publish.py stock)
+stock/
+
 # Environment variables
 .env
 

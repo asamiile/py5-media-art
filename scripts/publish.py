@@ -65,7 +65,7 @@ def release(client, name: str) -> None:
 
 
 def stock(keywords: Path, again: bool) -> int:
-    from lib.stock import prepare, write_csv
+    from lib.stock import prepare, split_by_upload, write_csv
 
     out = yt.PROJECT_ROOT / "stock" / datetime.now().strftime("%Y%m%d-%H%M%S")
     out.mkdir(parents=True)
@@ -78,6 +78,10 @@ def stock(keywords: Path, again: bool) -> int:
     if rows:
         write_csv(rows, out / "adobe_stock.csv")
         print(f"{len(rows)} files and adobe_stock.csv: {out}")
+        small, large = split_by_upload([out / row["Filename"] for row in rows])
+        for label, files in (("Claude uploads", small), ("Drag in by hand (over 10 MB)", large)):
+            if files:
+                print(f"\n{label}:\n- " + "\n- ".join(file.name for file in files))
     else:
         out.rmdir()
     if failed:

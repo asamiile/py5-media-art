@@ -1,14 +1,14 @@
 ---
 name: publish-adobe-stock
-description: "Prepares finished works for Adobe Stock: collects the video and the still, writes keywords and makes the CSV that fills in title, keywords and category. The user uploads and submits. Takes one or more work names. Triggers: Adobe Stock, Adobe Stockに登録, Adobe Stockにアップロード"
-allowed-tools: Bash, Read, Write
+description: "Puts finished works on Adobe Stock: collects the video and the still, writes keywords, makes the CSV, uploads and fills in the form with Claude in Chrome. The user drags in files over 10 MB and decides on the submission. Takes one or more work names. Triggers: Adobe Stock, Adobe Stockに登録, Adobe Stockにアップロード"
+allowed-tools: Bash, Read, Write, Skill, ToolSearch, mcp__claude-in-chrome__*
 ---
 
-# Prepare works for Adobe Stock
+# Publish works on Adobe Stock
 
-Adobe Stock has no upload API, and SFTP is not available for this account. So the files are prepared here and the user drags them into the upload page. Do not work around this in the browser.
+Adobe Stock has no upload API, and SFTP is not available for this account. So the files are prepared here and go through the upload page in the user's Chrome.
 
-Prepare only works the user named in this request. Never pick works yourself.
+Publish only works the user named in this request. Never pick works yourself.
 
 ## 1. Write the keywords
 
@@ -28,27 +28,42 @@ For each work, look at the still (`sketch/WORK/*.png`) and read the README's `Th
 uv run python scripts/publish.py stock KEYWORDS.json
 ```
 
-It checks the videos, leaves out stills under 4 megapixels and works already on Adobe Stock, and prints the folder (`stock/DATE-TIME/`). Do not rename the files afterwards: the CSV finds them by name.
+It checks the videos, leaves out stills under 4 megapixels and works already on Adobe Stock, turns stills over 10 MB into JPEG, and prints the folder (`stock/DATE-TIME/`) and two lists: what Claude uploads and what the user drags in. Do not rename the files afterwards: the CSV finds them by name.
 
-## 3. Hand over
+## 3. Upload
 
-Open the folder with `open FOLDER` and tell the user:
+The skill `adobe-stock-upload:adobe-stock-upload` (a plugin of the user) knows the upload page: read it with the Skill tool for the login check, the upload and the hints on clicking. Where it differs, this file wins:
 
-1. Drag all videos and stills (not the CSV) into https://contributor.stock.adobe.com/jp/uploads and wait until they are processed
-2. Once every file is processed, upload `adobe_stock.csv` with the CSV button on the same page.
-3. Fill in what a CSV cannot: for all files, no recognizable people or property; for stills, file type イラスト (illustration)
-4. Look everything over and submit
+| | Here |
+|---|---|
+| Files | the folder from step 2, not `sketch/` or `_p1.png` |
+| Title, keywords, category | from the CSV, do not click the suggested keywords |
 
-## 4. Record
+1. Open https://contributor.stock.adobe.com/jp/uploads in Claude in Chrome. If the user is not signed in, stop and ask them to sign in
+2. Upload the files listed under "Claude uploads", less than 10 MB per call. Check that none is there already, so nothing is uploaded twice
+3. If there are files under "Drag in by hand", open the folder with `open FOLDER`, name them, and wait until the user says they are in. Never shrink a video to fit the limit
 
-Once the user says the works were submitted:
+Without the plugin or Claude in Chrome, ask the user to drag in all files, and go on.
+
+## 4. Fill in
+
+1. Wait until every file is processed: the CSV only reaches files that are there
+2. Upload `adobe_stock.csv` with the CSV button, reload after a while, and check title, keywords and category of each file
+3. Set what the CSV cannot, checking the original file name in the panel first: for every file, recognizable people or property いいえ; for stills, file type イラスト
+4. Save with 作品を保存
+
+If the CSV is refused, fill in title, keywords and category by hand in the form, with the values from the CSV.
+
+Stop and tell the user if the site shows an error, a sign-in page, 401 or a robot check. Do not retry or work around it.
+
+## 5. Submit and record
+
+Do not press the button that submits for review (審査に提出). Tell the user what is ready, and ask whether to submit. Submit only on a clear yes, and only these files; leave any agreement or statement the site asks for to the user.
+
+Once the works were submitted:
 
 ```bash
 uv run python scripts/taste.py add adobe_stock WORK [WORK ...]
 ```
 
-The folder in `stock/` is then no longer needed. Ask before deleting it.
-
-## Open problem (2027-01-01)
-
-Adobe Stock refused the CSV ("upload failed", no reason), also after its form was matched to the official sample, and the site then answered 401. Before going on, upload these one by one to find the cause: the official sample itself, one video with title only, the same with keywords and category, then with the still. If all of them work, the empty `Releases` column is the cause.
+Commit `.agents/published.json` and `.agents/TASTE.md` on a branch and push. The folder in `stock/` is then no longer needed. Ask before deleting it.

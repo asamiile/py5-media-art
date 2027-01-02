@@ -98,16 +98,16 @@ uv run python scripts/catalog.py --publish  # also puts it on GitHub
 /publish-youtube {work_name} [...] private  # stop before making it public
 ```
 
-**Adobe Stock**: prepares the video, the still and a CSV with title, keywords and category in `stock/`. You drag them into the upload page, because Adobe Stock has no upload API.
+**Adobe Stock**: prepares the files with a CSV (title, keywords, category) in `stock/`, then uploads and fills them in with Claude in Chrome. Sign in to [Adobe Stock](https://contributor.stock.adobe.com/jp/uploads) in Chrome first.
 
 ```
 /publish-adobe-stock {work_name} [...]
 ```
 
-1. Drag the videos and stills (not the CSV) into the [upload page](https://contributor.stock.adobe.com/jp/uploads) and wait until all of them are processed
-2. Upload `adobe_stock.csv` with the CSV button on that page
-3. Set what the CSV cannot: no recognizable people or property, and file type illustration for stills
-4. Check and submit, then tell Claude, which records the works as published
+Two steps are yours:
+
+1. Drag in the files over 10 MB, which is most videos: Claude in Chrome cannot upload them. Claude opens the folder and names them
+2. Look everything over, then submit it or tell Claude to. Claude records the works as published
 
 New works learn from what was published. Nothing has to be rated by hand.
 

@@ -1,8 +1,9 @@
 """
-Files for a hand upload to Adobe Stock: the video, the still and one CSV with titles, keywords and category.
+Files for Adobe Stock: the video, the still and one CSV with titles, keywords and category.
 
-Adobe Stock has no upload API and offers SFTP only to some accounts, so the files are dragged into the
-upload page. The CSV (official columns, see COLUMNS) then fills in the texts of all of them at once.
+Adobe Stock has no upload API and offers SFTP only to some accounts, so the files go through the upload
+page: Claude in Chrome uploads those up to BROWSER_LIMIT, the user drags in the larger ones. The CSV
+(official columns, see COLUMNS) then fills in the texts of all of them at once.
 """
 
 from __future__ import annotations
@@ -24,6 +25,7 @@ COLUMNS = ("Filename", "Title", "Keywords", "Category", "Releases")
 CATEGORY = 8  # "Graphic Resources" in the category list of the Upload CSV dialog
 MAX_TITLE, MIN_KEYWORDS, MAX_KEYWORDS = 200, 5, 49  # limits stated in the Upload CSV dialog
 MIN_PIXELS = 4_000_000  # smaller stills are refused
+BROWSER_LIMIT = 9_500_000  # bytes; Claude in Chrome uploads less than 10 MB per call
 
 
 def clean_keywords(name: str, text: str) -> list[str]:
@@ -35,6 +37,22 @@ def clean_keywords(name: str, text: str) -> list[str]:
     if odd:
         raise PublishError(f"{name}: keywords must be plain English words: {', '.join(odd)}")
     return words
+
+
+def copy_still(still: Path, out: Path, name: str) -> Path:
+    """Copy the still, as a high-quality JPEG if the PNG is too large for the browser upload."""
+    if still.stat().st_size <= BROWSER_LIMIT:
+        return Path(shutil.copy2(still, out / f"{name}{still.suffix.lower()}"))
+    target = out / f"{name}.jpg"
+    with Image.open(still) as image:
+        image.convert("RGB").save(target, quality=98, subsampling=0)
+    return target
+
+
+def split_by_upload(files: list[Path]) -> tuple[list[Path], list[Path]]:
+    """Files Claude in Chrome can upload, and files the user has to drag in."""
+    small = [file for file in files if file.stat().st_size <= BROWSER_LIMIT]
+    return small, [file for file in files if file not in small]
 
 
 def prepare(name: str, keywords: str, out: Path, again: bool = False) -> list[dict[str, str]]:
@@ -57,7 +75,7 @@ def prepare(name: str, keywords: str, out: Path, again: bool = False) -> list[di
         with Image.open(still) as image:
             large_enough = image.width * image.height >= MIN_PIXELS
         if large_enough:
-            files.append(Path(shutil.copy2(still, out / f"{name}.png")))
+            files.append(copy_still(still, out, name))
         else:
             print(f"{name}: video only, the still is smaller than 4 megapixels")
     return [dict(zip(COLUMNS, (file.name, title, ", ".join(words), str(CATEGORY), ""))) for file in files]
